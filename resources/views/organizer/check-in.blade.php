@@ -64,5 +64,9 @@
         </div>
     </x-ticket>
 
+    @if (config('app.demo_mode'))
+        <p class="demo-note">{{ __('Demo data: these events, venues and prices are invented for the demo.') }}</p>
+    @endif
+
     @vite('resources/js/check-in.js')
 </x-layouts.app>

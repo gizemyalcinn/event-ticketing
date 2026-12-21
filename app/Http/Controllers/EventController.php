@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\EventStatus;
 use App\Http\Requests\EventIndexRequest;
 use App\Models\Category;
 use App\Models\Event;
 use App\Models\Venue;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Carbon;
+use App\Services\EventCatalog;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -17,31 +15,17 @@ class EventController extends Controller
     /** Times are stored in UTC and shown to visitors in Turkish time. */
     public const DISPLAY_TZ = 'Europe/Istanbul';
 
+    public function __construct(private EventCatalog $catalog) {}
+
     public function index(EventIndexRequest $request): View
     {
         Gate::authorize('viewAny', Event::class);
 
         $filters = $request->validated();
 
-        $events = Event::query()
-            ->where('status', EventStatus::Published)
-            ->where(fn (Builder $q) => $q
-                ->where('ends_at', '>=', now())
-                ->orWhere(fn (Builder $q) => $q->whereNull('ends_at')->where('starts_at', '>=', now())))
-            ->when($filters['q'] ?? null, fn (Builder $q, string $text) => $q->whereLike('title', '%'.$text.'%'))
-            ->when($filters['category'] ?? null, fn (Builder $q, int $id) => $q->whereHas('categories', fn (Builder $c) => $c->whereKey($id)))
-            ->when($filters['city'] ?? null, fn (Builder $q, string $city) => $q->whereHas('venue', fn (Builder $v) => $v->where('city', $city)))
-            ->when($filters['when'] ?? null, function (Builder $q, string $when) {
-                [$from, $to] = $this->range($when);
-
-                // Overlap: the event starts before the window ends and has not ended before it starts.
-                $q->where('starts_at', '<=', $to)
-                    ->where(fn (Builder $q) => $q->where('ends_at', '>=', $from)
-                        ->orWhere(fn (Builder $q) => $q->whereNull('ends_at')->where('starts_at', '>=', $from)));
-            })
+        $events = $this->catalog->query($filters)
             ->with(['venue', 'categories'])
             ->withMin('ticketTypes', 'price')
-            ->orderBy('starts_at')
             ->paginate(20)
             ->withQueryString();
 
@@ -56,28 +40,6 @@ class EventController extends Controller
             'categories' => Category::orderBy('name')->get(),
             'cities' => Venue::query()->distinct()->orderBy('city')->pluck('city'),
         ]);
-    }
-
-    /**
-     * The UTC window for a date preset, computed from the visitor's (Turkish) calendar.
-     *
-     * @return array{0: Carbon, 1: Carbon}
-     */
-    private function range(string $when): array
-    {
-        $now = now(self::DISPLAY_TZ);
-
-        [$from, $to] = match ($when) {
-            'today' => [$now->copy()->startOfDay(), $now->copy()->endOfDay()],
-            // On Saturday or Sunday: from today to Sunday night. Otherwise: the coming Saturday and Sunday.
-            'weekend' => $now->isWeekend()
-                ? [$now->copy()->startOfDay(), $now->copy()->endOfWeek(Carbon::SUNDAY)]
-                : [$now->copy()->next(Carbon::SATURDAY)->startOfDay(), $now->copy()->next(Carbon::SUNDAY)->endOfDay()],
-            'week' => [$now->copy()->startOfDay(), $now->copy()->endOfWeek(Carbon::SUNDAY)],
-            'month' => [$now->copy()->startOfDay(), $now->copy()->endOfMonth()],
-        };
-
-        return [$from->utc(), $to->utc()];
     }
 
     public function show(Event $event): View

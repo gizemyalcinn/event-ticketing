@@ -31,6 +31,12 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    /** The tickets issued for this order (through its items); empty until it is paid. */
+    public function tickets(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
+    {
+        return $this->hasManyThrough(Ticket::class, OrderItem::class);
+    }
+
     /**
      * Orders whose tickets are taken: paid ones, and pending ones still inside the hold window.
      * This is the single rule for "sold" used by the detail page and by the purchase check.

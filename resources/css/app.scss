@@ -1188,7 +1188,6 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 .filter-label { display: block; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: $stub-muted; margin-bottom: .375rem; }
 .filter-error { color: $vermilion-lift; font-weight: 600; margin: 0; }
 .flash--error { border-color: $vermilion-lift; }
-.flash--error::before { content: none; }
 
 // Users: a flat ticket whose stub shows which slice of the list this page is.
 .ledger-stub { display: flex; flex-direction: column; gap: .25rem; }
