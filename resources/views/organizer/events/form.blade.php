@@ -55,6 +55,9 @@
                         </form>
                     @endif
 
+                    @if ($event->status === EventStatus::Published)
+                        <a href="{{ route('organizer.events.check-in', $event) }}" class="stub-link">{{ __('Check-in at the door') }}</a>
+                    @endif
                     <a href="{{ route('events.show', $event) }}" class="stub-link">{{ __('View event page') }}</a>
                 </div>
             @endif

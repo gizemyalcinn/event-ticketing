@@ -158,5 +158,20 @@
     "Ticket type added.": "Bilet türü eklendi.",
     "Ticket type saved.": "Bilet türü kaydedildi.",
     "Ticket type deleted.": "Bilet türü silindi.",
-    "Account": "Hesap"
+    "Account": "Hesap",
+    "Check-in": "Giriş kontrolü",
+    "Check-in at the door": "Kapıda bilet okut",
+    "Inside": "İçeride",
+    "The camera could not start. Type the code instead.": "Kamera açılamadı. Kodu elle yaz.",
+    "No connection. Try again.": "Bağlantı yok. Tekrar dene.",
+    "Camera view": "Kamera görüntüsü",
+    "Scan with the camera": "Kamerayla okut",
+    "Stop the camera": "Kamerayı kapat",
+    "Ticket code": "Bilet kodu",
+    "Check": "Kontrol et",
+    "Valid ticket. Let them in.": "Geçerli bilet. İçeri alabilirsin.",
+    "Already used. This ticket was checked in at :time.": "Kullanılmış bilet. Giriş saati: :time.",
+    "This ticket is for another event.": "Bu bilet başka bir etkinliğe ait.",
+    "This event was cancelled; tickets cannot be checked in.": "Etkinlik iptal edildi; bilet okutulamaz.",
+    "No ticket with this code.": "Bu kodla bir bilet yok."
 }

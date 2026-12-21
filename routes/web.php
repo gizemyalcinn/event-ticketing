@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Organizer\EventController as OrganizerEventController;
+use App\Http\Controllers\Organizer\CheckInController;
 use App\Http\Controllers\Organizer\TicketTypeController;
 use App\Http\Controllers\TicketController;
 use App\Http\Middleware\SetLocale;
@@ -54,6 +55,10 @@ Route::middleware(['auth', 'role:organizer,admin'])->prefix('organizer')->name('
     Route::post('/events/{event}/publish', [OrganizerEventController::class, 'publish'])->name('events.publish');
     Route::post('/events/{event}/unpublish', [OrganizerEventController::class, 'unpublish'])->name('events.unpublish');
     Route::post('/events/{event}/cancel', [OrganizerEventController::class, 'cancel'])->name('events.cancel');
+
+    Route::get('/events/{event}/check-in', [CheckInController::class, 'show'])->name('events.check-in');
+    // A door scanner sends many requests a minute; the limit only stops runaway loops and code guessing.
+    Route::post('/events/{event}/check-in', [CheckInController::class, 'store'])->middleware('throttle:120,1')->name('events.check-in.store');
 
     Route::resource('events.ticket-types', TicketTypeController::class)->only(['store', 'update', 'destroy'])
         ->parameters(['ticket-types' => 'ticketType']);

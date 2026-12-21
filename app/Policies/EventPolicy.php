@@ -65,6 +65,14 @@ class EventPolicy
         return $this->isActiveOwner($user, $event);
     }
 
+    /**
+     * Scanning tickets at the door: the owner (admins pass through before()).
+     */
+    public function checkIn(User $user, Event $event): bool
+    {
+        return $this->isActiveOwner($user, $event);
+    }
+
     private function isActiveOwner(User $user, Event $event): bool
     {
         return $user->id === $event->user_id
