@@ -1,42 +1,299 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T00:00:00Z",
+  "generatedAt": "2026-12-21T12:00:00Z",
   "title": "Design System: koçan",
   "extensions": {
     "colorMeta": {
-      "harbour": { "role": "secondary", "displayName": "Harbour Navy", "canonical": "#16324f", "tonalRamp": ["#081420", "#0e2236", "#16324f", "#2a4a6d", "#4a6a8c", "#7d97b2", "#b9c7d6", "#e6ecf2"] },
-      "harbour-deep": { "role": "neutral", "displayName": "Harbour Deep", "canonical": "#0e2236", "tonalRamp": ["#050d16", "#0a1828", "#0e2236", "#1a3550", "#33506d", "#5f7a95", "#9fb2c5", "#e3e9ef"] },
-      "paper": { "role": "neutral", "displayName": "Ticket Paper", "canonical": "#f4f1ea", "tonalRamp": ["#2b2925", "#4a4740", "#6b6860", "#8f8b82", "#b3afa5", "#d6d2c8", "#f4f1ea", "#fbfaf6"] },
-      "paper-light": { "role": "neutral", "displayName": "Paper Light", "canonical": "#fbfaf6", "tonalRamp": ["#2d2c29", "#4c4b47", "#6e6c67", "#92908a", "#b7b5ae", "#dad8d2", "#f4f1ea", "#fbfaf6"] },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1e1e1e", "tonalRamp": ["#0f0f0f", "#1e1e1e", "#363636", "#525252", "#737373", "#999999", "#c2c2c2", "#ebebeb"] },
-      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#5c5b57", "tonalRamp": ["#1d1c1b", "#33322f", "#47463f", "#5c5b57", "#7a7974", "#9c9b96", "#c4c3bf", "#ecebe8"] },
-      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "#858279", "tonalRamp": ["#26251f", "#3e3c36", "#5a5850", "#858279", "#a09d95", "#bcbab3", "#d9d7d1", "#f1f0ec"] },
-      "stub-muted": { "role": "neutral", "displayName": "Stub Muted", "canonical": "#b9c7d6", "tonalRamp": ["#1b2836", "#2f4256", "#4a5f76", "#6a8098", "#8ea2b8", "#b9c7d6", "#d6dfe8", "#eef2f6"] },
-      "vermilion": { "role": "primary", "displayName": "Box-Office Vermilion", "canonical": "#d94f30", "tonalRamp": ["#3d1409", "#6b2210", "#a7381a", "#c4421f", "#d94f30", "#f0775a", "#f7ab98", "#fde3dc"] },
-      "vermilion-ink": { "role": "primary", "displayName": "Vermilion Ink", "canonical": "#c4421f", "tonalRamp": ["#3d1409", "#6b2210", "#a7381a", "#c4421f", "#d94f30", "#f0775a", "#f7ab98", "#fde3dc"] },
-      "vermilion-ink-deep": { "role": "primary", "displayName": "Vermilion Ink Deep", "canonical": "#a7381a", "tonalRamp": ["#3d1409", "#6b2210", "#a7381a", "#c4421f", "#d94f30", "#f0775a", "#f7ab98", "#fde3dc"] },
-      "vermilion-lift": { "role": "primary", "displayName": "Vermilion Lift", "canonical": "#f0775a", "tonalRamp": ["#3d1409", "#6b2210", "#a7381a", "#c4421f", "#d94f30", "#f0775a", "#f7ab98", "#fde3dc"] },
-      "danger": { "role": "neutral", "displayName": "Danger", "canonical": "#b3261e", "tonalRamp": ["#3a0c09", "#601410", "#8a1d17", "#b3261e", "#d24a42", "#e7807a", "#f3b8b4", "#fce8e7"] },
-      "success": { "role": "neutral", "displayName": "Success", "canonical": "#1f7a4d", "tonalRamp": ["#0a2819", "#11432a", "#185e3b", "#1f7a4d", "#3f9a6c", "#74bb96", "#addbc2", "#e4f4eb"] }
+      "harbour": {
+        "role": "secondary",
+        "displayName": "Harbour Navy",
+        "canonical": "#16324f",
+        "tonalRamp": [
+          "#081420",
+          "#0e2236",
+          "#16324f",
+          "#2a4a6d",
+          "#4a6a8c",
+          "#7d97b2",
+          "#b9c7d6",
+          "#e6ecf2"
+        ]
+      },
+      "harbour-deep": {
+        "role": "neutral",
+        "displayName": "Harbour Deep",
+        "canonical": "#0e2236",
+        "tonalRamp": [
+          "#050d16",
+          "#0a1828",
+          "#0e2236",
+          "#1a3550",
+          "#33506d",
+          "#5f7a95",
+          "#9fb2c5",
+          "#e3e9ef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ticket Paper",
+        "canonical": "#f4f1ea",
+        "tonalRamp": [
+          "#2b2925",
+          "#4a4740",
+          "#6b6860",
+          "#8f8b82",
+          "#b3afa5",
+          "#d6d2c8",
+          "#f4f1ea",
+          "#fbfaf6"
+        ]
+      },
+      "paper-light": {
+        "role": "neutral",
+        "displayName": "Paper Light",
+        "canonical": "#fbfaf6",
+        "tonalRamp": [
+          "#2d2c29",
+          "#4c4b47",
+          "#6e6c67",
+          "#92908a",
+          "#b7b5ae",
+          "#dad8d2",
+          "#f4f1ea",
+          "#fbfaf6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1e1e1e",
+        "tonalRamp": [
+          "#0f0f0f",
+          "#1e1e1e",
+          "#363636",
+          "#525252",
+          "#737373",
+          "#999999",
+          "#c2c2c2",
+          "#ebebeb"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#5c5b57",
+        "tonalRamp": [
+          "#1d1c1b",
+          "#33322f",
+          "#47463f",
+          "#5c5b57",
+          "#7a7974",
+          "#9c9b96",
+          "#c4c3bf",
+          "#ecebe8"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#858279",
+        "tonalRamp": [
+          "#26251f",
+          "#3e3c36",
+          "#5a5850",
+          "#858279",
+          "#a09d95",
+          "#bcbab3",
+          "#d9d7d1",
+          "#f1f0ec"
+        ]
+      },
+      "stub-muted": {
+        "role": "neutral",
+        "displayName": "Stub Muted",
+        "canonical": "#b9c7d6",
+        "tonalRamp": [
+          "#1b2836",
+          "#2f4256",
+          "#4a5f76",
+          "#6a8098",
+          "#8ea2b8",
+          "#b9c7d6",
+          "#d6dfe8",
+          "#eef2f6"
+        ]
+      },
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Box-Office Vermilion",
+        "canonical": "#d94f30",
+        "tonalRamp": [
+          "#3d1409",
+          "#6b2210",
+          "#a7381a",
+          "#c4421f",
+          "#d94f30",
+          "#f0775a",
+          "#f7ab98",
+          "#fde3dc"
+        ]
+      },
+      "vermilion-ink": {
+        "role": "primary",
+        "displayName": "Vermilion Ink",
+        "canonical": "#c4421f",
+        "tonalRamp": [
+          "#3d1409",
+          "#6b2210",
+          "#a7381a",
+          "#c4421f",
+          "#d94f30",
+          "#f0775a",
+          "#f7ab98",
+          "#fde3dc"
+        ]
+      },
+      "vermilion-ink-deep": {
+        "role": "primary",
+        "displayName": "Vermilion Ink Deep",
+        "canonical": "#a7381a",
+        "tonalRamp": [
+          "#3d1409",
+          "#6b2210",
+          "#a7381a",
+          "#c4421f",
+          "#d94f30",
+          "#f0775a",
+          "#f7ab98",
+          "#fde3dc"
+        ]
+      },
+      "vermilion-lift": {
+        "role": "primary",
+        "displayName": "Vermilion Lift",
+        "canonical": "#f0775a",
+        "tonalRamp": [
+          "#3d1409",
+          "#6b2210",
+          "#a7381a",
+          "#c4421f",
+          "#d94f30",
+          "#f0775a",
+          "#f7ab98",
+          "#fde3dc"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Danger",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#3a0c09",
+          "#601410",
+          "#8a1d17",
+          "#b3261e",
+          "#d24a42",
+          "#e7807a",
+          "#f3b8b4",
+          "#fce8e7"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success",
+        "canonical": "#1f7a4d",
+        "tonalRamp": [
+          "#0a2819",
+          "#11432a",
+          "#185e3b",
+          "#1f7a4d",
+          "#3f9a6c",
+          "#74bb96",
+          "#addbc2",
+          "#e4f4eb"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Stub title, one per ticket, uppercase, balanced wrap." },
-      "wordmark": { "displayName": "Wordmark", "purpose": "Header name followed by a vermilion-lift full stop." },
-      "serial": { "displayName": "Serial", "purpose": "Printed values on the stub: form number, date. Vermilion-lift on navy." },
-      "body": { "displayName": "Body", "purpose": "Everything read or typed." },
-      "label": { "displayName": "Label", "purpose": "Uppercase form field labels on the paper body." },
-      "label-small": { "displayName": "Label Small", "purpose": "Field names on the stub and control-group names." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Stub title, one per ticket, uppercase, balanced wrap."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title of a list on the navy ground, uppercase, one per page."
+      },
+      "date-numeral": {
+        "displayName": "Date Numeral",
+        "purpose": "Day of the month on a day-ticket stub, paper on navy; 2rem on phones."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Header name followed by a vermilion-lift full stop."
+      },
+      "serial": {
+        "displayName": "Serial",
+        "purpose": "Printed values on the stub: form number, date. Vermilion-lift on navy."
+      },
+      "row-serial": {
+        "displayName": "Row Serial",
+        "purpose": "Printed values on an event row: start time in vermilion-ink, lowest price in ink."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Event name on a row, balanced wrap."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything read or typed."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase form field labels on the paper body."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Field names on the stub, control-group names, the FROM label over a price, category chip text."
+      }
     },
     "shadows": [
-      { "name": "ticket-lift", "value": "drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25))", "purpose": "CSS filter on the ticket wrapper; the only shadow in the system." },
-      { "name": "input-focus", "value": "0 0 0 .2rem rgba(22,50,79,.25)", "purpose": "Harbour halo on focused inputs." }
+      {
+        "name": "ticket-lift",
+        "value": "drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25))",
+        "purpose": "CSS filter on the ticket wrapper; the only shadow in the system."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 .2rem rgba(22,50,79,.25)",
+        "purpose": "Harbour halo on focused inputs."
+      }
     ],
     "motion": [
-      { "name": "tile-state", "value": "0.15s ease-out", "purpose": "Border, background and colour change on choice tiles; disabled under prefers-reduced-motion." }
+      {
+        "name": "tile-state",
+        "value": "0.15s ease-out",
+        "purpose": "Border, background and colour change on choice tiles; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "pill-state",
+        "value": "0.15s ease-out",
+        "purpose": "Colour and background change on date presets; disabled under prefers-reduced-motion."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "576px" },
-      { "name": "md", "value": "768px" }
+      {
+        "name": "sm",
+        "value": "576px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      }
     ]
   },
   "components": [
@@ -87,36 +344,92 @@
       "description": "Signature container: navy stub with title and serial strip, perforated tear line with notched ends, paper body.",
       "html": "<div class=\"ds-ground\"><div class=\"ds-ticket-shadow\"><div class=\"ds-ticket\"><section class=\"ds-stub\"><h1>Sign in</h1><div class=\"ds-serial-strip\"><div><span class=\"ds-field\">Form no.</span><span class=\"ds-serial\">0001</span></div><div style=\"text-align:right\"><span class=\"ds-field\">Date</span><span class=\"ds-serial\">21.12.2026</span></div></div></section><div class=\"ds-body\"><p>Form fields go here.</p></div></div></div></div>",
       "css": ".ds-ground { background: #0e2236; padding: 2rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-ticket-shadow { filter: drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25)); } .ds-ticket { --stub-width: 36%; display: grid; grid-template-columns: var(--stub-width) 1fr; border-radius: 1rem; -webkit-mask: radial-gradient(circle 14px at var(--stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 14px at var(--stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 14px at var(--stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 14px at var(--stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; } .ds-stub { position: relative; background: #16324f; color: #f4f1ea; padding: 2.5rem 2rem 2rem; border-radius: 1rem 0 0 1rem; display: flex; flex-direction: column; gap: 1.5rem; } .ds-stub::after { content: ''; position: absolute; top: 22px; bottom: 22px; right: -3px; width: 6px; background: radial-gradient(circle, #0e2236 2.6px, transparent 3px) center top / 6px 14px repeat-y; } .ds-stub h1 { margin: 0; font-size: 3rem; font-stretch: 72%; font-weight: 800; line-height: .95; letter-spacing: -.015em; text-transform: uppercase; } .ds-serial-strip { margin-top: auto; padding-top: 1.25rem; border-top: 1px dashed rgba(244,241,234,.3); display: flex; justify-content: space-between; gap: 1rem; } .ds-field { display: block; color: #b9c7d6; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; } .ds-serial { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: #f0775a; line-height: 1.1; } .ds-body { background: #f4f1ea; color: #1e1e1e; padding: 2.5rem 2.5rem 2.25rem; border-radius: 0 1rem 1rem 0; min-height: 14rem; }"
+    },
+    {
+      "name": "Date Preset Pill",
+      "kind": "nav",
+      "refersTo": "date-preset-active",
+      "description": "Segmented pill of date filters on the navy ground; same language as the TR/EN switch.",
+      "html": "<div class=\"ds-ground-sm\"><nav class=\"ds-presets\" aria-label=\"Date\"><a href=\"#\" aria-current=\"page\">Any date</a><a href=\"#\">Today</a><a href=\"#\">This weekend</a><a href=\"#\">This week</a><a href=\"#\">This month</a></nav></div>",
+      "css": ".ds-ground-sm { background: #0e2236; padding: 1.5rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-presets { display: inline-flex; flex-wrap: wrap; border: 1px solid rgba(244,241,234,.35); border-radius: 999px; padding: .1875rem; } .ds-presets a { color: #b9c7d6; font-weight: 600; font-size: .875rem; padding: .4375rem .875rem; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: color .15s ease-out, background-color .15s ease-out; } .ds-presets a:hover { color: #f4f1ea; } .ds-presets a[aria-current='page'] { background: #f4f1ea; color: #16324f; } .ds-presets a:focus-visible { outline: 2px solid #d94f30; outline-offset: 2px; }"
+    },
+    {
+      "name": "Category Chip",
+      "kind": "chip",
+      "refersTo": "category-chip",
+      "description": "Read-only category tag on paper: rule-bordered pill with small caps text.",
+      "html": "<div class=\"ds-paper-sm\"><ul class=\"ds-cats\"><li>Concert</li><li>Theatre</li></ul></div>",
+      "css": ".ds-paper-sm { background: #f4f1ea; padding: 1.25rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .375rem; } .ds-cats li { font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #858279; border-radius: 999px; padding: .1875rem .625rem; color: #1e1e1e; }"
+    },
+    {
+      "name": "Day Ticket with Event Rows",
+      "kind": "card",
+      "refersTo": "day-stub",
+      "description": "One flat ticket per date: harbour stub with weekday, condensed date numeral and month; perforation; paper body of event rows divided by dashed rules.",
+      "html": "<div class=\"ds-ground-list\"><section class=\"ds-day\"><div class=\"ds-day-stub\"><h2 class=\"ds-day-date\"><span class=\"ds-day-cap\">Wednesday</span><span class=\"ds-day-num\">21</span><span class=\"ds-day-cap\">January</span></h2></div><ol class=\"ds-day-rows\"><li class=\"ds-row\"><time class=\"ds-time\">10:00</time><div><h3 class=\"ds-title\">Winter Run 10K</h3><p class=\"ds-venue\">Nilufer Stage · Bursa</p></div><ul class=\"ds-cats\"><li>Sport</li></ul><div class=\"ds-price\"><span class=\"ds-flabel\">From</span><span class=\"ds-amount\">&#8378;200</span></div></li><li class=\"ds-row\"><time class=\"ds-time\">20:30</time><div><h3 class=\"ds-title\">Acoustic Sunday Evening</h3><p class=\"ds-venue\">Kadikoy Stage · Istanbul</p></div><ul class=\"ds-cats\"><li>Concert</li></ul><div class=\"ds-price\"><span class=\"ds-flabel\">Tickets</span><span class=\"ds-none\">Not on sale yet</span></div></li></ol></section></div>",
+      "css": ".ds-ground-list { background: #0e2236; padding: 1.5rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-day { display: grid; grid-template-columns: 10rem 1fr; } .ds-day-stub { position: relative; background: #16324f; border-radius: 1rem 0 0 1rem; padding: 1.25rem 1.25rem 1.25rem 1.5rem; } .ds-day-stub::after { content: ''; position: absolute; top: .75rem; bottom: .75rem; right: -3px; width: 6px; background: radial-gradient(circle, #0e2236 2.6px, transparent 3px) center top / 6px 14px repeat-y; z-index: 1; } .ds-day-date { margin: 0; display: flex; flex-direction: column; line-height: 1; color: #f4f1ea; } .ds-day-cap { font-size: .75rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: #b9c7d6; } .ds-day-num { font-size: 3.75rem; font-weight: 800; font-stretch: 70%; font-variant-numeric: tabular-nums; margin: .25rem 0 .125rem; } .ds-day-rows { list-style: none; margin: 0; padding: 0 1.5rem; display: flex; flex-direction: column; justify-content: center; background: #f4f1ea; color: #1e1e1e; border-radius: 0 1rem 1rem 0; } .ds-row { display: grid; grid-template-columns: 4.5rem minmax(0,1fr) minmax(6rem,9rem) 7rem; align-items: center; gap: .5rem 1.25rem; padding: 1.125rem 0; } .ds-row + .ds-row { border-top: 1px dashed #858279; } .ds-time { font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: #c4421f; } .ds-title { font-size: 1.125rem; font-weight: 700; margin: 0; text-wrap: balance; } .ds-venue { margin: .125rem 0 0; font-size: .9375rem; color: #5c5b57; } .ds-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .375rem; } .ds-cats li { font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #858279; border-radius: 999px; padding: .1875rem .625rem; } .ds-price { text-align: right; } .ds-flabel { display: block; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: #5c5b57; } .ds-amount { display: block; font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; line-height: 1.15; } .ds-none { display: block; font-size: .9375rem; font-weight: 600; color: #5c5b57; }"
+    },
+    {
+      "name": "Empty State",
+      "kind": "card",
+      "refersTo": "empty-state",
+      "description": "Dashed paper outline on the navy ground with a clear-filters action, in place of the day tickets.",
+      "html": "<div class=\"ds-ground-list\"><div class=\"ds-empty\"><h2>No events match these filters.</h2><p>Try another date or city, or clear the filters to see everything.</p><a href=\"#\" class=\"ds-btn-outline\">Clear filters</a></div></div>",
+      "css": ".ds-ground-list { background: #0e2236; padding: 1.5rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-empty { border: 1px dashed rgba(244,241,234,.35); border-radius: 1rem; padding: 3rem 1.5rem; text-align: center; color: #f4f1ea; } .ds-empty h2 { font-size: 1.5rem; font-weight: 700; margin: 0 0 .5rem; } .ds-empty p { color: #b9c7d6; margin: 0 0 1.25rem; } .ds-btn-outline { display: inline-block; color: #f4f1ea; border: 1px solid #f4f1ea; border-radius: .375rem; padding: .375rem .75rem; font-weight: 600; text-decoration: none; transition: background-color .15s ease-out, color .15s ease-out; } .ds-btn-outline:hover { background: #f4f1ea; color: #16324f; } .ds-btn-outline:focus-visible { outline: 2px solid #d94f30; outline-offset: 2px; }"
     }
   ],
   "narrative": {
     "northStar": "The Ticket Stub and Perforated Edge",
-    "overview": "The product is a box office, so its screens are tickets. A deep harbour-navy shell carries the header and the page ground; on it sits a ticket with a navy stub you keep and a cream paper body you fill in, joined by a line of punched holes and bitten at the two ends of the tear line. Paper exists only inside the ticket. Everything a ticket prints for you (form number, date, later seat and row) is set as a serial: condensed, tabular, vermilion.\n\nThe system is built on Bootstrap 5.3, customised through Sass variables before import, so stock components carry the palette and the work of the world goes into a few signature parts rather than a parallel component library. One family, Archivo variable, does all the talking: narrow widths (72 to 80%) for headings, wordmark and serials, normal width for body and inputs, 90% for small caps field labels. Density is calm and operational: one task per ticket, generous padding, a single full-width action.\n\nThe world was chosen as the refusal of the category default, the centred white card with a logo and a blue button.",
+    "overview": "The product is a box office, so its screens are tickets. A deep harbour-navy shell carries the header and the page ground; on it sits a ticket with a navy stub you keep and a cream paper body you fill in, joined by a line of punched holes and bitten at the two ends of the tear line. Paper exists only inside the ticket. Everything a ticket prints for you (form number, date, later seat and row) is set as a serial: condensed, tabular, vermilion.\n\nLists follow the same material logic at a smaller scale. The public programme is a stack of day tickets on the navy ground: a narrow navy stub carries the date, a perforation tears it from a paper body that lists that day's events as rows separated by dashed rules. Controls that work on the list (search, selects, date presets) sit directly on the ground above it.\n\nThe system is built on Bootstrap 5.3, customised through Sass variables before import, so stock components carry the palette and the work of the world goes into a few signature parts rather than a parallel component library. One family, Archivo variable, does all the talking: narrow widths (72 to 80%) for headings, wordmark and serials, normal width for body and inputs, 90% for small caps field labels. Density is calm and operational: one task per ticket, generous padding, a single full-width action; lists are denser but keep one row per event and one day per ticket.\n\nThe world was chosen as the refusal of the category default, the centred white card with a logo and a blue button.",
     "keyCharacteristics": [
       "Two-material world: navy shell and stub, cream paper only inside the ticket.",
       "Perforation and notched corners at the tear line; stacked vertically on phones with the tear line running across.",
+      "Lists as a running programme: one day ticket per date, a huge condensed date numeral on the stub, event rows on paper.",
       "Serial numbers in condensed tabular vermilion on the stub.",
       "Uppercase letter-spaced field labels, like the printed fields of a ticket.",
       "One family (Archivo), varied by width, not by a second face."
     ],
     "rules": [
-      { "name": "The Paper Is the Ticket Rule", "body": "Paper (#f4f1ea) appears only inside a ticket body. The page ground, header and stub are navy. A paper page background dissolves the ticket.", "section": "colors" },
-      { "name": "The Three Vermilions Rule", "body": "Pick vermilion by surface: vermilion-ink for fills and links on paper, vermilion-lift for anything printed on navy, plain vermilion only for outlines, selection and caret. Each exists for contrast; don't swap them.", "section": "colors" },
-      { "name": "The Width Not Family Rule", "body": "Hierarchy comes from Archivo's width axis and weight. Don't add a second typeface.", "section": "typography" },
-      { "name": "The Field Label Rule", "body": "Uppercase spaced labels name a value or a control directly beneath them, as on a printed ticket. They never sit above a heading as a decorative tag.", "section": "typography" },
-      { "name": "The One Ticket Floats Rule", "body": "Only the ticket casts a shadow. Everything inside it and around it is flat.", "section": "elevation" }
+      {
+        "name": "The Paper Is the Ticket Rule",
+        "body": "Paper (#f4f1ea) as a surface appears only inside a ticket body (account ticket or day ticket). The page ground, header and stubs are navy. A paper page background or a paper card dissolves the ticket. Small paper-toned controls on navy (input wells, the active pill) are controls, not surfaces, and are allowed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Vermilions Rule",
+        "body": "Pick vermilion by surface: vermilion-ink for fills, links and printed times on paper, vermilion-lift for anything printed on navy, plain vermilion only for outlines, selection and caret. Each exists for contrast; don't swap them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Not Family Rule",
+        "body": "Hierarchy comes from Archivo's width axis and weight. Don't add a second typeface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Field Label Rule",
+        "body": "Uppercase spaced labels name a value or a control directly beneath them, as on a printed ticket. They never sit above a heading as a decorative tag. On a day stub the weekday and month are parts of the date itself, read together with the numeral as one heading, not a tag over it.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Ticket Floats Rule",
+        "body": "Only the single account ticket casts a shadow. Everything inside it and around it is flat, and day tickets in a list stay flat on the ground: a stack of floating tickets is noise.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do put every account-like or transactional task on a ticket: navy stub for identity and context, paper body for the work.",
       "Do set printed values (form numbers, dates, seats, prices on stubs) as serials: condensed, tabular figures, vermilion-lift on navy.",
       "Do choose the vermilion by surface: vermilion-ink on paper, vermilion-lift on navy.",
       "Do vary type by Archivo's width axis: narrow for titles and serials, normal for reading and typing.",
-      "Do keep one full-width vermilion-ink primary action per ticket."
+      "Do keep one full-width vermilion-ink primary action per ticket.",
+      "Do present lists of dated things as a programme: one flat day ticket per date, the date on the stub, rows on paper divided by dashed rules.",
+      "Do put list controls (search, selects, date presets, pagination) directly on the navy ground above or below the tickets, never inside a paper panel."
     ],
     "donts": [
       "Don't use paper as a page background or a generic card colour; it belongs inside the ticket.",
       "Don't fall back to the centred white card with a logo and a blue button.",
-      "Don't shadow anything except the ticket.",
+      "Don't shadow anything except the single account ticket; day tickets stay flat.",
+      "Don't use pill corners outside segmented choices and tags (language switch, date presets, category chips).",
       "Don't put an uppercase label above a heading as a tag; labels name the field or control beneath them.",
       "Don't introduce a second typeface."
     ]

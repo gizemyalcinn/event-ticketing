@@ -71,8 +71,9 @@ class EventPolicyTest extends TestCase
         $this->assertTrue($attendee->can('viewAny', Event::class));
     }
 
-    public function test_guest_sees_published_but_not_draft(): void
+    public function test_guest_sees_the_list_and_published_but_not_draft(): void
     {
+        $this->assertTrue(Gate::forUser(null)->allows('viewAny', Event::class));
         $this->assertTrue(Gate::forUser(null)->allows('view', $this->published));
         $this->assertFalse(Gate::forUser(null)->allows('view', $this->draft));
     }
