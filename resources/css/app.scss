@@ -20,6 +20,9 @@ $ink-soft: #5c5b57;       // secondary text on paper (5.4:1)
 $rule: $cerulean;         // borders on paper, 3.1:1 on paper
 $stub-muted: mix(#ffffff, $shell, 70%); // secondary text on the stub
 
+$cursor-arrow: url('../cursors/arrow.svg') 5 4, auto;
+$cursor-pointer: url('../cursors/pointer.svg') 5 4, pointer;
+
 $primary: $yellow;
 $secondary: $shell;
 $danger: #b3261e;
@@ -54,6 +57,18 @@ input, textarea { caret-color: $ink; }
 :focus-visible { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
 .btn:focus-visible { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
 a { text-underline-offset: .18em; }
+
+// Cursor: a yellow arrow on the dark ground and the pale paper alike (dark outline), and a
+// sky arrow with a yellow punch for anything clickable. Plain CSS cursors, so they move
+// with the system pointer, never lag behind it. Text fields keep the I-beam; touch screens
+// have no cursor, so nothing changes there. Hotspot: the arrow tip at (5, 4).
+html { cursor: $cursor-arrow; }
+a[href], summary, label, select,
+.btn, .btn-check + label, [role='button'],
+button:not(:disabled), [type='button']:not(:disabled), [type='reset']:not(:disabled), [type='submit']:not(:disabled),
+[type='checkbox']:not(:disabled), [type='radio']:not(:disabled) { cursor: $cursor-pointer; }
+input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']), textarea { cursor: text; }
+:disabled, .disabled, .btn:disabled { cursor: not-allowed; }
 
 body { min-height: 100vh; display: flex; flex-direction: column; }
 
@@ -285,7 +300,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
         border-radius: $border-radius-lg;
         background: $paper-light;
         color: $ink;
-        cursor: pointer;
+        cursor: $cursor-pointer;
         transition: border-color .15s ease-out, background-color .15s ease-out, color .15s ease-out;
     }
 
@@ -1062,7 +1077,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
         border-radius: 999px;
         padding: .375rem .875rem;
         background: $paper-light;
-        cursor: pointer;
+        cursor: $cursor-pointer;
         transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out;
     }
 
@@ -1272,7 +1287,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 .report-table-toggle {
     margin-top: .75rem;
 
-    summary { color: $ink-soft; font-weight: 600; cursor: pointer; width: fit-content; }
+    summary { color: $ink-soft; font-weight: 600; cursor: $cursor-pointer; width: fit-content; }
     summary:hover { color: $ink; }
     .report-table { margin-top: .75rem; }
 }
