@@ -6,20 +6,22 @@
 // ---------------------------------------------------------------------------
 // Palette (ticket world). Bootstrap variables are set before Bootstrap loads.
 // ---------------------------------------------------------------------------
-$ground: #202b40;         // page ground: slate navy mixed 72/28 with black, so the stub separates from it
-$slate: #2D3C59;          // shell: header, ticket stub
-$sage: #94A378;           // chosen and admitted fills (ground text 5.3:1), secondary text on the ground
-$mustard: #E5BA41;        // brand accent: serials on the stub, primary buttons, focus ring
-$terra: #D1855C;          // signal accent: wordmark dot, selection, error lines and borders on the ground
-$paper: #f4f1ea;          // ticket body only
-$paper-light: #fbfaf6;    // input wells on the ticket body
-$ink: $ground;            // text on paper (12.6:1); links are ink, underlined
-$ink-soft: #5c5b57;       // secondary text on paper
-$rule: #858279;           // borders on paper, >= 3:1 against $paper and $paper-light
-$stub-muted: mix($paper, $slate, 70%); // secondary text on the slate stub, tinted from it
+// None of the four brand colours (#218DAE, #2BBBD7, #FCE59A, #FFD758) is dark, so the ground
+// and the shell are the cerulean taken toward black.
+$ground: #092731;         // page ground: cerulean mixed 28/72 with black
+$shell: #0f3f4e;          // header, ticket stub: cerulean mixed 45/55 with black
+$sky: #2BBBD7;            // chosen and admitted fills (ground text 6.8:1), secondary text on the ground
+$yellow: #FFD758;         // primary buttons, serials on the stub, focus ring, warnings on the ground
+$cerulean: #218DAE;       // rules and borders on paper, wordmark dot, selection, chart hover
+$paper: #FCE59A;          // pale yellow ticket body
+$paper-light: #fef3d2;    // input wells on the ticket body
+$ink: $ground;            // text on paper (12.5:1)
+$ink-soft: #5c5b57;       // secondary text on paper (5.4:1)
+$rule: $cerulean;         // borders on paper, 3.1:1 on paper
+$stub-muted: mix(#ffffff, $shell, 70%); // secondary text on the stub
 
-$primary: $mustard;
-$secondary: $slate;
+$primary: $yellow;
+$secondary: $shell;
 $danger: #b3261e;
 $success: #1f7a4d;
 $body-bg: $ground;
@@ -32,8 +34,8 @@ $border-radius-lg: .5rem;
 $input-bg: $paper-light;
 $input-color: $ink;
 $input-border-color: $rule;
-$input-focus-border-color: $slate;
-$input-focus-box-shadow: 0 0 0 .2rem rgba($slate, .25);
+$input-focus-border-color: $shell;
+$input-focus-box-shadow: 0 0 0 .2rem rgba($shell, .25);
 $input-placeholder-color: #6b6a66;
 $form-check-input-border: 1px solid $rule;
 $form-check-input-bg: $paper-light;
@@ -46,29 +48,29 @@ $focus-ring-color: rgba($ink, .5);
 // ---------------------------------------------------------------------------
 // Browser surfaces
 // ---------------------------------------------------------------------------
-::selection { background: $terra; color: $ground; }
-html { scrollbar-color: $slate $ground; }
+::selection { background: $cerulean; color: $ground; }
+html { scrollbar-color: $shell $ground; }
 input, textarea { caret-color: $ink; }
-:focus-visible { outline: 2px solid $mustard; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
-.btn:focus-visible { outline: 2px solid $mustard; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
+:focus-visible { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
+.btn:focus-visible { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
 a { text-underline-offset: .18em; }
 
 body { min-height: 100vh; display: flex; flex-direction: column; }
 
-// Primary action: ground text on mustard (7.7:1). The dark edge keeps the button's shape on
-// paper, where mustard alone is too close in lightness; on the ground it disappears.
+// Primary action: ground text on yellow (11:1). The dark edge keeps the button's shape on
+// paper, where yellow alone is too close in lightness; on the ground it disappears.
 .btn-primary {
     --bs-btn-color: #{$ground};
-    --bs-btn-bg: #{$mustard};
+    --bs-btn-bg: #{$yellow};
     --bs-btn-border-color: #{$ground};
     --bs-btn-hover-color: #{$ground};
-    --bs-btn-hover-bg: #{mix($mustard, $paper, 55%)};
+    --bs-btn-hover-bg: #{mix($yellow, $paper, 55%)};
     --bs-btn-hover-border-color: #{$ground};
     --bs-btn-active-color: #{$ground};
-    --bs-btn-active-bg: #{mix($mustard, $ground, 88%)};
+    --bs-btn-active-bg: #{mix($yellow, $ground, 88%)};
     --bs-btn-active-border-color: #{$ground};
     --bs-btn-disabled-color: #{$ground};
-    --bs-btn-disabled-bg: #{$mustard};
+    --bs-btn-disabled-bg: #{$yellow};
     --bs-btn-disabled-border-color: #{$ground};
 }
 
@@ -76,7 +78,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 // Site header (on the shell colour)
 // ---------------------------------------------------------------------------
 .site-header {
-    background: $slate;
+    background: $shell;
     padding-block: 1rem;
     border-bottom: 1px solid rgba($paper, .12);
 
@@ -90,7 +92,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         line-height: 1;
     }
 
-    .wordmark-dot { color: $terra; }
+    .wordmark-dot { color: $cerulean; }
 }
 
 .lang-switch {
@@ -110,7 +112,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         border-radius: 999px;
     }
 
-    button[aria-pressed='true'] { background: $paper; color: $slate; }
+    button[aria-pressed='true'] { background: $paper; color: $shell; }
     button:not([aria-pressed='true']):hover { color: $paper; }
 }
 
@@ -153,7 +155,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 }
 
 .ticket-stub {
-    background: $slate;
+    background: $shell;
     color: $paper;
     padding: 2.5rem 2rem 2rem;
     border-radius: 1rem 0 0 1rem;
@@ -217,7 +219,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
         font-stretch: 80%;
         font-variant-numeric: tabular-nums;
         letter-spacing: .02em;
-        color: $mustard;
+        color: $yellow;
         line-height: 1.1;
     }
 }
@@ -228,10 +230,10 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
     .btn-demo {
         --bs-btn-color: #{$paper};
         --bs-btn-border-color: #{rgba($paper, .4)};
-        --bs-btn-hover-color: #{$slate};
+        --bs-btn-hover-color: #{$shell};
         --bs-btn-hover-bg: #{$paper};
         --bs-btn-hover-border-color: #{$paper};
-        --bs-btn-active-color: #{$slate};
+        --bs-btn-active-color: #{$shell};
         --bs-btn-active-bg: #{$paper};
         --bs-btn-padding-y: .375rem;
         --bs-btn-font-size: .875rem;
@@ -263,7 +265,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 
     .form-control { padding: .625rem .75rem; }
     .form-text { color: $ink-soft; }
-    .form-check-input:checked { background-color: $slate; border-color: $slate; }
+    .form-check-input:checked { background-color: $shell; border-color: $shell; }
 
     .btn-primary { padding-block: .75rem; font-size: 1.0625rem; letter-spacing: .01em; }
 }
@@ -305,19 +307,19 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 
     .tile-check svg { width: .75rem; height: .75rem; opacity: 0; }
 
-    .btn-check + label:hover { border-color: $slate; }
+    .btn-check + label:hover { border-color: $shell; }
 
     .btn-check:checked + label {
-        background: $sage;
-        border-color: $sage;
+        background: $sky;
+        border-color: $sky;
         color: $ground;
 
         span { color: $ground; }
-        .tile-check { background: $ground; border-color: $ground; color: $mustard; }
+        .tile-check { background: $ground; border-color: $ground; color: $yellow; }
         .tile-check svg { opacity: 1; }
     }
 
-    .btn-check:focus-visible + label { outline: 2px solid $mustard; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
+    .btn-check:focus-visible + label { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
     .btn-check.is-invalid + label { border-color: $danger; }
 }
 
@@ -433,7 +435,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
     }
 
     a:hover { color: $paper; }
-    a[aria-current='page'] { background: $paper; color: $slate; }
+    a[aria-current='page'] { background: $paper; color: $shell; }
 }
 
 .list-head {
@@ -453,7 +455,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
         margin: 0;
     }
 
-    .list-count { color: $sage; font-variant-numeric: tabular-nums; }
+    .list-count { color: $sky; font-variant-numeric: tabular-nums; }
     .list-count a { color: $paper; font-weight: 600; }
 }
 
@@ -465,7 +467,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 }
 
 .day-stub {
-    background: $slate;
+    background: $shell;
     border-radius: 1rem 0 0 1rem;
     padding: 1.25rem 1.25rem 1.25rem 1.5rem;
     position: relative;
@@ -615,11 +617,11 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
         --bs-pagination-bg: transparent;
         --bs-pagination-color: #{$paper};
         --bs-pagination-border-color: #{rgba($paper, .3)};
-        --bs-pagination-hover-bg: #{$slate};
+        --bs-pagination-hover-bg: #{$shell};
         --bs-pagination-hover-color: #{$paper};
         --bs-pagination-hover-border-color: #{rgba($paper, .5)};
         --bs-pagination-active-bg: #{$paper};
-        --bs-pagination-active-color: #{$slate};
+        --bs-pagination-active-color: #{$shell};
         --bs-pagination-active-border-color: #{$paper};
         --bs-pagination-disabled-bg: transparent;
         --bs-pagination-disabled-color: #{rgba($paper, .4)};
@@ -628,7 +630,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
     }
 }
 
-.demo-note { margin: 2rem 0 0; text-align: center; font-size: .875rem; color: $sage; }
+.demo-note { margin: 2rem 0 0; text-align: center; font-size: .875rem; color: $sky; }
 
 @include media-breakpoint-down(lg) {
     .filter-bar .filter-fields { grid-template-columns: 1fr 1fr; }
@@ -703,13 +705,13 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 }
 
 .status-banner {
-    border: 1px solid $terra;
+    border: 1px solid $yellow;
     border-radius: .5rem;
     padding: .875rem 1.25rem;
     margin-bottom: 1.5rem;
     color: $paper;
 
-    strong { color: $terra; }
+    strong { color: $yellow; }
 }
 
 .ticket-shadow--event { max-width: none; }
@@ -726,7 +728,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
         p { margin: 0; }
         .ticket-field-label { color: $stub-muted; margin-bottom: .25rem; }
         .stub-value { display: block; font-size: 1.125rem; font-weight: 600; }
-        .stub-value.serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $mustard; }
+        .stub-value.serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $yellow; }
         .stub-muted { color: $stub-muted; font-size: .9375rem; margin-top: .125rem; }
     }
 
@@ -778,8 +780,8 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 
     .type-name { font-size: 1.125rem; font-weight: 700; }
     .type-left { color: $ink-soft; font-size: .9375rem; text-align: right; font-variant-numeric: tabular-nums; }
-    // Urgency is a terra tag (ground text 4.9:1): the one place the signal colour sits on paper.
-    .text-low, .text-sold-out { display: inline-block; background: $terra; color: $ground; padding: .125rem .625rem; border-radius: 999px; font-size: .875rem; }
+    // Urgency is a dark tag with yellow text (11:1): it has to stand out on the pale yellow paper.
+    .text-low, .text-sold-out { display: inline-block; background: $ground; color: $yellow; padding: .125rem .625rem; border-radius: 999px; font-size: .875rem; }
     .type-price {
         text-align: right;
         font-size: 1.5rem;
@@ -871,7 +873,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
     .order-event-meta { color: $stub-muted; margin: 0; }
 }
 
-.hold-until { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $terra; }
+.hold-until { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $yellow; }
 
 .order-heading { font-size: 1.25rem; font-weight: 700; margin: 0 0 .5rem; }
 
@@ -903,7 +905,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 
 // My tickets: a day ticket per event, each seat with its QR.
 .pass .day-stub { display: flex; flex-direction: column; gap: 1rem; }
-.pass-time { margin: 0; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $mustard; }
+.pass-time { margin: 0; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $yellow; }
 .pass-body { justify-content: flex-start; padding-block: 1.25rem; }
 .pass-head { padding-bottom: 1rem; border-bottom: 1px dashed $rule; }
 .pass-head .event-title a { color: inherit; }
@@ -974,8 +976,8 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 .manage-main .event-title a { color: inherit; }
 .manage-main .event-title a:hover { text-decoration: underline; }
 .manage-row .event-title { margin: 0; }
-.manage-row:focus-within { outline: 2px solid $mustard; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; border-radius: 1rem; }
-.manage-row.is-past .day-stub { background: mix($slate, $ground, 60%); }
+.manage-row:focus-within { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; border-radius: 1rem; }
+.manage-row.is-past .day-stub { background: mix($shell, $ground, 60%); }
 
 .manage-status, .manage-figure { margin: 0; }
 .manage-figure { text-align: right; }
@@ -983,7 +985,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 .manage-num { font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .manage-none { color: $ink-soft; font-size: .875rem; }
 
-// Status as a printed tag: outline for draft, filled sage for on sale, struck for cancelled.
+// Status as a printed tag: outline for draft, filled sky for on sale, struck for cancelled.
 .status-tag {
     display: inline-block;
     font-size: .6875rem;
@@ -997,7 +999,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
     color: $ink;
     white-space: nowrap;
 
-    &--published { background: $sage; border-color: $sage; color: $ground; }
+    &--published { background: $sky; border-color: $sky; color: $ground; }
     &--cancelled { color: $ink-soft; text-decoration: line-through; }
 }
 
@@ -1018,10 +1020,10 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 .btn-stub {
     --bs-btn-color: #{$paper};
     --bs-btn-border-color: #{rgba($paper, .55)};
-    --bs-btn-hover-color: #{$slate};
+    --bs-btn-hover-color: #{$shell};
     --bs-btn-hover-bg: #{$paper};
     --bs-btn-hover-border-color: #{$paper};
-    --bs-btn-active-color: #{$slate};
+    --bs-btn-active-color: #{$shell};
     --bs-btn-active-bg: #{$paper};
     --bs-btn-font-weight: 600;
     width: 100%;
@@ -1044,7 +1046,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 .manage-error { margin: 0 0 1.25rem; }
 .legend-note { text-transform: none; letter-spacing: 0; font-weight: 500; color: $ink-soft; }
 
-// Category choices: tags that fill with sage when chosen.
+// Category choices: tags that fill with sky when chosen.
 .category-picks {
     display: flex;
     flex-wrap: wrap;
@@ -1064,9 +1066,9 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
         transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out;
     }
 
-    .btn-check + label:hover { border-color: $slate; }
-    .btn-check:checked + label { background: $sage; border-color: $sage; color: $ground; }
-    .btn-check:focus-visible + label { outline: 2px solid $mustard; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
+    .btn-check + label:hover { border-color: $shell; }
+    .btn-check:checked + label { background: $sky; border-color: $sky; color: $ground; }
+    .btn-check:focus-visible + label { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
 }
 
 // The edit ticket is wider than the account ticket: the type rows need the room.
@@ -1128,7 +1130,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 
 .door-count {
     .ticket-field-label { color: $stub-muted; }
-    .serial { font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $mustard; line-height: 1; }
+    .serial { font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $yellow; line-height: 1; }
 }
 
 .door { display: flex; flex-direction: column; gap: 1.25rem; }
@@ -1171,7 +1173,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
     background: $danger;
     color: #fff;
 
-    &[data-state='admitted'] { background: $sage; color: $ground; }
+    &[data-state='admitted'] { background: $sky; color: $ground; }
     &[data-state='error'] { background: transparent; color: $ink; border: 1px solid $rule; }
 
     p { margin: 0; }
@@ -1203,14 +1205,14 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 // ---------------------------------------------------------------------------
 .filter-bar .filter-fields--users { grid-template-columns: minmax(16rem, 1fr) 12rem max-content; max-width: 46rem; }
 .filter-bar .filter-fields--range { grid-template-columns: 11rem 11rem max-content; width: auto; align-items: end; }
-.filter-label { display: block; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: $sage; margin-bottom: .375rem; }
-.filter-error { color: $terra; font-weight: 600; margin: 0; }
-.flash--error { border-color: $terra; }
+.filter-label { display: block; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: $sky; margin-bottom: .375rem; }
+.filter-error { color: $yellow; font-weight: 600; margin: 0; }
+.flash--error { border-color: $yellow; }
 
 // Users: a flat ticket whose stub shows which slice of the list this page is.
 .ledger-stub { display: flex; flex-direction: column; gap: .25rem; }
 .ledger-stub .ticket-field-label { color: $stub-muted; }
-.ledger-stub .serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $mustard; }
+.ledger-stub .serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $yellow; }
 .ledger-rows { justify-content: flex-start; }
 
 .user-row {
@@ -1248,7 +1250,7 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 
 .report-figure .ticket-field-label { color: $stub-muted; margin-bottom: .25rem; }
 .report-figure .stub-value { display: block; font-size: 1.375rem; font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; }
-.report-figure--lead .serial { display: block; font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $mustard; line-height: 1; }
+.report-figure--lead .serial { display: block; font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $yellow; line-height: 1; }
 .report-figures { display: grid; gap: 1rem; }
 
 .report-heading { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
@@ -1261,10 +1263,10 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
     .chart-grid { stroke: rgba($ink, .14); stroke-width: 1; }
     .chart-axis { fill: $ink-soft; font-size: 11px; font-variant-numeric: tabular-nums; }
     .chart-label { fill: $ink; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .chart-bar { fill: $slate; transition: fill .15s ease-out; }
+    .chart-bar { fill: $shell; transition: fill .15s ease-out; }
     .chart-hit { fill: transparent; }
-    .chart-col:hover .chart-bar { fill: $terra; }
-    .chart-col:hover .chart-hit { fill: rgba($slate, .06); }
+    .chart-col:hover .chart-bar { fill: $cerulean; }
+    .chart-col:hover .chart-hit { fill: rgba($shell, .06); }
 }
 
 .report-table-toggle {
