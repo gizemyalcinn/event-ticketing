@@ -79,4 +79,19 @@ class EventController extends Controller
 
         return [$from->utc(), $to->utc()];
     }
+
+    public function show(Event $event): View
+    {
+        // Drafts and cancelled events exist only for their owner and admins; for everyone else
+        // they are "not found" (404), so the URL does not reveal that a hidden event exists.
+        abort_unless(Gate::allows('view', $event), 404);
+
+        $event->load([
+            'venue',
+            'categories',
+            'ticketTypes' => fn ($q) => $q->withSold()->orderBy('price'),
+        ]);
+
+        return view('events.show', ['event' => $event]);
+    }
 }

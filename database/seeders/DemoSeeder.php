@@ -70,11 +70,15 @@ class DemoSeeder extends Seeder
                     $categories->whereIn('name', $names)->pluck('id')
                 );
 
+                // One base price per event, so Öğrenci < Normal < VIP (₺25 steps, in kuruş).
+                $base = fake()->numberBetween(8, 30) * 2500;
+                $step = fn (float $amount) => (int) round($amount / 2500) * 2500;
+
                 TicketType::factory(3)
                     ->state(new Sequence(
-                        ['name' => 'Normal'],
-                        ['name' => 'VIP'],
-                        ['name' => 'Öğrenci'],
+                        ['name' => 'Öğrenci', 'price' => $step($base * .6)],
+                        ['name' => 'Normal', 'price' => $base],
+                        ['name' => 'VIP', 'price' => $step($base * 2)],
                     ))
                     ->create(['event_id' => $event->id]);
             });

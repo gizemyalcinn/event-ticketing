@@ -88,7 +88,8 @@
                         </time>
 
                         <div class="event-main">
-                            <h3 class="event-title">{{ $event->title }}</h3>
+                            {{-- stretched-link makes the whole row clickable while the link text stays the title. --}}
+                            <h3 class="event-title"><a href="{{ route('events.show', $event) }}" class="stretched-link">{{ $event->title }}</a></h3>
                             <p class="event-venue">{{ $event->venue->name }} · {{ $event->venue->city }}</p>
                         </div>
 

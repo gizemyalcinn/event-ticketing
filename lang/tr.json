@@ -48,5 +48,21 @@
     "No events match these filters.": "Bu filtrelere uyan etkinlik yok.",
     "No upcoming events yet.": "Henüz yaklaşan etkinlik yok.",
     "Try another date or city, or clear the filters to see everything.": "Başka bir tarih ya da şehir dene veya filtreleri temizleyip hepsini gör.",
-    "Demo data: these events, venues and prices are invented for the demo.": "Demo verisi: bu etkinlikler, mekanlar ve fiyatlar demo için uyduruldu."
+    "Demo data: these events, venues and prices are invented for the demo.": "Demo verisi: bu etkinlikler, mekanlar ve fiyatlar demo için uyduruldu.",
+    "All events": "Tüm etkinlikler",
+    "Draft": "Taslak",
+    "Cancelled": "İptal edildi",
+    "This event is not visible to the public. Only you and admins can see this page.": "Bu etkinlik herkese görünmüyor. Bu sayfayı yalnızca sen ve yöneticiler görebilir.",
+    "When and where": "Ne zaman, nerede",
+    "Time": "Saat",
+    "Venue": "Mekan",
+    "Event no.": "Etkinlik no.",
+    "Ticket types": "Bilet türleri",
+    "Sold out": "Tükendi",
+    "Last :count ticket|Last :count tickets": "Son :count bilet|Son :count bilet",
+    ":count left": "Kalan :count",
+    "No ticket types yet.": "Henüz bilet türü yok.",
+    "This event has ended.": "Bu etkinlik sona erdi.",
+    "Ticket sales open soon.": "Bilet satışı yakında açılıyor.",
+    "This event was cancelled; no tickets are sold.": "Bu etkinlik iptal edildi; bilet satılmıyor."
 }

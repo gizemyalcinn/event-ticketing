@@ -503,7 +503,17 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     padding: 1.125rem 0;
 
     & + & { border-top: 1px dashed $rule; }
+
+    position: relative;
+    transition: background-color .15s ease-out;
+
+    &:hover { background: $paper-light; }
+    &:focus-within { outline: 2px solid $vermilion; outline-offset: -2px; border-radius: .375rem; }
 }
+
+.event-title a { color: inherit; text-decoration: none; }
+.event-title a:focus-visible { outline: none; }
+.event-row:hover .event-title a { text-decoration: underline; }
 
 .event-time {
     font-size: 1.25rem;
@@ -647,4 +657,129 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
         &::-webkit-scrollbar { display: none; }
         a { scroll-snap-align: start; flex: none; }
     }
+}
+
+// ---------------------------------------------------------------------------
+// Event detail: the page is one admission ticket
+// ---------------------------------------------------------------------------
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    margin-bottom: 1.5rem;
+    color: $paper;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+}
+
+.status-banner {
+    border: 1px solid $vermilion-lift;
+    border-radius: .5rem;
+    padding: .875rem 1.25rem;
+    margin-bottom: 1.5rem;
+    color: $paper;
+
+    strong { color: $vermilion-lift; }
+}
+
+.ticket-shadow--event { max-width: none; }
+
+// Category chips printed on the navy stub.
+.event-cats.stub-cats li { color: $paper; border-color: rgba($paper, .5); }
+
+.ticket--event {
+    --stub-width: 18rem;
+
+    .ticket-stub {
+        padding: 2.25rem 2rem 2rem;
+
+        p { margin: 0; }
+        .ticket-field-label { color: $stub-muted; margin-bottom: .25rem; }
+        .stub-value { display: block; font-size: 1.125rem; font-weight: 600; }
+        .stub-value.serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $vermilion-lift; }
+        .stub-muted { color: $stub-muted; font-size: .9375rem; margin-top: .125rem; }
+    }
+
+    .ticket-body { padding: 2.25rem 2.75rem 2.5rem; }
+}
+
+.event-date {
+    display: flex;
+    flex-direction: column;
+
+    .event-date-num {
+        font-size: 6rem;
+        font-weight: 800;
+        font-stretch: 68%;
+        line-height: .9;
+        font-variant-numeric: tabular-nums;
+        margin: .125rem 0 .375rem;
+    }
+}
+
+.event-heading {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 800;
+    font-stretch: 72%;
+    line-height: .95;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    margin: .875rem 0 1.25rem;
+}
+
+.event-description { max-width: 68ch; font-size: 1.0625rem; line-height: 1.6; margin: 0; text-wrap: pretty; }
+
+.ticket-types {
+    margin-top: 2rem;
+    border-top: 1px solid $rule;
+
+    h2 { font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 .25rem; }
+}
+
+.type-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 7rem;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1rem 0;
+
+    & + & { border-top: 1px dashed $rule; }
+
+    .type-name { font-size: 1.125rem; font-weight: 700; }
+    .type-left { color: $ink-soft; font-size: .9375rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .text-low, .text-sold-out { color: $vermilion-ink; }
+    .type-price {
+        text-align: right;
+        font-size: 1.5rem;
+        font-weight: 700;
+        font-stretch: 80%;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &.is-sold-out .type-price { color: $ink-soft; text-decoration: line-through; }
+}
+
+.types-note { margin: .75rem 0 0; color: $ink-soft; }
+
+@include media-breakpoint-down(md) {
+    .ticket--event {
+        .ticket-stub {
+            padding: 1.5rem 1.5rem 1.25rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem 1.5rem;
+        }
+
+        .event-date { grid-row: span 2; }
+        .event-date .event-date-num { font-size: 4rem; }
+        .stub-serial { grid-column: 1 / -1; }
+        .ticket-body { padding: 1.75rem 1.5rem 2rem; }
+    }
+
+    .type-row { grid-template-columns: minmax(0, 1fr) auto; gap: .125rem 1rem; }
+    .type-row .type-left { grid-row: 2; text-align: left; }
+    .type-row .type-price { grid-row: 1 / span 2; align-self: center; }
 }

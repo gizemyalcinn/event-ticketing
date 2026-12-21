@@ -12,6 +12,7 @@ use Illuminate\Validation\Rule;
 // The event list is the home page; /events shows the same list.
 Route::get('/', [EventController::class, 'index'])->name('home');
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
+Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
 
 // Language switch: remembers the choice in the session and goes back.
 Route::post('/locale', function (Request $request) {
