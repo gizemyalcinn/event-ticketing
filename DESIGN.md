@@ -630,6 +630,21 @@ One ticket per date in a programme. A 10rem shell stub holds the date as a headi
 ### Event Row
 One event on a day ticket: start time as a Row Serial in ink; title (Title) over venue and city (ink-soft, joined by a middle dot); category chips; and a price block with the FROM label (Label Small, ink-soft) over the lowest price as a Row Serial in ink. An event with no ticket types shows the TICKETS label over "Not on sale yet" in ink-soft body weight instead of a price. The whole row is a link to the event: the title's link stretches over the row; hover fills the row paper-light (0.15s ease-out) and underlines the title, keyboard focus draws a 2px yellow outline inset on the row with 0.375rem corners.
 
+### Error Ticket
+Every error page (403, 404, 419, 429, 500, 503) is a voided account ticket: the stub carries the headline ("Page not found") and "This ticket is void.", the status code is the stub's form number and is printed again in Display type on the paper, with one sentence on what happened and the yellow primary "Back to events". Error pages send noindex.
+
+### Legal Ticket
+Privacy and Terms are account tickets whose body is reading text: max 62ch, 1.6 line height, uppercase 800 section heads, cookie names in a paper-light code chip. The stub links to the other legal page.
+
+### Site Footer
+One quiet line on the ground under every page, above a 12% paper hairline: the site name and "a portfolio project: no real tickets or payments" in stub-muted, then underlined paper links to Privacy, Terms of use and the GitHub repository (the contact point).
+
+### Buy Bar (phones, event page)
+A shell bar fixed to the bottom of the screen on an event that is on sale: the cheapest available price in yellow serial type under a FROM label, and a yellow "Get tickets" button that jumps to the ticket types. It slides away while the order button itself is on screen. Never on tablets or desktop, where the order button is in view.
+
+### Busy Button
+A submitted form's button shows a small spinning ring before its label and every submit button of that form is disabled until the next page loads, so a slow server never takes a second order. Reduced motion: the ring stands still.
+
 ### Empty State
 Shown in place of the day tickets: the dashed paper outline on the ground, a centred 1.5rem bold heading in paper and, when filters are active, a stub-muted line suggesting what to change and an outline "Clear filters" button. Without filters only the heading shows.
 

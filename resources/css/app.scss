@@ -1422,3 +1422,127 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 @media (forced-colors: active) {
     .picker-option.is-active { outline: 2px solid Highlight; }
 }
+
+// ---------------------------------------------------------------------------
+// Site footer: one quiet line on the ground, the legal pages and the contact link.
+.site-footer {
+    border-top: 1px solid rgba($paper, .12);
+    padding-block: 1.25rem;
+    font-size: .875rem;
+    color: $stub-muted;
+}
+
+.footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+
+    nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+
+    a {
+        color: $paper;
+        text-underline-offset: .2em;
+
+        &:hover, &[aria-current='page'] { color: #fff; }
+        &[aria-current='page'] { text-decoration-thickness: 2px; }
+    }
+}
+
+// Error pages: a voided ticket, the status code printed large on the paper.
+.error-code {
+    margin: 0 0 .75rem;
+    font-size: clamp(4.5rem, 12vw, 7rem);
+    font-weight: 800;
+    font-stretch: 72%;
+    line-height: .85;
+    letter-spacing: -.02em;
+    color: $ink;
+}
+
+.error-message { font-size: 1.125rem; max-width: 38ch; margin: 0 0 1.75rem; }
+.error-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+// Privacy and terms: reading text inside the ticket body.
+.legal {
+    max-width: 62ch;
+    line-height: 1.6;
+
+    .legal-lead { font-size: 1.0625rem; font-weight: 600; }
+
+    h2 {
+        margin: 1.75rem 0 .5rem;
+        font-size: 1.125rem;
+        font-weight: 800;
+        font-stretch: 85%;
+        text-transform: uppercase;
+        letter-spacing: .02em;
+    }
+
+    ul { padding-left: 1.25rem; }
+    li + li { margin-top: .375rem; }
+    code { color: $ink; background: $paper-light; padding: .0625rem .3125rem; border-radius: .25rem; font-size: .875em; }
+    a { color: $ink; font-weight: 600; }
+    > :last-child { margin-bottom: 0; }
+}
+
+.legal-ticket .ticket-stub { align-self: stretch; }
+
+// Busy: a submitted form's button while the next page loads (resources/js/busy.js).
+.btn.is-busy {
+    cursor: progress;
+    opacity: 1;
+
+    &::before {
+        content: '';
+        display: inline-block;
+        width: .875em;
+        height: .875em;
+        margin-right: .5em;
+        vertical-align: -.125em;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: busy-spin .7s linear infinite;
+    }
+}
+
+@keyframes busy-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn.is-busy::before { animation: none; border-right-color: currentColor; opacity: .6; }
+}
+
+// Buy bar: on phones the way to the tickets stays on screen from the top of an event page.
+// It slides away once the order button itself is in view (resources/js/buy-bar.js).
+.buy-bar { display: none; }
+
+@include media-breakpoint-down(md) {
+    .buy-bar {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 1030;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+        background: $shell;
+        border-top: 1px solid rgba($paper, .15);
+        color: $paper;
+        transition: transform .2s ease-out, visibility .2s;
+
+        &.is-hidden { transform: translateY(100%); visibility: hidden; }
+        .ticket-field-label { display: block; color: $stub-muted; }
+        strong { font-size: 1.25rem; font-weight: 700; font-stretch: 80%; color: $yellow; font-variant-numeric: tabular-nums; }
+        .btn { padding-inline: 1.75rem; }
+    }
+
+    // Room under the footer, so the bar never covers its last line.
+    body:has(.buy-bar) .site-footer { padding-bottom: 5.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .buy-bar { transition: none; }
+}

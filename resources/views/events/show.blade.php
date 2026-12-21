@@ -14,9 +14,15 @@
     // Quantity pickers only for signed-in visitors: a guest's choice would be lost at sign-in.
     $soldOut = $event->ticketTypes->isNotEmpty() && $event->ticketTypes->every(fn ($t) => $t->remaining() === 0);
     $canBuy = $onSale && ! $soldOut && auth()->check();
+    // Cheapest ticket still available, for the phone's buy bar.
+    $fromPrice = $event->ticketTypes->filter(fn ($t) => $t->remaining() > 0)->min('price');
+    // Search result and link preview: when and where first, then the organizer's text.
+    $summary = $start->translatedFormat('j F Y, H:i').' · '.$event->venue->name.', '.$event->venue->city.'.'
+        .($event->description ? ' '.$event->description : '');
 @endphp
 
-<x-layouts.app :title="$event->title" wide>
+<x-layouts.app :title="$event->title" :description="$summary"
+               :robots="$event->status === EventStatus::Published ? null : 'noindex'" wide>
     <a href="{{ route('home') }}" class="back-link">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         {{ __('All events') }}
@@ -159,6 +165,13 @@
             </div>
         </article>
     </div>
+
+    @if ($onSale && $fromPrice !== null)
+        <div class="buy-bar" data-buy-bar>
+            <span><span class="ticket-field-label">{{ __('From') }}</span> <strong>{{ Money::format($fromPrice) }}</strong></span>
+            <a href="#types-title" class="btn btn-primary">{{ __('Get tickets') }}</a>
+        </div>
+    @endif
 
     @if (config('app.demo_mode'))
         <p class="demo-note">{{ __('Demo data: these events, venues and prices are invented for the demo.') }}</p>

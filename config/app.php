@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // The public source code: linked from the footer and the legal pages, the place for contact.
+    'repo_url' => env('APP_REPO_URL', 'https://github.com/gizemyalcinn/event-ticketing'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

@@ -10,6 +10,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Organizer\CheckInController;
 use App\Http\Controllers\Organizer\EventController as OrganizerEventController;
 use App\Http\Controllers\Organizer\TicketTypeController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\TicketController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
@@ -20,6 +21,12 @@ use Illuminate\Validation\Rule;
 Route::get('/', [EventController::class, 'index'])->name('home');
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
 Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+
+// Legal pages and the files search engines read.
+Route::view('/privacy', 'legal.privacy')->name('legal.privacy');
+Route::view('/terms', 'legal.terms')->name('legal.terms');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 
 // Language switch: remembers the choice in the session and goes back.
 Route::post('/locale', function (Request $request) {
@@ -73,3 +80,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/export', [ReportController::class, 'export'])->name('reports.export');
 });
+
+// Unknown addresses: answered here, inside the web middleware, so the 404 page knows the
+// visitor's language and whether they are signed in.
+Route::fallback(fn () => abort(404));
