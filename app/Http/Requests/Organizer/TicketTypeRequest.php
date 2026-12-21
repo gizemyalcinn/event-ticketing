@@ -48,6 +48,16 @@ class TicketTypeRequest extends FormRequest
         ];
     }
 
+    /**
+     * "name" means a person's name everywhere else; here it is the ticket type's.
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return ['name' => __('validation.attributes.ticket_type_name')];
+    }
+
     /** @return array{name: string, price: int, quantity: int} */
     public function typeAttributes(): array
     {

@@ -195,6 +195,23 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'account_type' => 'account type',
+        'ticket_type_name' => 'ticket type name',
+        'title' => 'event name',
+        'venue_id' => 'venue',
+        'starts_at' => 'start',
+        'ends_at' => 'end',
+        'categories.*' => 'category',
+        'quantities' => 'ticket quantity',
+        'quantities.*' => 'ticket quantity',
+        'q' => 'search',
+        'when' => 'date',
+        'from' => 'start date',
+        'to' => 'end date',
+        'roles.*' => 'role',
+        'code' => 'ticket code',
+        'device_name' => 'device name',
+    ],
 
 ];
