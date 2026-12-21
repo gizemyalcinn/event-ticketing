@@ -204,6 +204,14 @@ docker compose exec app php artisan test        # 105 tests, in-memory SQLite
 docker compose exec app vendor/bin/pint --test  # code style
 ```
 
+## Deployment
+
+The live demo runs on [Render](https://render.com) from [`render.yaml`](render.yaml): a Docker web
+service built with [`Dockerfile.render`](Dockerfile.render) (Vite assets and production Composer
+dependencies built in separate stages, OPcache without file checks) and a managed PostgreSQL database.
+On start-up, [`docker/render-start.sh`](docker/render-start.sh) caches config, routes and views, runs
+migrations and seeds the demo data only when the database is empty.
+
 ## Tech stack
 
 PHP 8.2 · Laravel 12 · PostgreSQL 16 · Laravel Sanctum · Scramble (OpenAPI docs) · Blade ·

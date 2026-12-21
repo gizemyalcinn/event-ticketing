@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use App\Services\OrderService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -16,3 +17,14 @@ Artisan::command('orders:expire', function (OrderService $orders) {
 })->purpose('Cancel unpaid orders past their hold');
 
 Schedule::command('orders:expire')->everyMinute();
+
+// Live demo start-up: fill an empty database with the demo data once; later restarts keep it.
+Artisan::command('demo:seed-if-empty', function () {
+    if (User::query()->exists()) {
+        $this->info('Database already has data; not seeding.');
+
+        return;
+    }
+
+    $this->call('db:seed', ['--force' => true]);
+})->purpose('Seed the demo data when the database is empty');

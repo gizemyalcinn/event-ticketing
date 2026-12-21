@@ -1,0 +1,36 @@
+# Render Blueprint for the live demo: one web service built from Dockerfile.render and a
+# PostgreSQL database. Create it in Render with New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: kocan
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /up
+    envVars:
+      - key: APP_KEY
+        sync: false # paste the output of `php artisan key:generate --show`
+      - key: APP_NAME
+        value: koçan
+      - key: APP_LOCALE
+        value: tr
+      - key: DEMO_MODE
+        value: "true"
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: kocan-db
+          property: connectionString
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: LOG_LEVEL
+        value: warning
+
+databases:
+  - name: kocan-db
+    plan: free
+    region: frankfurt
+    databaseName: kocan
+    user: kocan

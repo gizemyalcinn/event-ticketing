@@ -13,7 +13,8 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
         ]);
 
-        if (app()->environment('local')) {
+        // Invented users, events and orders: for development and the live demo only.
+        if (app()->environment('local') || config('app.demo_mode')) {
             $this->call(DemoSeeder::class);
         }
     }
