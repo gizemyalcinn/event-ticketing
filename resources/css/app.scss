@@ -1,0 +1,364 @@
+// ---------------------------------------------------------------------------
+// Fonts: Archivo variable (weight 100-900, width 62-125%), self-hosted.
+// ---------------------------------------------------------------------------
+@import '@fontsource-variable/archivo/standard.css';
+
+// ---------------------------------------------------------------------------
+// Palette (ticket world). Bootstrap variables are set before Bootstrap loads.
+// ---------------------------------------------------------------------------
+$harbour: #16324f;        // shell: header, ticket stub
+$harbour-deep: #0e2236;   // page ground: one step deeper so the navy stub separates from it
+$paper: #f4f1ea;          // ticket body only
+$paper-light: #fbfaf6;    // input wells on the ticket body
+$ink: #1e1e1e;            // text on paper
+$ink-soft: #5c5b57;       // secondary text on paper
+$rule: #858279;           // borders on paper, >= 3:1 against $paper and $paper-light
+$vermilion: #d94f30;      // brand: serials, perforation accents
+$vermilion-ink: #c4421f;  // primary buttons (white text passes 4.5:1)
+$vermilion-lift: #f0775a; // vermilion on navy (contrast)
+$stub-muted: #b9c7d6;     // secondary text on navy
+
+$primary: $vermilion-ink;
+$secondary: $harbour;
+$danger: #b3261e;
+$success: #1f7a4d;
+$body-bg: $harbour-deep;
+$body-color: $paper;
+$link-color: $vermilion-ink;
+$font-family-sans-serif: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$headings-font-weight: 700;
+$border-radius: .375rem;
+$border-radius-lg: .5rem;
+$input-bg: $paper-light;
+$input-color: $ink;
+$input-border-color: $rule;
+$input-focus-border-color: $harbour;
+$input-focus-box-shadow: 0 0 0 .2rem rgba($harbour, .25);
+$input-placeholder-color: #6b6a66;
+$form-check-input-border: 1px solid $rule;
+$form-check-input-bg: $paper-light;
+$form-label-font-weight: 600;
+$btn-font-weight: 600;
+$focus-ring-color: rgba($vermilion, .5);
+
+@import 'bootstrap/scss/bootstrap';
+
+// ---------------------------------------------------------------------------
+// Browser surfaces
+// ---------------------------------------------------------------------------
+::selection { background: $vermilion; color: #fff; }
+html { scrollbar-color: $harbour $harbour-deep; }
+input, textarea { caret-color: $vermilion; }
+:focus-visible { outline: 2px solid $vermilion; outline-offset: 2px; }
+.btn:focus-visible { outline: 2px solid $vermilion; outline-offset: 2px; box-shadow: none; }
+a { text-underline-offset: .18em; }
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+
+// ---------------------------------------------------------------------------
+// Site header (on the shell colour)
+// ---------------------------------------------------------------------------
+.site-header {
+    background: $harbour;
+    padding-block: 1rem;
+    border-bottom: 1px solid rgba($paper, .12);
+
+    .wordmark {
+        font-size: 1.75rem;
+        font-weight: 800;
+        font-stretch: 75%;
+        letter-spacing: -.01em;
+        color: $paper;
+        text-decoration: none;
+        line-height: 1;
+    }
+
+    .wordmark-dot { color: $vermilion-lift; }
+}
+
+.lang-switch {
+    display: inline-flex;
+    border: 1px solid rgba($paper, .35);
+    border-radius: 999px;
+    padding: .125rem;
+
+    button {
+        border: 0;
+        background: transparent;
+        color: $stub-muted;
+        font-weight: 600;
+        font-size: .8125rem;
+        letter-spacing: .06em;
+        padding: .25rem .625rem;
+        border-radius: 999px;
+    }
+
+    button[aria-pressed='true'] { background: $paper; color: $harbour; }
+    button:not([aria-pressed='true']):hover { color: $paper; }
+}
+
+.header-user { color: $stub-muted; font-size: .9375rem; }
+
+// ---------------------------------------------------------------------------
+// The ticket: stub + perforation + body
+// ---------------------------------------------------------------------------
+$notch: 14px;      // radius of the half-circle bites at the tear line
+$stub-width: 36%;
+$hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
+
+// The shadow lives on a wrapper: a mask on the ticket itself would erase its own filter.
+.ticket-shadow {
+    max-width: 58rem;
+    margin-inline: auto;
+    filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .35)) drop-shadow(0 2px 4px rgba(0, 0, 0, .25));
+}
+
+.ticket {
+    --stub-width: #{$stub-width};
+    display: grid;
+    grid-template-columns: var(--stub-width) 1fr;
+    border-radius: 1rem;
+    // Two bites cut out where the tear line meets the top and bottom edge.
+    mask:
+        radial-gradient(circle $notch at var(--stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle $notch at var(--stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.ticket-stub {
+    background: $harbour;
+    color: $paper;
+    padding: 2.5rem 2rem 2rem;
+    border-radius: 1rem 0 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+
+    // Perforation: a column of punched holes along the stub's right edge.
+    &::after {
+        content: '';
+        position: absolute;
+        top: $notch + 8px;
+        bottom: $notch + 8px;
+        right: -3px;
+        width: 6px;
+        background: $hole center top / 6px 14px repeat-y;
+        z-index: 1;
+    }
+
+    h1 {
+        font-size: clamp(2.25rem, 5vw, 3.25rem);
+        font-stretch: 72%;
+        font-weight: 800;
+        line-height: .95;
+        letter-spacing: -.015em;
+        text-transform: uppercase;
+        margin: 0;
+        text-wrap: balance;
+    }
+
+    .stub-lead { color: $stub-muted; margin: 0; max-width: 28ch; }
+
+    .stub-switch a { color: $paper; font-weight: 600; }
+    .stub-switch a:hover { color: #fff; }
+}
+
+.ticket-field-label {
+    display: block;
+    font-size: .6875rem;
+    font-weight: 700;
+    font-stretch: 90%;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.stub-serial {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px dashed rgba($paper, .3);
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+
+    .ticket-field-label { color: $stub-muted; }
+
+    .serial {
+        font-size: 1.5rem;
+        font-weight: 700;
+        font-stretch: 80%;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: .02em;
+        color: $vermilion-lift;
+        line-height: 1.1;
+    }
+}
+
+.demo-logins {
+    .ticket-field-label { color: $stub-muted; margin-bottom: .5rem; }
+
+    .btn-demo {
+        --bs-btn-color: #{$paper};
+        --bs-btn-border-color: #{rgba($paper, .4)};
+        --bs-btn-hover-color: #{$harbour};
+        --bs-btn-hover-bg: #{$paper};
+        --bs-btn-hover-border-color: #{$paper};
+        --bs-btn-active-color: #{$harbour};
+        --bs-btn-active-bg: #{$paper};
+        --bs-btn-padding-y: .375rem;
+        --bs-btn-font-size: .875rem;
+        width: 100%;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn-demo small { opacity: .8; font-weight: 500; }
+}
+
+.ticket-body {
+    background: $paper;
+    color: $ink;
+    padding: 2.5rem 2.5rem 2.25rem;
+    border-radius: 0 1rem 1rem 0;
+    position: relative;
+
+    .form-label {
+        font-size: .75rem;
+        font-weight: 700;
+        font-stretch: 90%;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        margin-bottom: .375rem;
+    }
+
+    .form-control { padding: .625rem .75rem; }
+    .form-text { color: $ink-soft; }
+    .form-check-input:checked { background-color: $harbour; border-color: $harbour; }
+
+    .btn-primary { padding-block: .75rem; font-size: 1.0625rem; letter-spacing: .01em; }
+}
+
+// Account type: two choices that look like ticket classes.
+.account-type {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+
+    .btn-check + label {
+        position: relative;
+        display: block;
+        height: 100%;
+        padding: .875rem 2.5rem .875rem 1rem;
+        border: 1px solid $rule;
+        border-radius: $border-radius-lg;
+        background: $paper-light;
+        color: $ink;
+        cursor: pointer;
+        transition: border-color .15s ease-out, background-color .15s ease-out, color .15s ease-out;
+    }
+
+    .btn-check + label strong { display: block; font-size: 1rem; }
+    .btn-check + label span { display: block; font-size: .8125rem; color: $ink-soft; margin-top: .125rem; }
+
+    // The check stamp: an empty ring, filled when chosen.
+    .btn-check + label .tile-check {
+        position: absolute;
+        top: .875rem;
+        right: .875rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 1.5px solid $rule;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+    }
+
+    .tile-check svg { width: .75rem; height: .75rem; opacity: 0; }
+
+    .btn-check + label:hover { border-color: $harbour; }
+
+    .btn-check:checked + label {
+        background: $harbour;
+        border-color: $harbour;
+        color: $paper;
+
+        span { color: $stub-muted; }
+        .tile-check { background: $vermilion-lift; border-color: $vermilion-lift; }
+        .tile-check svg { opacity: 1; }
+    }
+
+    .btn-check:focus-visible + label { outline: 2px solid $vermilion; outline-offset: 2px; }
+    .btn-check.is-invalid + label { border-color: $danger; }
+}
+
+// Phone: the ticket stands upright, the tear line runs across.
+@include media-breakpoint-down(md) {
+    .ticket {
+        grid-template-columns: 1fr;
+        mask: none; // the bites are cut from each half instead (below)
+    }
+
+    // Each half loses a quarter circle at the two corners that meet the tear line.
+    .ticket-stub {
+        border-radius: 1rem 1rem 0 0;
+        padding: 1.75rem 1.5rem 1.5rem;
+        gap: 1.125rem;
+        mask:
+            radial-gradient(circle $notch at 0 100%, transparent 98%, #000) left / 51% 100% no-repeat,
+            radial-gradient(circle $notch at 100% 100%, transparent 98%, #000) right / 51% 100% no-repeat;
+
+        // Top half of the punched holes, sitting on the stub's bottom edge.
+        &::after {
+            top: auto;
+            bottom: 0;
+            left: $notch + 6px;
+            right: $notch + 6px;
+            width: auto;
+            height: 3px;
+            background: $hole left top / 14px 6px repeat-x;
+        }
+    }
+
+    .ticket-body {
+        border-radius: 0 0 1rem 1rem;
+        padding: 1.75rem 1.5rem;
+        mask:
+            radial-gradient(circle $notch at 0 0, transparent 98%, #000) left / 51% 100% no-repeat,
+            radial-gradient(circle $notch at 100% 0, transparent 98%, #000) right / 51% 100% no-repeat;
+
+        // Bottom half of the punched holes.
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: $notch + 6px;
+            right: $notch + 6px;
+            height: 3px;
+            background: $hole left bottom / 14px 6px repeat-x;
+        }
+    }
+
+    // Keep the form close to the top on phones: drop the lead line, shrink the stamp.
+    .ticket-stub .stub-lead { display: none; }
+    .stub-serial { margin-top: 0; padding-top: .875rem; }
+    .stub-serial .serial { font-size: 1.125rem; }
+    .demo-logins .d-grid { grid-template-columns: repeat(3, 1fr); }
+    .demo-logins .btn-demo { justify-content: center; text-align: center; }
+    .demo-logins .btn-demo small { display: none; }
+}
+
+@include media-breakpoint-down(sm) {
+    .account-type { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}
+
+// ---------------------------------------------------------------------------
+// Simple pages on the navy ground
+// ---------------------------------------------------------------------------
+.page-intro { max-width: 40rem; }
+.text-stub-muted { color: $stub-muted; }

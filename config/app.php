@@ -78,11 +78,23 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'tr'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Demo Mode
+    |--------------------------------------------------------------------------
+    |
+    | Shows one-click demo sign-in buttons on the login page. Turn it on only
+    | for local development and the public demo, never for real users.
+    |
+    */
+
+    'demo_mode' => (bool) env('DEMO_MODE', false),
 
     /*
     |--------------------------------------------------------------------------

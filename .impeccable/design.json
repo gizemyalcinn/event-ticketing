@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "title": "Design System: koçan",
+  "extensions": {
+    "colorMeta": {
+      "harbour": { "role": "secondary", "displayName": "Harbour Navy", "canonical": "#16324f", "tonalRamp": ["#081420", "#0e2236", "#16324f", "#2a4a6d", "#4a6a8c", "#7d97b2", "#b9c7d6", "#e6ecf2"] },
+      "harbour-deep": { "role": "neutral", "displayName": "Harbour Deep", "canonical": "#0e2236", "tonalRamp": ["#050d16", "#0a1828", "#0e2236", "#1a3550", "#33506d", "#5f7a95", "#9fb2c5", "#e3e9ef"] },
+      "paper": { "role": "neutral", "displayName": "Ticket Paper", "canonical": "#f4f1ea", "tonalRamp": ["#2b2925", "#4a4740", "#6b6860", "#8f8b82", "#b3afa5", "#d6d2c8", "#f4f1ea", "#fbfaf6"] },
+      "paper-light": { "role": "neutral", "displayName": "Paper Light", "canonical": "#fbfaf6", "tonalRamp": ["#2d2c29", "#4c4b47", "#6e6c67", "#92908a", "#b7b5ae", "#dad8d2", "#f4f1ea", "#fbfaf6"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1e1e1e", "tonalRamp": ["#0f0f0f", "#1e1e1e", "#363636", "#525252", "#737373", "#999999", "#c2c2c2", "#ebebeb"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#5c5b57", "tonalRamp": ["#1d1c1b", "#33322f", "#47463f", "#5c5b57", "#7a7974", "#9c9b96", "#c4c3bf", "#ecebe8"] },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "#858279", "tonalRamp": ["#26251f", "#3e3c36", "#5a5850", "#858279", "#a09d95", "#bcbab3", "#d9d7d1", "#f1f0ec"] },
+      "stub-muted": { "role": "neutral", "displayName": "Stub Muted", "canonical": "#b9c7d6", "tonalRamp": ["#1b2836", "#2f4256", "#4a5f76", "#6a8098", "#8ea2b8", "#b9c7d6", "#d6dfe8", "#eef2f6"] },
+      "vermilion": { "role": "primary", "displayName": "Box-Office Vermilion", "canonical": "#d94f30", "tonalRamp": ["#3d1409", "#6b2210", "#a7381a", "#c4421f", "#d94f30", "#f0775a", "#f7ab98", "#fde3dc"] },
+      "vermilion-ink": { "role": "primary", "displayName": "Vermilion Ink", "canonical": "#c4421f", "tonalRamp": ["#3d1409", "#6b2210", "#a7381a", "#c4421f", "#d94f30", "#f0775a", "#f7ab98", "#fde3dc"] },
+      "vermilion-ink-deep": { "role": "primary", "displayName": "Vermilion Ink Deep", "canonical": "#a7381a", "tonalRamp": ["#3d1409", "#6b2210", "#a7381a", "#c4421f", "#d94f30", "#f0775a", "#f7ab98", "#fde3dc"] },
+      "vermilion-lift": { "role": "primary", "displayName": "Vermilion Lift", "canonical": "#f0775a", "tonalRamp": ["#3d1409", "#6b2210", "#a7381a", "#c4421f", "#d94f30", "#f0775a", "#f7ab98", "#fde3dc"] },
+      "danger": { "role": "neutral", "displayName": "Danger", "canonical": "#b3261e", "tonalRamp": ["#3a0c09", "#601410", "#8a1d17", "#b3261e", "#d24a42", "#e7807a", "#f3b8b4", "#fce8e7"] },
+      "success": { "role": "neutral", "displayName": "Success", "canonical": "#1f7a4d", "tonalRamp": ["#0a2819", "#11432a", "#185e3b", "#1f7a4d", "#3f9a6c", "#74bb96", "#addbc2", "#e4f4eb"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Stub title, one per ticket, uppercase, balanced wrap." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "Header name followed by a vermilion-lift full stop." },
+      "serial": { "displayName": "Serial", "purpose": "Printed values on the stub: form number, date. Vermilion-lift on navy." },
+      "body": { "displayName": "Body", "purpose": "Everything read or typed." },
+      "label": { "displayName": "Label", "purpose": "Uppercase form field labels on the paper body." },
+      "label-small": { "displayName": "Label Small", "purpose": "Field names on the stub and control-group names." }
+    },
+    "shadows": [
+      { "name": "ticket-lift", "value": "drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25))", "purpose": "CSS filter on the ticket wrapper; the only shadow in the system." },
+      { "name": "input-focus", "value": "0 0 0 .2rem rgba(22,50,79,.25)", "purpose": "Harbour halo on focused inputs." }
+    ],
+    "motion": [
+      { "name": "tile-state", "value": "0.15s ease-out", "purpose": "Border, background and colour change on choice tiles; disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "576px" },
+      { "name": "md", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one full-width action on a ticket body.",
+      "html": "<button class=\"ds-btn-primary\">Sign in</button>",
+      "css": ".ds-btn-primary { width: 100%; background: #c4421f; color: #fff; border: 1px solid #c4421f; border-radius: .375rem; padding: .75rem; font-family: 'Archivo Variable', system-ui, sans-serif; font-weight: 600; font-size: 1.0625rem; letter-spacing: .01em; cursor: pointer; transition: background-color .15s ease-out; } .ds-btn-primary:hover { background: #a7381a; border-color: #a7381a; } .ds-btn-primary:focus-visible { outline: 2px solid #d94f30; outline-offset: 2px; }"
+    },
+    {
+      "name": "Demo Sign-in Button",
+      "kind": "button",
+      "refersTo": "button-demo",
+      "description": "Outline button on the navy stub, shown only in demo mode.",
+      "html": "<div class=\"ds-stub-bg\"><button class=\"ds-btn-demo\">Attendee <small>Sign in</small></button></div>",
+      "css": ".ds-stub-bg { background: #16324f; padding: 1rem; width: 16rem; } .ds-btn-demo { width: 100%; display: flex; justify-content: space-between; align-items: center; background: transparent; color: #f4f1ea; border: 1px solid rgba(244,241,234,.4); border-radius: .375rem; padding: .375rem .75rem; font-family: 'Archivo Variable', system-ui, sans-serif; font-size: .875rem; font-weight: 600; cursor: pointer; } .ds-btn-demo small { opacity: .8; font-weight: 500; } .ds-btn-demo:hover { background: #f4f1ea; color: #16324f; border-color: #f4f1ea; } .ds-btn-demo:focus-visible { outline: 2px solid #d94f30; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper-light well with an uppercase ticket field label.",
+      "html": "<div class=\"ds-paper\"><label class=\"ds-label\" for=\"ds-email\">Email</label><input id=\"ds-email\" class=\"ds-input\" type=\"email\"></div>",
+      "css": ".ds-paper { background: #f4f1ea; padding: 1.5rem; width: 20rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-label { display: block; color: #1e1e1e; font-size: .75rem; font-weight: 700; font-stretch: 90%; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .375rem; } .ds-input { width: 100%; background: #fbfaf6; color: #1e1e1e; border: 1px solid #858279; border-radius: .375rem; padding: .625rem .75rem; font: inherit; caret-color: #d94f30; transition: border-color .15s ease-out, box-shadow .15s ease-out; } .ds-input:focus { outline: none; border-color: #16324f; box-shadow: 0 0 0 .2rem rgba(22,50,79,.25); }"
+    },
+    {
+      "name": "Choice Tile",
+      "kind": "chip",
+      "refersTo": "choice-tile",
+      "description": "Radio choices styled as ticket classes; selected fills harbour with a vermilion check stamp.",
+      "html": "<div class=\"ds-tiles\"><input type=\"radio\" name=\"ds-t\" id=\"ds-t1\" class=\"ds-tile-input\" checked><label for=\"ds-t1\" class=\"ds-tile\"><span class=\"ds-stamp\"><svg viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 6.5l2.25 2.25L9.5 3.75\"/></svg></span><strong>Buy tickets</strong><span class=\"ds-hint\">Find events and keep your tickets in one place.</span></label><input type=\"radio\" name=\"ds-t\" id=\"ds-t2\" class=\"ds-tile-input\"><label for=\"ds-t2\" class=\"ds-tile\"><span class=\"ds-stamp\"><svg viewBox=\"0 0 12 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 6.5l2.25 2.25L9.5 3.75\"/></svg></span><strong>Organize events</strong><span class=\"ds-hint\">Publish events and sell tickets.</span></label></div>",
+      "css": ".ds-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; background: #f4f1ea; padding: 1.5rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-tile-input { position: absolute; opacity: 0; pointer-events: none; } .ds-tile { position: relative; display: block; padding: .875rem 2.5rem .875rem 1rem; border: 1px solid #858279; border-radius: .5rem; background: #fbfaf6; color: #1e1e1e; cursor: pointer; transition: border-color .15s ease-out, background-color .15s ease-out, color .15s ease-out; } .ds-tile strong { display: block; font-size: 1rem; } .ds-hint { display: block; font-size: .8125rem; color: #5c5b57; margin-top: .125rem; } .ds-stamp { position: absolute; top: .875rem; right: .875rem; width: 1.25rem; height: 1.25rem; border: 1.5px solid #858279; border-radius: 50%; display: grid; place-items: center; color: #fff; } .ds-stamp svg { width: .75rem; height: .75rem; opacity: 0; } .ds-tile:hover { border-color: #16324f; } .ds-tile-input:checked + .ds-tile { background: #16324f; border-color: #16324f; color: #f4f1ea; } .ds-tile-input:checked + .ds-tile .ds-hint { color: #b9c7d6; } .ds-tile-input:checked + .ds-tile .ds-stamp { background: #f0775a; border-color: #f0775a; } .ds-tile-input:checked + .ds-tile .ds-stamp svg { opacity: 1; } .ds-tile-input:focus-visible + .ds-tile { outline: 2px solid #d94f30; outline-offset: 2px; }"
+    },
+    {
+      "name": "Header with Language Switch",
+      "kind": "nav",
+      "refersTo": "lang-switch-active",
+      "description": "Harbour header bar: condensed wordmark with a vermilion full stop, TR/EN pill switch.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-wordmark\" href=\"#\">koçan<span>.</span></a><div class=\"ds-lang\"><button aria-pressed=\"true\">TR</button><button aria-pressed=\"false\">EN</button></div></header>",
+      "css": ".ds-header { display: flex; justify-content: space-between; align-items: center; background: #16324f; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(244,241,234,.12); font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-wordmark { font-size: 1.75rem; font-weight: 800; font-stretch: 75%; letter-spacing: -.01em; line-height: 1; color: #f4f1ea; text-decoration: none; } .ds-wordmark span { color: #f0775a; } .ds-lang { display: inline-flex; border: 1px solid rgba(244,241,234,.35); border-radius: 999px; padding: .125rem; } .ds-lang button { border: 0; background: transparent; color: #b9c7d6; font: inherit; font-weight: 600; font-size: .8125rem; letter-spacing: .06em; padding: .25rem .625rem; border-radius: 999px; cursor: pointer; } .ds-lang button[aria-pressed='true'] { background: #f4f1ea; color: #16324f; } .ds-lang button:not([aria-pressed='true']):hover { color: #f4f1ea; } .ds-lang button:focus-visible, .ds-wordmark:focus-visible { outline: 2px solid #d94f30; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ticket",
+      "kind": "card",
+      "refersTo": "ticket-stub",
+      "description": "Signature container: navy stub with title and serial strip, perforated tear line with notched ends, paper body.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-ticket-shadow\"><div class=\"ds-ticket\"><section class=\"ds-stub\"><h1>Sign in</h1><div class=\"ds-serial-strip\"><div><span class=\"ds-field\">Form no.</span><span class=\"ds-serial\">0001</span></div><div style=\"text-align:right\"><span class=\"ds-field\">Date</span><span class=\"ds-serial\">21.12.2026</span></div></div></section><div class=\"ds-body\"><p>Form fields go here.</p></div></div></div></div>",
+      "css": ".ds-ground { background: #0e2236; padding: 2rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-ticket-shadow { filter: drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25)); } .ds-ticket { --stub-width: 36%; display: grid; grid-template-columns: var(--stub-width) 1fr; border-radius: 1rem; -webkit-mask: radial-gradient(circle 14px at var(--stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 14px at var(--stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 14px at var(--stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 14px at var(--stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; } .ds-stub { position: relative; background: #16324f; color: #f4f1ea; padding: 2.5rem 2rem 2rem; border-radius: 1rem 0 0 1rem; display: flex; flex-direction: column; gap: 1.5rem; } .ds-stub::after { content: ''; position: absolute; top: 22px; bottom: 22px; right: -3px; width: 6px; background: radial-gradient(circle, #0e2236 2.6px, transparent 3px) center top / 6px 14px repeat-y; } .ds-stub h1 { margin: 0; font-size: 3rem; font-stretch: 72%; font-weight: 800; line-height: .95; letter-spacing: -.015em; text-transform: uppercase; } .ds-serial-strip { margin-top: auto; padding-top: 1.25rem; border-top: 1px dashed rgba(244,241,234,.3); display: flex; justify-content: space-between; gap: 1rem; } .ds-field { display: block; color: #b9c7d6; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; } .ds-serial { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: #f0775a; line-height: 1.1; } .ds-body { background: #f4f1ea; color: #1e1e1e; padding: 2.5rem 2.5rem 2.25rem; border-radius: 0 1rem 1rem 0; min-height: 14rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ticket Stub and Perforated Edge",
+    "overview": "The product is a box office, so its screens are tickets. A deep harbour-navy shell carries the header and the page ground; on it sits a ticket with a navy stub you keep and a cream paper body you fill in, joined by a line of punched holes and bitten at the two ends of the tear line. Paper exists only inside the ticket. Everything a ticket prints for you (form number, date, later seat and row) is set as a serial: condensed, tabular, vermilion.\n\nThe system is built on Bootstrap 5.3, customised through Sass variables before import, so stock components carry the palette and the work of the world goes into a few signature parts rather than a parallel component library. One family, Archivo variable, does all the talking: narrow widths (72 to 80%) for headings, wordmark and serials, normal width for body and inputs, 90% for small caps field labels. Density is calm and operational: one task per ticket, generous padding, a single full-width action.\n\nThe world was chosen as the refusal of the category default, the centred white card with a logo and a blue button.",
+    "keyCharacteristics": [
+      "Two-material world: navy shell and stub, cream paper only inside the ticket.",
+      "Perforation and notched corners at the tear line; stacked vertically on phones with the tear line running across.",
+      "Serial numbers in condensed tabular vermilion on the stub.",
+      "Uppercase letter-spaced field labels, like the printed fields of a ticket.",
+      "One family (Archivo), varied by width, not by a second face."
+    ],
+    "rules": [
+      { "name": "The Paper Is the Ticket Rule", "body": "Paper (#f4f1ea) appears only inside a ticket body. The page ground, header and stub are navy. A paper page background dissolves the ticket.", "section": "colors" },
+      { "name": "The Three Vermilions Rule", "body": "Pick vermilion by surface: vermilion-ink for fills and links on paper, vermilion-lift for anything printed on navy, plain vermilion only for outlines, selection and caret. Each exists for contrast; don't swap them.", "section": "colors" },
+      { "name": "The Width Not Family Rule", "body": "Hierarchy comes from Archivo's width axis and weight. Don't add a second typeface.", "section": "typography" },
+      { "name": "The Field Label Rule", "body": "Uppercase spaced labels name a value or a control directly beneath them, as on a printed ticket. They never sit above a heading as a decorative tag.", "section": "typography" },
+      { "name": "The One Ticket Floats Rule", "body": "Only the ticket casts a shadow. Everything inside it and around it is flat.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do put every account-like or transactional task on a ticket: navy stub for identity and context, paper body for the work.",
+      "Do set printed values (form numbers, dates, seats, prices on stubs) as serials: condensed, tabular figures, vermilion-lift on navy.",
+      "Do choose the vermilion by surface: vermilion-ink on paper, vermilion-lift on navy.",
+      "Do vary type by Archivo's width axis: narrow for titles and serials, normal for reading and typing.",
+      "Do keep one full-width vermilion-ink primary action per ticket."
+    ],
+    "donts": [
+      "Don't use paper as a page background or a generic card colour; it belongs inside the ticket.",
+      "Don't fall back to the centred white card with a logo and a blue button.",
+      "Don't shadow anything except the ticket.",
+      "Don't put an uppercase label above a heading as a tag; labels name the field or control beneath them.",
+      "Don't introduce a second typeface."
+    ]
+  }
+}
