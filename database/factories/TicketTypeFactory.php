@@ -21,7 +21,7 @@ class TicketTypeFactory extends Factory
         return [
             'event_id' => Event::factory(),
             'name' => fake()->randomElement(['Normal', 'VIP', 'Öğrenci']),
-            'price' => fake()->numberBetween(10000, 100000),
+            'price' => fake()->numberBetween(6, 40) * 2500, // ₺150 to ₺1000 in ₺25 steps, stored in kuruş
             'quantity' => fake()->numberBetween(50, 500),
         ];
     }

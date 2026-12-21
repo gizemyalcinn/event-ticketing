@@ -9,6 +9,8 @@ use App\Models\Role;
 use App\Models\TicketType;
 use App\Models\User;
 use App\Models\Venue;
+use Database\Factories\EventFactory;
+use Database\Factories\VenueFactory;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Database\Seeder;
 
@@ -36,27 +38,46 @@ class DemoSeeder extends Seeder
             fn(User $user) => $user->roles()->attach($attendeeRole->id)
         );
 
-        $venues = Venue::factory(5)->create();
+        // One of each demo venue, so every city in the filter has events.
+        $venues = collect(VenueFactory::VENUES)->map(fn (array $v) => Venue::create([
+            'name' => $v[0],
+            'city' => $v[1],
+            'address' => $v[2],
+            'capacity' => fake()->randomElement([300, 600, 1200, 2500]),
+        ]));
+
+        // Each title is used once for a published event.
+        $titles = collect(EventFactory::TITLES)->keys()->shuffle();
 
         foreach ($organizers as $organizer) {
-            Event::factory(3)
-                ->create([
-                    'user_id' => $organizer->id,
-                    'venue_id' => $venues->random()->id,
-                ])
-                ->each(function (Event $event) use ($categories) {
-                    $event->categories()->attach(
-                        $categories->random(rand(1, 2))->pluck('id')
-                    );
+            $owned = ['user_id' => $organizer->id];
 
-                    TicketType::factory(3)
-                        ->state(new Sequence(
-                            ['name' => 'Normal'],
-                            ['name' => 'VIP'],
-                            ['name' => 'Öğrenci'],
-                        ))
-                        ->create(['event_id' => $event->id]);
-                });
+            $published = collect(range(1, 6))->map(fn () => Event::factory()->create($owned + [
+                'venue_id' => $venues->random()->id,
+                'title' => $titles->pop(),
+            ]));
+
+            // A draft and a past event per organizer: they must not appear in the public list.
+            $hidden = collect([
+                Event::factory()->draft()->create($owned + ['venue_id' => $venues->random()->id]),
+                Event::factory()->past()->create($owned + ['venue_id' => $venues->random()->id]),
+            ]);
+
+            $published->concat($hidden)->each(function (Event $event) use ($categories) {
+                // Categories follow the title, so "Ebru Atölyesi" is a workshop, not a sports match.
+                $names = EventFactory::TITLES[$event->title] ?? ['Konser'];
+                $event->categories()->attach(
+                    $categories->whereIn('name', $names)->pluck('id')
+                );
+
+                TicketType::factory(3)
+                    ->state(new Sequence(
+                        ['name' => 'Normal'],
+                        ['name' => 'VIP'],
+                        ['name' => 'Öğrenci'],
+                    ))
+                    ->create(['event_id' => $event->id]);
+            });
         }
     }
 }

@@ -3,12 +3,15 @@
 use App\Http\Controllers\Auth\DemoLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\EventController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 
-Route::view('/', 'home')->name('home');
+// The event list is the home page; /events shows the same list.
+Route::get('/', [EventController::class, 'index'])->name('home');
+Route::get('/events', [EventController::class, 'index'])->name('events.index');
 
 // Language switch: remembers the choice in the session and goes back.
 Route::post('/locale', function (Request $request) {

@@ -12,9 +12,9 @@ class EventPolicy
     /**
      * Admins can do everything. Returning null falls through to the ability method.
      */
-    public function before(User $user, string $ability): ?bool
+    public function before(?User $user, string $ability): ?bool
     {
-        if ($user->hasRole(RoleName::Admin)) {
+        if ($user?->hasRole(RoleName::Admin)) {
             return true;
         }
 
@@ -22,9 +22,9 @@ class EventPolicy
     }
 
     /**
-     * Any logged-in user can see the event list.
+     * Everyone, guests included, can see the public event list.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
         return true;
     }

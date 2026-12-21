@@ -1,10 +1,13 @@
+{{-- Page shell. wide: a full-width working page aligned to the top (lists), instead of one centred ticket. --}}
+@props(['title' => null, 'wide' => false])
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0e2236">
-    <title>{{ isset($title) ? $title.' · ' : '' }}{{ config('app.name') }}</title>
+    <title>{{ $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
 </head>
 <body>
@@ -38,7 +41,7 @@
     </header>
 
     <main id="main" class="flex-grow-1 d-flex flex-column py-4 py-md-5">
-        <div class="container my-md-auto">
+        <div @class(['container', 'my-md-auto' => ! $wide])>
             {{ $slot }}
         </div>
     </main>
