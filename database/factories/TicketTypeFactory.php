@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Event;
 use App\Models\TicketType;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Event;
 
 /**
  * @extends Factory<TicketType>

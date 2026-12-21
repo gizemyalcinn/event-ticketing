@@ -3,14 +3,14 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\RoleName;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Enums\RoleName;
 
 class User extends Authenticatable
 {
@@ -50,6 +50,7 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);
@@ -64,6 +65,7 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Role::class);
     }
+
     /** Uses the loaded roles when they are there (lists), otherwise asks the database. */
     public function hasRole(RoleName $role): bool
     {

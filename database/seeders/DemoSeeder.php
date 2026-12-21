@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Enums\EventStatus;
+use App\Enums\OrderStatus;
 use App\Enums\RoleName;
 use App\Models\Category;
 use App\Models\Event;
@@ -10,14 +12,12 @@ use App\Models\Role;
 use App\Models\TicketType;
 use App\Models\User;
 use App\Models\Venue;
-use App\Enums\EventStatus;
-use App\Enums\OrderStatus;
 use App\Services\OrderService;
-use Illuminate\Validation\ValidationException;
 use Database\Factories\EventFactory;
 use Database\Factories\VenueFactory;
 use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Database\Seeder;
+use Illuminate\Validation\ValidationException;
 
 class DemoSeeder extends Seeder
 {
@@ -40,7 +40,7 @@ class DemoSeeder extends Seeder
         }
 
         User::factory(10)->create()->each(
-            fn(User $user) => $user->roles()->attach($attendeeRole->id)
+            fn (User $user) => $user->roles()->attach($attendeeRole->id)
         );
 
         // One of each demo venue, so every city in the filter has events.

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\EventStatus;
 use App\Enums\OrderStatus;
+use App\Enums\RoleName;
 use App\Models\Event;
 use App\Models\Order;
 use App\Models\Ticket;
@@ -260,7 +261,7 @@ class OrderTest extends TestCase
     public function test_admin_sees_a_pending_order_read_only(): void
     {
         $order = $this->place([$this->normal->id => 1]);
-        $admin = User::factory()->withRole(\App\Enums\RoleName::Admin)->create();
+        $admin = User::factory()->withRole(RoleName::Admin)->create();
 
         $this->actingAs($admin)->get(route('orders.show', $order))
             ->assertOk()

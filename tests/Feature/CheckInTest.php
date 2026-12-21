@@ -18,7 +18,9 @@ class CheckInTest extends TestCase
     use RefreshDatabase;
 
     private User $organizer;
+
     private Event $event;
+
     private Ticket $ticket;
 
     protected function setUp(): void

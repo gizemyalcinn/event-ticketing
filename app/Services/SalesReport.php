@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 class SalesReport
 {
     public readonly Carbon $from;
+
     public readonly Carbon $to;
 
     public function __construct(Carbon $fromDay, Carbon $toDay)

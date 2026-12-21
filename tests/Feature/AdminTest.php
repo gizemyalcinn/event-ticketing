@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\RoleName;
 use App\Models\Event;
 use App\Models\Order;
+use App\Models\Role;
 use App\Models\TicketType;
 use App\Models\User;
 use App\Services\OrderService;
@@ -103,8 +104,8 @@ class AdminTest extends TestCase
         $this->assertFalse($other->fresh()->hasRole(RoleName::Admin));
 
         // Now $this->admin is the only one; another admin could not remove them either.
-        $other->roles()->attach(\App\Models\Role::where('name', 'admin')->value('id'));
-        $this->admin->roles()->detach(\App\Models\Role::where('name', 'admin')->value('id'));
+        $other->roles()->attach(Role::where('name', 'admin')->value('id'));
+        $this->admin->roles()->detach(Role::where('name', 'admin')->value('id'));
         $this->actingAs($other)->put(route('admin.users.roles', $other), ['roles' => []])->assertSessionHasErrors('roles');
     }
 

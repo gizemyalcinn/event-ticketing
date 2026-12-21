@@ -14,6 +14,7 @@ use App\Models\Venue;
 use App\Services\OrderService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 class OrganizerEventTest extends TestCase
@@ -183,7 +184,7 @@ class OrganizerEventTest extends TestCase
 
         $event->update(['status' => EventStatus::Cancelled]); // cancelled without the lifecycle
 
-        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        $this->expectException(ValidationException::class);
         app(OrderService::class)->pay($order);
     }
 

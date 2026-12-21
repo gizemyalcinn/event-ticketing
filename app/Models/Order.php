@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\OrderStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Enums\OrderStatus;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Carbon;
 
 class Order extends Model
 {
@@ -14,6 +16,7 @@ class Order extends Model
     public const HOLD_MINUTES = 15;
 
     protected $fillable = ['user_id', 'status', 'total_amount', 'paid_at'];
+
     protected function casts(): array
     {
         return [
@@ -21,6 +24,7 @@ class Order extends Model
             'paid_at' => 'datetime',
         ];
     }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -32,7 +36,7 @@ class Order extends Model
     }
 
     /** The tickets issued for this order (through its items); empty until it is paid. */
-    public function tickets(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
+    public function tickets(): HasManyThrough
     {
         return $this->hasManyThrough(Ticket::class, OrderItem::class);
     }
@@ -57,7 +61,7 @@ class Order extends Model
             ->where('created_at', '<', now()->subMinutes(self::HOLD_MINUTES));
     }
 
-    public function holdExpiresAt(): \Illuminate\Support\Carbon
+    public function holdExpiresAt(): Carbon
     {
         return $this->created_at->copy()->addMinutes(self::HOLD_MINUTES);
     }

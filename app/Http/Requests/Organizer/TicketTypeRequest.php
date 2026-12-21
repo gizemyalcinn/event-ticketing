@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Organizer;
 
+use App\Models\TicketType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -14,7 +15,7 @@ class TicketTypeRequest extends FormRequest
     }
 
     /** Errors go to the row that was sent, so the other rows on the page stay untouched. */
-    public static function bagFor(?\App\Models\TicketType $type): string
+    public static function bagFor(?TicketType $type): string
     {
         return $type ? 'type'.$type->id : 'newType';
     }

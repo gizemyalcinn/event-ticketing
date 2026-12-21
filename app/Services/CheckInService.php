@@ -14,9 +14,13 @@ use Illuminate\Support\Facades\DB;
 class CheckInService
 {
     public const ADMITTED = 'admitted';
+
     public const ALREADY_USED = 'already_used';
+
     public const WRONG_EVENT = 'wrong_event';
+
     public const NOT_FOUND = 'not_found';
+
     public const EVENT_CANCELLED = 'event_cancelled';
 
     /**

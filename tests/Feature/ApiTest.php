@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\EventStatus;
 use App\Enums\RoleName;
 use App\Models\Event;
+use App\Models\Role;
 use App\Models\TicketType;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -16,6 +17,7 @@ class ApiTest extends TestCase
     use RefreshDatabase;
 
     private Event $event;
+
     private TicketType $type;
 
     protected function setUp(): void
@@ -134,7 +136,7 @@ class ApiTest extends TestCase
         $this->postJson("/api/events/{$this->event->id}/check-in", ['code' => $code])->assertForbidden();
 
         $organizer = $this->event->user;
-        $organizer->roles()->attach(\App\Models\Role::firstOrCreate(['name' => RoleName::Organizer->value]));
+        $organizer->roles()->attach(Role::firstOrCreate(['name' => RoleName::Organizer->value]));
         Sanctum::actingAs($organizer->fresh());
 
         $this->postJson("/api/events/{$this->event->id}/check-in", ['code' => strtolower($code)])
