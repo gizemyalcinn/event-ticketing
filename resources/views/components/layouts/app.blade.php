@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0e2236">
+    <meta name="theme-color" content="#030164">
     <title>{{ $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
     {{-- Start the main font download with the page, so text is not drawn in a fallback font first. --}}
     <link rel="preload" as="font" type="font/woff2" crossorigin

@@ -6,25 +6,24 @@
 // ---------------------------------------------------------------------------
 // Palette (ticket world). Bootstrap variables are set before Bootstrap loads.
 // ---------------------------------------------------------------------------
-$harbour: #16324f;        // shell: header, ticket stub
-$harbour-deep: #0e2236;   // page ground: one step deeper so the navy stub separates from it
+$navy: #030164;           // page ground: the deepest brand tone
+$indigo: #363199;         // shell: header, ticket stub (separates from the navy ground)
+$teal: #2D7495;           // links and interactive text on paper (4.6:1 on $paper)
+$yellow: #E8E085;         // brand accent: serials and dates on navy/indigo, primary buttons
 $paper: #f4f1ea;          // ticket body only
 $paper-light: #fbfaf6;    // input wells on the ticket body
-$ink: #1e1e1e;            // text on paper
+$ink: $navy;              // text on paper (15.6:1)
 $ink-soft: #5c5b57;       // secondary text on paper
 $rule: #858279;           // borders on paper, >= 3:1 against $paper and $paper-light
-$vermilion: #d94f30;      // brand: serials, perforation accents
-$vermilion-ink: #c4421f;  // primary buttons (white text passes 4.5:1)
-$vermilion-lift: #f0775a; // vermilion on navy (contrast)
-$stub-muted: #b9c7d6;     // secondary text on navy
+$stub-muted: mix($paper, $indigo, 72%); // secondary text on indigo and navy, tinted from the stub
 
-$primary: $vermilion-ink;
-$secondary: $harbour;
+$primary: $yellow;
+$secondary: $indigo;
 $danger: #b3261e;
 $success: #1f7a4d;
-$body-bg: $harbour-deep;
+$body-bg: $navy;
 $body-color: $paper;
-$link-color: $vermilion-ink;
+$link-color: $teal;
 $font-family-sans-serif: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 $headings-font-weight: 700;
 $border-radius: .375rem;
@@ -32,34 +31,51 @@ $border-radius-lg: .5rem;
 $input-bg: $paper-light;
 $input-color: $ink;
 $input-border-color: $rule;
-$input-focus-border-color: $harbour;
-$input-focus-box-shadow: 0 0 0 .2rem rgba($harbour, .25);
+$input-focus-border-color: $indigo;
+$input-focus-box-shadow: 0 0 0 .2rem rgba($indigo, .25);
 $input-placeholder-color: #6b6a66;
 $form-check-input-border: 1px solid $rule;
 $form-check-input-bg: $paper-light;
 $form-label-font-weight: 600;
 $btn-font-weight: 600;
-$focus-ring-color: rgba($vermilion, .5);
+$focus-ring-color: rgba($teal, .5);
 
 @import 'bootstrap/scss/bootstrap';
 
 // ---------------------------------------------------------------------------
 // Browser surfaces
 // ---------------------------------------------------------------------------
-::selection { background: $vermilion; color: #fff; }
-html { scrollbar-color: $harbour $harbour-deep; }
-input, textarea { caret-color: $vermilion; }
-:focus-visible { outline: 2px solid $vermilion; outline-offset: 2px; }
-.btn:focus-visible { outline: 2px solid $vermilion; outline-offset: 2px; box-shadow: none; }
+::selection { background: $yellow; color: $navy; }
+html { scrollbar-color: $indigo $navy; }
+input, textarea { caret-color: $teal; }
+:focus-visible { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $navy; }
+.btn:focus-visible { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $navy; }
 a { text-underline-offset: .18em; }
 
 body { min-height: 100vh; display: flex; flex-direction: column; }
+
+// Primary action: navy on yellow (12.9:1). The navy edge keeps the button's shape on
+// paper, where yellow alone is too close in lightness; on the navy ground it disappears.
+.btn-primary {
+    --bs-btn-color: #{$navy};
+    --bs-btn-bg: #{$yellow};
+    --bs-btn-border-color: #{$navy};
+    --bs-btn-hover-color: #{$navy};
+    --bs-btn-hover-bg: #{mix($yellow, $paper, 55%)};
+    --bs-btn-hover-border-color: #{$navy};
+    --bs-btn-active-color: #{$navy};
+    --bs-btn-active-bg: #{mix($yellow, $navy, 88%)};
+    --bs-btn-active-border-color: #{$navy};
+    --bs-btn-disabled-color: #{$navy};
+    --bs-btn-disabled-bg: #{$yellow};
+    --bs-btn-disabled-border-color: #{$navy};
+}
 
 // ---------------------------------------------------------------------------
 // Site header (on the shell colour)
 // ---------------------------------------------------------------------------
 .site-header {
-    background: $harbour;
+    background: $indigo;
     padding-block: 1rem;
     border-bottom: 1px solid rgba($paper, .12);
 
@@ -73,7 +89,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         line-height: 1;
     }
 
-    .wordmark-dot { color: $vermilion-lift; }
+    .wordmark-dot { color: $yellow; }
 }
 
 .lang-switch {
@@ -93,7 +109,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         border-radius: 999px;
     }
 
-    button[aria-pressed='true'] { background: $paper; color: $harbour; }
+    button[aria-pressed='true'] { background: $paper; color: $indigo; }
     button:not([aria-pressed='true']):hover { color: $paper; }
 }
 
@@ -115,7 +131,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 // ---------------------------------------------------------------------------
 $notch: 14px;      // radius of the half-circle bites at the tear line
 $stub-width: 36%;
-$hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
+$hole: radial-gradient(circle, $navy 2.6px, transparent 3px);
 
 // The shadow lives on a wrapper: a mask on the ticket itself would erase its own filter.
 .ticket-shadow {
@@ -136,7 +152,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 }
 
 .ticket-stub {
-    background: $harbour;
+    background: $indigo;
     color: $paper;
     padding: 2.5rem 2rem 2rem;
     border-radius: 1rem 0 0 1rem;
@@ -200,7 +216,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
         font-stretch: 80%;
         font-variant-numeric: tabular-nums;
         letter-spacing: .02em;
-        color: $vermilion-lift;
+        color: $yellow;
         line-height: 1.1;
     }
 }
@@ -211,10 +227,10 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     .btn-demo {
         --bs-btn-color: #{$paper};
         --bs-btn-border-color: #{rgba($paper, .4)};
-        --bs-btn-hover-color: #{$harbour};
+        --bs-btn-hover-color: #{$indigo};
         --bs-btn-hover-bg: #{$paper};
         --bs-btn-hover-border-color: #{$paper};
-        --bs-btn-active-color: #{$harbour};
+        --bs-btn-active-color: #{$indigo};
         --bs-btn-active-bg: #{$paper};
         --bs-btn-padding-y: .375rem;
         --bs-btn-font-size: .875rem;
@@ -246,7 +262,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 
     .form-control { padding: .625rem .75rem; }
     .form-text { color: $ink-soft; }
-    .form-check-input:checked { background-color: $harbour; border-color: $harbour; }
+    .form-check-input:checked { background-color: $indigo; border-color: $indigo; }
 
     .btn-primary { padding-block: .75rem; font-size: 1.0625rem; letter-spacing: .01em; }
 }
@@ -288,19 +304,19 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 
     .tile-check svg { width: .75rem; height: .75rem; opacity: 0; }
 
-    .btn-check + label:hover { border-color: $harbour; }
+    .btn-check + label:hover { border-color: $indigo; }
 
     .btn-check:checked + label {
-        background: $harbour;
-        border-color: $harbour;
+        background: $indigo;
+        border-color: $indigo;
         color: $paper;
 
         span { color: $stub-muted; }
-        .tile-check { background: $vermilion-lift; border-color: $vermilion-lift; }
+        .tile-check { background: $yellow; border-color: $yellow; color: $navy; }
         .tile-check svg { opacity: 1; }
     }
 
-    .btn-check:focus-visible + label { outline: 2px solid $vermilion; outline-offset: 2px; }
+    .btn-check:focus-visible + label { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $navy; }
     .btn-check.is-invalid + label { border-color: $danger; }
 }
 
@@ -416,7 +432,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     }
 
     a:hover { color: $paper; }
-    a[aria-current='page'] { background: $paper; color: $harbour; }
+    a[aria-current='page'] { background: $paper; color: $indigo; }
 }
 
 .list-head {
@@ -448,7 +464,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 }
 
 .day-stub {
-    background: $harbour;
+    background: $indigo;
     border-radius: 1rem 0 0 1rem;
     padding: 1.25rem 1.25rem 1.25rem 1.5rem;
     position: relative;
@@ -519,7 +535,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     transition: background-color .15s ease-out;
 
     &:hover { background: $paper-light; }
-    &:focus-within { outline: 2px solid $vermilion; outline-offset: -2px; border-radius: .375rem; }
+    &:focus-within { outline: 2px solid $teal; outline-offset: -2px; border-radius: .375rem; }
 }
 
 .event-title a { color: inherit; text-decoration: none; }
@@ -531,7 +547,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     font-weight: 700;
     font-stretch: 80%;
     font-variant-numeric: tabular-nums;
-    color: $vermilion-ink;
+    color: $teal;
 }
 
 .event-title {
@@ -598,11 +614,11 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
         --bs-pagination-bg: transparent;
         --bs-pagination-color: #{$paper};
         --bs-pagination-border-color: #{rgba($paper, .3)};
-        --bs-pagination-hover-bg: #{$harbour};
+        --bs-pagination-hover-bg: #{$indigo};
         --bs-pagination-hover-color: #{$paper};
         --bs-pagination-hover-border-color: #{rgba($paper, .5)};
         --bs-pagination-active-bg: #{$paper};
-        --bs-pagination-active-color: #{$harbour};
+        --bs-pagination-active-color: #{$indigo};
         --bs-pagination-active-border-color: #{$paper};
         --bs-pagination-disabled-bg: transparent;
         --bs-pagination-disabled-color: #{rgba($paper, .4)};
@@ -686,13 +702,13 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 }
 
 .status-banner {
-    border: 1px solid $vermilion-lift;
+    border: 1px solid $yellow;
     border-radius: .5rem;
     padding: .875rem 1.25rem;
     margin-bottom: 1.5rem;
     color: $paper;
 
-    strong { color: $vermilion-lift; }
+    strong { color: $yellow; }
 }
 
 .ticket-shadow--event { max-width: none; }
@@ -709,7 +725,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
         p { margin: 0; }
         .ticket-field-label { color: $stub-muted; margin-bottom: .25rem; }
         .stub-value { display: block; font-size: 1.125rem; font-weight: 600; }
-        .stub-value.serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $vermilion-lift; }
+        .stub-value.serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $yellow; }
         .stub-muted { color: $stub-muted; font-size: .9375rem; margin-top: .125rem; }
     }
 
@@ -761,7 +777,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 
     .type-name { font-size: 1.125rem; font-weight: 700; }
     .type-left { color: $ink-soft; font-size: .9375rem; text-align: right; font-variant-numeric: tabular-nums; }
-    .text-low, .text-sold-out { color: $vermilion-ink; }
+    .text-low, .text-sold-out { color: $teal; }
     .type-price {
         text-align: right;
         font-size: 1.5rem;
@@ -853,7 +869,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     .order-event-meta { color: $stub-muted; margin: 0; }
 }
 
-.hold-until { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $vermilion-lift; }
+.hold-until { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $yellow; }
 
 .order-heading { font-size: 1.25rem; font-weight: 700; margin: 0 0 .5rem; }
 
@@ -881,11 +897,11 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 
 .demo-pay-note, .order-state { color: $ink-soft; margin-bottom: 1rem; }
 .order-cancel { color: $ink-soft; }
-.order-cancel:hover { color: $vermilion-ink; }
+.order-cancel:hover { color: $teal; }
 
 // My tickets: a day ticket per event, each seat with its QR.
 .pass .day-stub { display: flex; flex-direction: column; gap: 1rem; }
-.pass-time { margin: 0; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $vermilion-lift; }
+.pass-time { margin: 0; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $yellow; }
 .pass-body { justify-content: flex-start; padding-block: 1.25rem; }
 .pass-head { padding-bottom: 1rem; border-bottom: 1px dashed $rule; }
 .pass-head .event-title a { color: inherit; }
@@ -956,8 +972,8 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 .manage-main .event-title a { color: inherit; }
 .manage-main .event-title a:hover { text-decoration: underline; }
 .manage-row .event-title { margin: 0; }
-.manage-row:focus-within { outline: 2px solid $vermilion; outline-offset: 2px; border-radius: 1rem; }
-.manage-row.is-past .day-stub { background: mix($harbour, $harbour-deep, 60%); }
+.manage-row:focus-within { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $navy; border-radius: 1rem; }
+.manage-row.is-past .day-stub { background: mix($indigo, $navy, 60%); }
 
 .manage-status, .manage-figure { margin: 0; }
 .manage-figure { text-align: right; }
@@ -965,7 +981,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 .manage-num { font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .manage-none { color: $ink-soft; font-size: .875rem; }
 
-// Status as a printed tag: outline for draft, filled harbour for on sale, struck for cancelled.
+// Status as a printed tag: outline for draft, filled indigo for on sale, struck for cancelled.
 .status-tag {
     display: inline-block;
     font-size: .6875rem;
@@ -979,7 +995,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     color: $ink;
     white-space: nowrap;
 
-    &--published { background: $harbour; border-color: $harbour; color: $paper; }
+    &--published { background: $indigo; border-color: $indigo; color: $paper; }
     &--cancelled { color: $ink-soft; text-decoration: line-through; }
 }
 
@@ -1000,10 +1016,10 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 .btn-stub {
     --bs-btn-color: #{$paper};
     --bs-btn-border-color: #{rgba($paper, .55)};
-    --bs-btn-hover-color: #{$harbour};
+    --bs-btn-hover-color: #{$indigo};
     --bs-btn-hover-bg: #{$paper};
     --bs-btn-hover-border-color: #{$paper};
-    --bs-btn-active-color: #{$harbour};
+    --bs-btn-active-color: #{$indigo};
     --bs-btn-active-bg: #{$paper};
     --bs-btn-font-weight: 600;
     width: 100%;
@@ -1026,7 +1042,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 .manage-error { margin: 0 0 1.25rem; }
 .legend-note { text-transform: none; letter-spacing: 0; font-weight: 500; color: $ink-soft; }
 
-// Category choices: tags that fill with harbour when chosen.
+// Category choices: tags that fill with indigo when chosen.
 .category-picks {
     display: flex;
     flex-wrap: wrap;
@@ -1046,9 +1062,9 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
         transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out;
     }
 
-    .btn-check + label:hover { border-color: $harbour; }
-    .btn-check:checked + label { background: $harbour; border-color: $harbour; color: $paper; }
-    .btn-check:focus-visible + label { outline: 2px solid $vermilion; outline-offset: 2px; }
+    .btn-check + label:hover { border-color: $indigo; }
+    .btn-check:checked + label { background: $indigo; border-color: $indigo; color: $paper; }
+    .btn-check:focus-visible + label { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $navy; }
 }
 
 // The edit ticket is wider than the account ticket: the type rows need the room.
@@ -1110,7 +1126,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 
 .door-count {
     .ticket-field-label { color: $stub-muted; }
-    .serial { font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $vermilion-lift; line-height: 1; }
+    .serial { font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $yellow; line-height: 1; }
 }
 
 .door { display: flex; flex-direction: column; gap: 1.25rem; }
@@ -1120,7 +1136,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     flex-direction: column;
     gap: .75rem;
 
-    video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; background: $harbour-deep; }
+    video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; background: $navy; }
     // qr-scanner draws its scan-region frame next to the video.
     position: relative;
 }
@@ -1153,14 +1169,14 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     background: $danger;
     color: #fff;
 
-    &[data-state='admitted'] { background: $harbour; color: $paper; }
+    &[data-state='admitted'] { background: $indigo; color: $paper; }
     &[data-state='error'] { background: transparent; color: $ink; border: 1px solid $rule; }
 
     p { margin: 0; }
 }
 
 .door-icon { width: 3rem; height: 3rem; }
-.door-icon--ok { display: none; color: $vermilion-lift; }
+.door-icon--ok { display: none; color: $yellow; }
 .door-result[data-state='admitted'] .door-icon--ok { display: block; }
 .door-result[data-state='admitted'] .door-icon--no { display: none; }
 
@@ -1186,13 +1202,13 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 .filter-bar .filter-fields--users { grid-template-columns: minmax(16rem, 1fr) 12rem max-content; max-width: 46rem; }
 .filter-bar .filter-fields--range { grid-template-columns: 11rem 11rem max-content; width: auto; align-items: end; }
 .filter-label { display: block; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: $stub-muted; margin-bottom: .375rem; }
-.filter-error { color: $vermilion-lift; font-weight: 600; margin: 0; }
-.flash--error { border-color: $vermilion-lift; }
+.filter-error { color: $yellow; font-weight: 600; margin: 0; }
+.flash--error { border-color: $yellow; }
 
 // Users: a flat ticket whose stub shows which slice of the list this page is.
 .ledger-stub { display: flex; flex-direction: column; gap: .25rem; }
 .ledger-stub .ticket-field-label { color: $stub-muted; }
-.ledger-stub .serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $vermilion-lift; }
+.ledger-stub .serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $yellow; }
 .ledger-rows { justify-content: flex-start; }
 
 .user-row {
@@ -1230,7 +1246,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
 
 .report-figure .ticket-field-label { color: $stub-muted; margin-bottom: .25rem; }
 .report-figure .stub-value { display: block; font-size: 1.375rem; font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; }
-.report-figure--lead .serial { display: block; font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $vermilion-lift; line-height: 1; }
+.report-figure--lead .serial { display: block; font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $yellow; line-height: 1; }
 .report-figures { display: grid; gap: 1rem; }
 
 .report-heading { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
@@ -1243,17 +1259,17 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     .chart-grid { stroke: rgba($ink, .14); stroke-width: 1; }
     .chart-axis { fill: $ink-soft; font-size: 11px; font-variant-numeric: tabular-nums; }
     .chart-label { fill: $ink; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .chart-bar { fill: $harbour; transition: fill .15s ease-out; }
+    .chart-bar { fill: $indigo; transition: fill .15s ease-out; }
     .chart-hit { fill: transparent; }
-    .chart-col:hover .chart-bar { fill: $vermilion-ink; }
-    .chart-col:hover .chart-hit { fill: rgba($harbour, .06); }
+    .chart-col:hover .chart-bar { fill: $teal; }
+    .chart-col:hover .chart-hit { fill: rgba($indigo, .06); }
 }
 
 .report-table-toggle {
     margin-top: .75rem;
 
     summary { color: $ink-soft; font-weight: 600; cursor: pointer; width: fit-content; }
-    summary:hover { color: $vermilion-ink; }
+    summary:hover { color: $teal; }
     .report-table { margin-top: .75rem; }
 }
 
@@ -1268,7 +1284,7 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     td.num { font-weight: 700; }
     a { color: $ink; font-weight: 600; }
-    a:hover { color: $vermilion-ink; }
+    a:hover { color: $teal; }
 }
 
 .report-sub { display: block; color: $ink-soft; font-size: .8125rem; font-variant-numeric: tabular-nums; }

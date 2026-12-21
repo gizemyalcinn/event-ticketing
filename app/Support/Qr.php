@@ -21,7 +21,7 @@ class Qr
             'quietzoneSize' => 4, // the QR standard's minimum white border, in modules
             'drawLightModules' => false,
             'svgAddXmlHeader' => false,
-            'markupDark' => '#1e1e1e',
+            'markupDark' => '#030164',
         ]);
 
         return (new QRCode($options))->render($text);

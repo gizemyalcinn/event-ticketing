@@ -1,19 +1,19 @@
 ---
 name: crowdpleaser
-description: Event ticketing where every account screen and every day of the programme is a ticket, a navy stub you keep and a paper body you fill in or read.
+description: Event ticketing where every account screen and every day of the programme is a ticket, an indigo stub you keep and a paper body you fill in or read.
 colors:
-  harbour: "#16324f"
-  harbour-deep: "#0e2236"
+  indigo: "#363199"
+  navy: "#030164"
+  teal: "#2D7495"
+  yellow: "#E8E085"
+  yellow-hover: "#ede8b2"
+  yellow-press: "#cdc581"
   paper: "#f4f1ea"
   paper-light: "#fbfaf6"
-  ink: "#1e1e1e"
+  ink: "#030164"
   ink-soft: "#5c5b57"
   rule: "#858279"
-  stub-muted: "#b9c7d6"
-  vermilion: "#d94f30"
-  vermilion-ink: "#c4421f"
-  vermilion-ink-deep: "#a7381a"
-  vermilion-lift: "#f0775a"
+  stub-muted: "#bfbbd3"
   danger: "#b3261e"
   success: "#1f7a4d"
 typography:
@@ -127,13 +127,13 @@ spacing:
   xl: "2.5rem"
 components:
   button-primary:
-    backgroundColor: "{colors.vermilion-ink}"
-    textColor: "#ffffff"
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.navy}"
     typography: "{typography.body}"
     rounded: "{rounded.sm}"
     padding: "0.75rem 0.75rem"
   button-primary-hover:
-    backgroundColor: "{colors.vermilion-ink-deep}"
+    backgroundColor: "{colors.yellow-hover}"
   button-demo:
     backgroundColor: "transparent"
     textColor: "{colors.paper}"
@@ -141,7 +141,7 @@ components:
     padding: "0.375rem 0.75rem"
   button-demo-hover:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.harbour}"
+    textColor: "{colors.indigo}"
   input:
     backgroundColor: "{colors.paper-light}"
     textColor: "{colors.ink}"
@@ -153,15 +153,15 @@ components:
     rounded: "{rounded.lg}"
     padding: "0.875rem 2.5rem 0.875rem 1rem"
   choice-tile-selected:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     textColor: "{colors.paper}"
   lang-switch-active:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.harbour}"
+    textColor: "{colors.indigo}"
     rounded: "{rounded.pill}"
     padding: "0.25rem 0.625rem"
   ticket-stub:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     textColor: "{colors.paper}"
     rounded: "{rounded.ticket}"
     padding: "2.5rem 2rem 2rem"
@@ -182,10 +182,10 @@ components:
     padding: "0.4375rem 0.875rem"
   date-preset-active:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.harbour}"
+    textColor: "{colors.indigo}"
     rounded: "{rounded.pill}"
   day-stub:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     textColor: "{colors.paper}"
     typography: "{typography.date-numeral}"
     rounded: "{rounded.ticket}"
@@ -197,7 +197,7 @@ components:
     rounded: "{rounded.ticket}"
     padding: "0 1.5rem"
   event-time:
-    textColor: "{colors.vermilion-ink}"
+    textColor: "{colors.teal}"
     typography: "{typography.row-serial}"
   event-price:
     textColor: "{colors.ink}"
@@ -216,7 +216,7 @@ components:
   event-row-hover:
     backgroundColor: "{colors.paper-light}"
   event-stub:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     textColor: "{colors.paper}"
     typography: "{typography.event-date-numeral}"
     rounded: "{rounded.ticket}"
@@ -258,9 +258,9 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.ink-soft}"
   button-quiet-hover:
-    textColor: "{colors.vermilion-ink}"
+    textColor: "{colors.teal}"
   hold-until:
-    textColor: "{colors.vermilion-lift}"
+    textColor: "{colors.yellow}"
     typography: "{typography.serial}"
   order-total:
     textColor: "{colors.ink}"
@@ -280,7 +280,7 @@ components:
     rounded: "{rounded.pill}"
     padding: "0.1875rem 0.625rem"
   status-tag-published:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     textColor: "{colors.paper}"
   status-tag-cancelled:
     backgroundColor: "transparent"
@@ -294,17 +294,17 @@ components:
     rounded: "{rounded.sm}"
   button-stub-hover:
     backgroundColor: "{colors.paper}"
-    textColor: "{colors.harbour}"
+    textColor: "{colors.indigo}"
   category-pick:
     backgroundColor: "{colors.paper-light}"
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
     padding: "0.375rem 0.875rem"
   category-pick-selected:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     textColor: "{colors.paper}"
   door-count:
-    textColor: "{colors.vermilion-lift}"
+    textColor: "{colors.yellow}"
     typography: "{typography.lead-figure}"
   door-code-input:
     backgroundColor: "{colors.paper-light}"
@@ -312,7 +312,7 @@ components:
     rounded: "{rounded.sm}"
     typography: "{typography.serial}"
   door-verdict-admitted:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     textColor: "{colors.paper}"
     typography: "{typography.verdict}"
     rounded: "{rounded.lg}"
@@ -330,11 +330,11 @@ components:
     rounded: "{rounded.lg}"
     padding: "1.125rem 1.25rem"
   door-icon-admitted:
-    textColor: "{colors.vermilion-lift}"
+    textColor: "{colors.yellow}"
     size: "3rem"
   ledger-stub:
-    backgroundColor: "{colors.harbour}"
-    textColor: "{colors.vermilion-lift}"
+    backgroundColor: "{colors.indigo}"
+    textColor: "{colors.yellow}"
     typography: "{typography.serial}"
     rounded: "{rounded.ticket}"
     width: "10rem"
@@ -351,19 +351,19 @@ components:
     textColor: "{colors.stub-muted}"
     typography: "{typography.label-small}"
   report-stub:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     textColor: "{colors.paper}"
     rounded: "{rounded.ticket}"
     width: "18rem"
   report-lead-figure:
-    textColor: "{colors.vermilion-lift}"
+    textColor: "{colors.yellow}"
     typography: "{typography.lead-figure}"
   chart-column:
-    backgroundColor: "{colors.harbour}"
+    backgroundColor: "{colors.indigo}"
     rounded: "4px"
     width: "24px"
   chart-column-hover:
-    backgroundColor: "{colors.vermilion-ink}"
+    backgroundColor: "{colors.teal}"
   report-table-header:
     textColor: "{colors.ink-soft}"
     typography: "{typography.label-small}"
@@ -378,9 +378,9 @@ components:
 
 **Creative North Star: "The Ticket Stub and Perforated Edge"**
 
-The product is a box office, so its screens are tickets. A deep harbour-navy shell carries the header and the page ground; on it sits a ticket with a navy stub you keep and a cream paper body you fill in, joined by a line of punched holes and bitten at the two ends of the tear line. Paper exists only inside the ticket. Everything a ticket prints for you (form number, date, later seat and row) is set as a serial: condensed, tabular, vermilion.
+The product is a box office, so its screens are tickets. A deep indigo-navy shell carries the header and the page ground; on it sits a ticket with an indigo stub you keep and a cream paper body you fill in, joined by a line of punched holes and bitten at the two ends of the tear line. Paper exists only inside the ticket. Everything a ticket prints for you (form number, date, later seat and row) is set as a serial: condensed, tabular, yellow.
 
-Lists follow the same material logic at a smaller scale. The public programme is a stack of day tickets on the navy ground: a narrow navy stub carries the date, a perforation tears it from a paper body that lists that day's events as rows separated by dashed rules. Controls that work on the list (search, selects, date presets) sit directly on the ground above it.
+Lists follow the same material logic at a smaller scale. The public programme is a stack of day tickets on the navy ground: a narrow indigo stub carries the date, a perforation tears it from a paper body that lists that day's events as rows separated by dashed rules. Controls that work on the list (search, selects, date presets) sit directly on the ground above it.
 
 An event's own page is a single admission ticket: the stub prints when and where (a huge date, the time and the event number as serials, the venue, the categories), the paper body carries the title, the description and the ticket types with their prices. It is the page's one lifted object, like the account ticket on the sign-in screens.
 
@@ -402,40 +402,38 @@ The world was chosen as the refusal of the category default, the centred white c
 - Buying as tickets: an order is an account ticket with the bill on paper; a bought ticket is a pass with a QR on a flat day ticket.
 - Managing as tickets: an organizer's events are flat day tickets with sales figures; editing one is a wide account ticket with status on the stub; checking in is a door ticket with the inside count on the stub and a verdict panel on paper.
 - Keeping the books as tickets: the users list is a flat ledger ticket; the sales report is a floating ticket with the summary on the stub and a chart and tables on paper.
-- Serial numbers in condensed tabular vermilion on the stub.
+- Serial numbers in condensed tabular yellow on the stub.
 - Uppercase letter-spaced field labels, like the printed fields of a ticket.
 - One family (Archivo), varied by width, not by a second face.
 
 ## Colors
 
-A cold night-navy ground with warm paper and one hot vermilion, the colours of a printed ticket under house lights.
+The brand's four colours and nothing hotter: a navy night ground, an indigo shell, a teal for what can be clicked on paper, and one yellow that does the shouting. Warm ticket paper and navy ink carry the reading.
 
 ### Primary
-- **Box-Office Vermilion** (vermilion): the brand red. Focus outlines, text selection, input caret, perforation accents. Not used for text on paper or button fills (contrast).
-- **Vermilion Ink** (vermilion-ink): the primary action fill with white text, links on paper, the start time printed on an event row, and stock warnings on a ticket-type row ("Last N tickets", "Sold out"); also the hover colour of the quiet cancel link-button on an order. Darkens to **Vermilion Ink Deep** (vermilion-ink-deep) on hover.
-- **Vermilion Lift** (vermilion-lift): vermilion on navy. Serial numbers (including the time and event number on an event stub, the payment deadline on an order stub, the door time on a pass stub, the inside count on the door stub, the GÖSTERİLEN range on the users ledger stub, and the revenue and date range on the report stub), the wordmark dot, the filled check stamp on a selected choice tile, the check icon on an admitted verdict (harbour fill), the border and label of the status banner, the border of the error flash, and a date-range error line on the ground.
-- **Vermilion Ink** also fills a hovered column in the report chart and colours the hover of a report table link and of the "Show as a table" toggle.
+- **Marquee Yellow** (yellow): the brand accent and the primary action. The primary button is yellow with navy text (12.9:1) and a 1px navy edge, so it keeps its shape on paper where yellow alone is too close in lightness; hover lightens it toward paper (**yellow-hover**), press deepens it (**yellow-press**). On navy and indigo, yellow prints the serials (the time and event number on an event stub, the payment deadline on an order stub, the door time on a pass stub, the inside count on the door stub, the GÖSTERİLEN range on the users ledger stub, the revenue and date range on the report stub), the wordmark dot, the filled check stamp on a selected choice tile, the check icon on an admitted verdict, the border and label of the status banner, the border of the error flash and a date-range error line on the ground. It is also the focus ring and the text selection. Never text on paper (1.2:1).
+- **Teal** (teal): links and interactive text on paper (4.6:1 on paper, 5.0:1 on paper-light): links, the start time printed on an event row, stock warnings on a ticket-type row ("Last N tickets", "Sold out"), the hover colour of the quiet cancel link-button, of a report table link and of the "Show as a table" toggle, the input caret, the focus outline inside a list row, and a hovered column in the report chart.
 
 ### Secondary
-- **Harbour Navy** (harbour): the shell. Header, ticket stub, day-ticket stub, selected choice tiles, checked checkboxes, input focus border, text on an active pill; on paper, the fill of a published status tag, of a chosen category pick (and role pick), of an admitted verdict at the door, and of the report chart's columns (a hovered column's slot washes harbour at 6%). A finished event's stub on My events is harbour mixed 60/40 with harbour-deep (#132c45), a step darker than a live one.
+- **Indigo** (indigo): the shell. Header, ticket stub, day-ticket stub, selected choice tiles, checked checkboxes, input focus border, text on an active pill; on paper, the fill of a published status tag, of a chosen category pick (and role pick), of an admitted verdict at the door, and of the report chart's columns. A finished event's stub on My events is indigo mixed 60/40 with navy (#221e84), a step darker than a live one.
 
 ### Neutral
-- **Harbour Deep** (harbour-deep): page ground, one step deeper than the stub so the stub separates from it; also the colour of the punched holes, the browser theme colour, and the well behind the door ticket's camera view.
-- **Ticket Paper** (paper): ticket and day-ticket bodies; also primary text on navy (header links, the flash line, past-event links), the fill of an active pill (language switch, date preset), and at 35% the flash border (at 25% the dashed rules of the past-events list).
+- **Navy** (navy): page ground, one step deeper than the indigo stub so the stub separates from it; also the punched holes, the browser theme colour, the well behind the door ticket's camera view, and the gap ring inside the focus ring.
+- **Ticket Paper** (paper): ticket and day-ticket bodies; also primary text on navy and indigo (header links, the flash line, past-event links), the fill of an active pill (language switch, date preset), and at 35% the flash border (at 25% the dashed rules of the past-events list).
 - **Paper Light** (paper-light): input wells, on the paper body and in the filter bar on the ground; unselected choice tiles and category picks; the hover state of an event row inside a day ticket.
-- **Ink** (ink): text on paper.
+- **Ink** (ink, the brand navy): text on paper (15.6:1), and the QR modules.
 - **Ink Soft** (ink-soft): secondary text on paper: help text, venue and city, price field label, "not on sale yet", tickets remaining, the ticket-type note, and a sold-out price (struck through); on an order the quantity, the demo payment note, the status line and the cancel link-button; on a pass the ticket-type label; on the organizer screens the SATILAN and GELİR labels, "No ticket types", a cancelled status tag (struck through), the "up to 3" note on the categories legend and the field labels over a ticket-type row.
-- **Ink** also draws the QR modules, and a 1px solid ink rule sits above an order's total. At 14% it draws the report chart's hairline grid; ink-soft sets the chart's axis text, the report table headers, the "Show as a table" toggle, the sub-line under a table row, a user's email and the "(you)" mark.
+- **Ink** also draws a 1px solid rule above an order's total. At 14% it draws the report chart's hairline grid; ink-soft sets the chart's axis text, the report table headers, the "Show as a table" toggle, the sub-line under a table row, a user's email and the "(you)" mark.
 - **Scanner white** (#ffffff, not a palette token): the QR well on a pass, because scanners read best on white. As a surface, nowhere else.
 - **White on danger** (#ffffff text on danger, 6.5:1): the refused verdict at the door, the one other functional use of white. A refusal must read at arm's length in a dark hall; it is text on a fill, never a white surface.
 - **Rule** (rule): borders on paper (inputs, category chips, the QR well), the dashed divider between event rows, bill lines and pass heads, and the solid rule above the order actions; on the edit ticket the status tag and category pick borders, the dashed rule between ticket-type rows and the solid rule above the add row; held at 3:1 or better against both paper tones. On the admin screens it draws the dashed rules between user rows and table rows, the solid rule under a table header row and above each report section; it is also the outline of an error verdict at the door.
-- **Stub Muted** (stub-muted): secondary text and field labels on navy: weekday and month on a day stub, inactive pills, the result count, the venue address on an event stub, the date and venue line on an order stub, the date and count in the past-events list, the demo note, the DURUM label and the state hint on the edit ticket's stub, the field labels and date · venue line on the door stub, the field labels on the ledger and report stubs, and the visible date-range labels on the ground.
-- **Danger** (danger): Bootstrap validation states, and the fill of a refused verdict at the door (white text). **Success** (success): Bootstrap validation states only; an admitted verdict is harbour, not green.
+- **Stub Muted** (stub-muted, paper mixed 72/28 with indigo): secondary text and field labels on indigo and navy (5.5:1 on indigo): weekday and month on a day stub, inactive pills, the result count, the venue address on an event stub, the date and venue line on an order stub, the date and count in the past-events list, the demo note, the DURUM label and the state hint on the edit ticket's stub, the field labels and date · venue line on the door stub, the field labels on the ledger and report stubs, and the visible date-range labels on the ground.
+- **Danger** (danger): Bootstrap validation states, and the fill of a refused verdict at the door (white text). **Success** (success): Bootstrap validation states only; an admitted verdict is indigo, not green. Danger and success are functional states, kept outside the four brand colours.
 
 ### Named Rules
-**The Paper Is the Ticket Rule.** Paper (#f4f1ea) as a surface appears only inside a ticket body (account ticket, event ticket or day ticket). The page ground, header and stubs are navy. A paper page background or a paper card dissolves the ticket. Small paper-toned controls on navy (input wells, the active pill) are controls, not surfaces, and are allowed.
+**The Paper Is the Ticket Rule.** Paper (#f4f1ea) as a surface appears only inside a ticket body (account ticket, event ticket or day ticket). The page ground is navy, the header and stubs are indigo. A paper page background or a paper card dissolves the ticket. Small paper-toned controls on navy (input wells, the active pill) are controls, not surfaces, and are allowed.
 
-**The Three Vermilions Rule.** Pick vermilion by surface: vermilion-ink for fills, links and printed times on paper, vermilion-lift for anything printed on navy, plain vermilion only for outlines, selection and caret. Each exists for contrast; don't swap them.
+**The Accent by Surface Rule.** Pick the accent by surface: yellow on navy and indigo, teal on paper. The one crossing is the primary button, a yellow fill with navy text and a navy edge, which works on both. Yellow text never sits on paper; teal text never sits on indigo (2:1).
 
 ## Typography
 
@@ -451,13 +449,13 @@ A cold night-navy ground with warm paper and one hot vermilion, the colours of a
 - **Headline** (800, clamp(2rem, 4vw, 2.75rem), 1, width 72%, uppercase): the page title of a list on the navy ground ("Upcoming events"), one per page; the result count sits on its baseline to the right.
 - **Event Date Numeral** (800, 6rem, 0.9, width 68%, tabular figures, paper on navy): the day of the month on an event stub, between the weekday and the month and year set as Label Small in stub-muted; 4rem on phones.
 - **Date Numeral** (800, 3.75rem, 1, width 70%, tabular figures, paper on navy): the day of the month on a day stub, between the weekday and month set as Label; 2rem and leading the line on phones.
-- **Wordmark** (800, 1.75rem, 1, width 75%): the header name, followed by a vermilion-lift full stop.
-- **Serial** (700, 1.5rem, 1.1, width 80%, tabular figures): form number and date on the stub, the time and event number (E-0006) on an event stub, and a ticket type's price on paper in ink; the payment deadline (SON ÖDEME SAATİ) on an order stub and the door time on a pass stub, both vermilion-lift; 1.125rem on phones for the account ticket.
-- **Row Serial** (700, 1.25rem, 1.15, width 80%, tabular figures): printed values on an event row: the start time in vermilion-ink (1.125rem on phones) and the lowest price in ink; on an order each bill line's amount, and the total at 1.75rem.
+- **Wordmark** (800, 1.75rem, 1, width 75%): the header name, followed by a yellow full stop.
+- **Serial** (700, 1.5rem, 1.1, width 80%, tabular figures): form number and date on the stub, the time and event number (E-0006) on an event stub, and a ticket type's price on paper in ink; the payment deadline (SON ÖDEME SAATİ) on an order stub and the door time on a pass stub, both yellow; 1.125rem on phones for the account ticket.
+- **Row Serial** (700, 1.25rem, 1.15, width 80%, tabular figures): printed values on an event row: the start time in teal (1.125rem on phones) and the lowest price in ink; on an order each bill line's amount, and the total at 1.75rem.
 - **Pass Code** (700, 1.125rem, width 80%, 0.04em tracking, tabular figures, nowrap, ink): a ticket's code under its type label on a pass. Codes use an alphabet without 0/O and 1/I/L so they can be read aloud at a door.
 - **Manage Figure** (Row Serial in ink, nowrap): the sold/capacity count ("12 / 300") and revenue on a My events ticket, each under a Label Small field label in ink-soft. A ticket-type row's SATILAN count on the edit ticket uses the same face at 1.125rem.
 - **Stub Value** (700, 1.375rem, width 85%, paper): the event's status under DURUM on the edit ticket's stub; tabular, the TICKETS, ORDERS and AVERAGE ORDER figures on the report stub. The event title under ETKİNLİK on the door stub uses it at 1.25rem, normal width.
-- **Lead Figure** (800, 2.75rem, 1, width 72%, tabular figures, vermilion-lift on navy): the one number a stub exists to show: the inside count ("12 / 300") on the door stub and GELİR on the report stub. One per stub. 2rem on phones at the door, 2.25rem on the report.
+- **Lead Figure** (800, 2.75rem, 1, width 72%, tabular figures, yellow on navy): the one number a stub exists to show: the inside count ("12 / 300") on the door stub and GELİR on the report stub. One per stub. 2rem on phones at the door, 2.25rem on the report.
 - **Verdict** (800, 1.375rem, 1.2, width 85%, balanced wrap): the answer at the door ("Let in", "Already used"), over a detail line (tabular, 85% opacity, type · holder · code, wrapping anywhere).
 - **Code Entry** (700, 1.25rem, width 85%, 0.06em tracking, uppercase, tabular figures): the ticket code typed at the door, so it reads like the Pass Code it matches; the placeholder ink-soft 500 at 70%. 1.0625rem and 0.03em on phones.
 - **User Figure** (700, 1.125rem, width 80%, tabular figures, ink): ORDERS and EVENTS counts on a user row, each under a Label Small in ink-soft.
@@ -509,18 +507,18 @@ Spacing rhythm on lists: 2rem below the filter bar, 1.25rem below the list head,
 
 ## Elevation & Depth
 
-Flat surfaces with one lifted object. The page, header and controls carry no shadow; the page's single ticket (the account ticket, the event ticket or the report ticket) alone floats above the navy ground on a two-layer drop shadow applied to a wrapper (so the ticket's notch mask doesn't clip its own shadow). Depth between stub and ground comes from tone (harbour on harbour-deep), not shadow.
+Flat surfaces with one lifted object. The page, header and controls carry no shadow; the page's single ticket (the account ticket, the event ticket or the report ticket) alone floats above the navy ground on a two-layer drop shadow applied to a wrapper (so the ticket's notch mask doesn't clip its own shadow). Depth between stub and ground comes from tone (indigo on navy), not shadow.
 
 ### Shadow Vocabulary
 - **Ticket lift** (`filter: drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25))`): the page's single ticket only.
-- **Input focus** (`box-shadow: 0 0 0 .2rem rgba(22,50,79,.25)`): a soft harbour halo with the border turning harbour.
+- **Input focus** (`box-shadow: 0 0 0 .2rem rgba(22,50,79,.25)`): a soft indigo halo with the border turning indigo.
 
 ### Named Rules
 **The One Ticket Floats Rule.** Only a page's single ticket casts a shadow: the account ticket on the sign-in, register, order, edit-event and check-in screens, the event ticket on an event page, the report ticket on the sales report. Everything inside it and around it is flat, and day tickets in a list (including passes on My tickets, event tickets on My events and the users ledger) stay flat on the ground: a stack of floating tickets is noise.
 
 ## Shapes
 
-Softly rounded rectangles at three sizes: 0.375rem for buttons, inputs, the QR well and a focused event row's outline, 0.5rem for choice tiles, the status banner and the flash line, 1rem for the outer corners of tickets, day tickets and the empty-state outline. Pills (999px) are reserved for small segmented choices and tags: the language switch, the date presets, category chips, status tags and category picks; never for buttons, inputs or containers. A My events ticket shows keyboard focus as a 2px vermilion outline at 2px offset around the whole ticket with 1rem corners. The ticket's silhouette is the signature: a 14px half-circle bite cut from top and bottom where the tear line meets the edge (quarter-circle bites at the four inner corners when stacked), and a perforation of 6px punched holes every 14px in the ground colour along the tear line. A dashed hairline (rgba paper .3) separates the stub's serial strip from the content above it. The check stamp on a choice tile is a 1.25rem ring.
+Softly rounded rectangles at three sizes: 0.375rem for buttons, inputs, the QR well and a focused event row's outline, 0.5rem for choice tiles, the status banner and the flash line, 1rem for the outer corners of tickets, day tickets and the empty-state outline. Pills (999px) are reserved for small segmented choices and tags: the language switch, the date presets, category chips, status tags and category picks; never for buttons, inputs or containers. A My events ticket shows keyboard focus as a 2px yellow outline at 2px offset around the whole ticket with 1rem corners. The ticket's silhouette is the signature: a 14px half-circle bite cut from top and bottom where the tear line meets the edge (quarter-circle bites at the four inner corners when stacked), and a perforation of 6px punched holes every 14px in the ground colour along the tear line. A dashed hairline (rgba paper .3) separates the stub's serial strip from the content above it. The check stamp on a choice tile is a 1.25rem ring.
 
 Day tickets carry the perforation (the same 6px holes every 14px, running down the stub's right edge, or along its bottom edge when the stub becomes a top band on phones) but not the half-circle bites; the bites belong to a page's single ticket (account or event). Rows inside a day body are divided by a 1px dashed rule, echoing the stub's dashed serial-strip line. An empty list is a 1px dashed outline of paper at 35% with 1rem corners: the shape of a ticket with nothing printed on it.
 
@@ -530,15 +528,15 @@ The door verdict panel and the door camera view take the 0.5rem corners. The rep
 
 ### Buttons
 - **Shape:** gently rounded (0.375rem), weight 600.
-- **Primary:** vermilion-ink fill, white text, 0.75rem vertical padding, 1.0625rem, full width on the ticket body. One per ticket.
+- **Primary:** yellow fill, navy text, 1px navy edge, 0.75rem vertical padding, 1.0625rem, full width on the ticket body. One per ticket.
 - **Primary in an actions row (adaptation):** on the event ticket the order button sits under the ticket types sized to its label (1.75rem inline padding) beside the hold note on md and up, and goes full width below md. It is still the ticket's one primary.
-- **Quiet link-button:** a secondary, reversible-looking action under a primary (cancel an order): Bootstrap link button, full width, ink-soft, vermilion-ink on hover. Never a second filled button.
-- **Hover / Focus:** Bootstrap's shade on hover (vermilion-ink-deep); focus is a 2px vermilion outline at 2px offset, no box-shadow ring.
-- **Demo (on the stub):** transparent with a paper border at 40% opacity, paper text, label left and a smaller 80% opacity action right; fills paper with harbour text on hover. Shown only in demo mode. On phones: centred label only, three across.
-- **Primary in a filter bar:** the same vermilion-ink fill at the field height (2.75rem) with 1.5rem inline padding, sized to its label beside the fields; it spans the row below lg.
+- **Quiet link-button:** a secondary, reversible-looking action under a primary (cancel an order): Bootstrap link button, full width, ink-soft, teal on hover. Never a second filled button.
+- **Hover / Focus:** hover lightens the fill to yellow-hover; focus is a 2px yellow outline at 2px offset with a 2px navy ring filling the gap, so it reads on navy, indigo and paper alike.
+- **Demo (on the stub):** transparent with a paper border at 40% opacity, paper text, label left and a smaller 80% opacity action right; fills paper with indigo text on hover. Shown only in demo mode. On phones: centred label only, three across.
+- **Primary in a filter bar:** the same yellow fill at the field height (2.75rem) with 1.5rem inline padding, sized to its label beside the fields; it spans the row below lg.
 - **Outline on the ground:** Bootstrap's light outline (paper border and text, fills on hover) for a secondary action on navy, such as clearing filters in the empty state, "New event" in the My events empty state, and the small sign-out button in the header.
-- **Primary in a list head:** "New event" beside the My events headline, vermilion-ink, sized to its label with 1.5rem inline padding. The list's one primary.
-- **Stub button:** a status action on the edit ticket's stub (Publish, Back to draft): transparent, 1px paper border at 55%, paper text, weight 600, full width of the stub; fills paper with harbour text on hover and press. Outline, never filled, so the body's save stays the ticket's one primary.
+- **Primary in a list head:** "New event" beside the My events headline, yellow, sized to its label with 1.5rem inline padding. The list's one primary.
+- **Stub button:** a status action on the edit ticket's stub (Publish, Back to draft): transparent, 1px paper border at 55%, paper text, weight 600, full width of the stub; fills paper with indigo text on hover and press. Outline, never filled, so the body's save stays the ticket's one primary.
 - **Quiet stub button:** a harder-to-undo stub action (Cancel event): no border, no inline padding, paper text underlined at 0.25em offset, sized to its label and left-aligned like the stub link; the underline drops on hover.
 - **Row button:** "Save" or "Add" on a ticket-type row: Bootstrap's small dark outline, one per row form; "Delete" beside it is the quiet link-button and shows only while the type has no orders.
 - **Primary beside an input (adaptation):** at the door "Check" sits on the code input's line, sized to its label (1.5rem inline padding, 1rem on phones), like the primary in a filter bar. Still the ticket's one primary.
@@ -549,33 +547,33 @@ The door verdict panel and the door camera view take the 0.5rem corners. The rep
 ### Chips
 - **Category chip:** read-only tag on paper: transparent, 1px rule border, pill, 0.1875rem 0.625rem, Label Small text in ink. Several wrap with a 0.375rem gap. Not interactive.
 - **Category chip on a stub:** the same chip printed on navy: paper text, 1px paper border at 50%.
-- **Status tag:** an event's state printed on paper: pill, 1px rule border, 0.1875rem 0.625rem, 0.6875rem 700 uppercase at width 90% and 0.1em tracking, nowrap. Draft is the outline in ink; Published fills harbour with paper text; Cancelled is ink-soft and struck through. Not interactive.
-- **Category pick:** the chip made choosable, on the event form: a visually hidden checkbox and a pill label (0.8125rem, 700, width 90%, 0.06em tracking, uppercase, 0.375rem 0.875rem, paper-light well, 1px rule border), wrapping with a 0.5rem gap. Hover turns the border harbour, checked fills harbour with paper text, keyboard focus draws the 2px vermilion outline; colour transitions 0.15s ease-out. Grouped in a fieldset whose legend is a field label with an ink-soft "up to 3" note. On a user row the same picks name the managed roles (Organizer, Admin) inside the row's own small form, closed by a small dark outline "Save".
-- **Date preset (segmented pill):** the language switch's language at a larger size. A pill outline of paper at 35% (0.1875rem inset) holding links (0.875rem, 600, 0.4375rem 0.875rem): stub-muted, paper on hover, the current one a paper pill with harbour text (aria-current). Each preset is a link that keeps the other filters. On phones the track stays on one line and scrolls horizontally with snap, scrollbar hidden. Colour transitions 0.15s ease-out.
+- **Status tag:** an event's state printed on paper: pill, 1px rule border, 0.1875rem 0.625rem, 0.6875rem 700 uppercase at width 90% and 0.1em tracking, nowrap. Draft is the outline in ink; Published fills indigo with paper text; Cancelled is ink-soft and struck through. Not interactive.
+- **Category pick:** the chip made choosable, on the event form: a visually hidden checkbox and a pill label (0.8125rem, 700, width 90%, 0.06em tracking, uppercase, 0.375rem 0.875rem, paper-light well, 1px rule border), wrapping with a 0.5rem gap. Hover turns the border indigo, checked fills indigo with paper text, keyboard focus draws the 2px yellow outline; colour transitions 0.15s ease-out. Grouped in a fieldset whose legend is a field label with an ink-soft "up to 3" note. On a user row the same picks name the managed roles (Organizer, Admin) inside the row's own small form, closed by a small dark outline "Save".
+- **Date preset (segmented pill):** the language switch's language at a larger size. A pill outline of paper at 35% (0.1875rem inset) holding links (0.875rem, 600, 0.4375rem 0.875rem): stub-muted, paper on hover, the current one a paper pill with indigo text (aria-current). Each preset is a link that keeps the other filters. On phones the track stays on one line and scrolls horizontally with snap, scrollbar hidden. Colour transitions 0.15s ease-out.
 
 ### Choice tiles
 - **Style:** two account-type choices styled like ticket classes: paper-light well, rule border, 0.5rem corners, bold title over a soft hint, a ring stamp top right.
-- **State:** hover turns the border harbour; selected fills harbour with paper text, stub-muted hint and a vermilion-lift filled stamp with a check; focus shows the vermilion outline; invalid turns the border danger. Colour transitions 0.15s ease-out, off under reduced motion.
+- **State:** hover turns the border indigo; selected fills indigo with paper text, stub-muted hint and a yellow filled stamp with a check; focus shows the yellow outline; invalid turns the border danger. Colour transitions 0.15s ease-out, off under reduced motion.
 
 ### Inputs / Fields
-- **Style:** paper-light well, rule border, 0.375rem corners, 0.625rem 0.75rem padding, ink text, vermilion caret; uppercase field label above.
-- **Focus:** border turns harbour with a soft harbour halo.
+- **Style:** paper-light well, rule border, 0.375rem corners, 0.625rem 0.75rem padding, ink text, yellow caret; uppercase field label above.
+- **Focus:** border turns indigo with a soft indigo halo.
 - **Error:** Bootstrap invalid state in danger, with the message linked by aria-describedby.
-- **In a filter bar (on the ground):** the same paper-light wells and selects sit directly on navy at a fixed 2.75rem height, labels visually hidden and the placeholder naming the field. Grid on desktop: search (min 16rem, flexible), category (13rem), city (12rem), submit; date presets on the line below. A date input has no placeholder, so a date-range bar shows its labels: Label Small in stub-muted, 0.375rem above the well; its error is a vermilion-lift 600 line under the fields, role="alert".
+- **In a filter bar (on the ground):** the same paper-light wells and selects sit directly on navy at a fixed 2.75rem height, labels visually hidden and the placeholder naming the field. Grid on desktop: search (min 16rem, flexible), category (13rem), city (12rem), submit; date presets on the line below. A date input has no placeholder, so a date-range bar shows its labels: Label Small in stub-muted, 0.375rem above the well; its error is a yellow 600 line under the fields, role="alert".
 - **Code entry (door):** the field well set in Code Entry type, autocomplete and spellcheck off, capitals on the keyboard and in display; the error under it in danger, linked by aria-describedby.
 
 ### Navigation
-- **Header:** harbour bar, 1rem block padding, hairline paper border at 12% below. One wrapping flex row (0.75rem by 1.5rem gap): the wordmark, then, signed in, an account nav (aria-label Account; header links 1.25rem apart: "My events" for organizers and admins, current on every organizer page, then "My tickets", then for admins only "Users" and "Report", each current on its own pages) pushed right, then the tools group (1rem gap): the name (stub-muted, from lg) and a small light-outline sign-out. Guests have no nav: the tools group is pushed right and holds a Sign in header link (left out on the sign-in and register pages). The language switch closes the tools.
+- **Header:** indigo bar, 1rem block padding, hairline paper border at 12% below. One wrapping flex row (0.75rem by 1.5rem gap): the wordmark, then, signed in, an account nav (aria-label Account; header links 1.25rem apart: "My events" for organizers and admins, current on every organizer page, then "My tickets", then for admins only "Users" and "Report", each current on its own pages) pushed right, then the tools group (1rem gap): the name (stub-muted, from lg) and a small light-outline sign-out. Guests have no nav: the tools group is pushed right and holds a Sign in header link (left out on the sign-in and register pages). The language switch closes the tools.
 - **Header on phones (below sm):** the wordmark and tools share the first line; the account nav drops to a full-width second line, 0.625rem below a hairline paper rule at 12%. Below md the nav scrolls sideways (scrollbar hidden) rather than wrap, so an admin's four links stay on one line.
 - **Header link:** paper, weight 600, 0.9375rem, no underline; underlined (0.25em offset) on hover and when it is the current page (aria-current).
 - **Flash line:** a one-line server message on the navy ground under the header: 1px paper border at 35%, 0.5rem corners, 0.875rem 1.25rem padding, paper text, 1.5rem below, role="status". No fill, no colour coding; the Status Banner's quieter sibling.
-- **Error flash:** the flash line for a refused action (a role change the server won't make): the border turns vermilion-lift, still no fill, role="alert".
-- **Language switch:** a pill outline of paper at 35% holding TR and EN; the active one is a paper pill with harbour text (aria-pressed), the other stub-muted, paper on hover.
+- **Error flash:** the flash line for a refused action (a role change the server won't make): the border turns yellow, still no fill, role="alert".
+- **Language switch:** a pill outline of paper at 35% holding TR and EN; the active one is a paper pill with indigo text (aria-pressed), the other stub-muted, paper on hover.
 - **Back link (on the ground):** paper, weight 600, no underline (underlined on hover), led by an authored 16px SVG chevron (2px round stroke, currentColor) with a 0.375rem gap; 1.5rem above the ticket. Never a glyph arrow.
-- **Pagination (on the ground):** Bootstrap pagination recoloured for navy: transparent items, paper text, paper borders at 30%, harbour on hover, the current page a paper fill with harbour text; centred under the list.
+- **Pagination (on the ground):** Bootstrap pagination recoloured for navy: transparent items, paper text, paper borders at 30%, indigo on hover, the current page a paper fill with indigo text; centred under the list.
 
 ### Ticket (signature)
-The container for every account-like task. A navy stub holds the display title, optional lead and links, any stub controls, and a serial strip at the bottom (form number and today's date in Istanbul time, each under a small field label). A perforation separates it from the paper body, which holds the form. Each screen has its own form number. The stub's date is today by default; a record that has its own date (an order, an event's record date) prints that instead. The ticket component passes any extra attributes (a modifier class such as `ticket-shadow--manage`) onto its outer wrapper, the element that carries the lift.
+The container for every account-like task. An indigo stub holds the display title, optional lead and links, any stub controls, and a serial strip at the bottom (form number and today's date in Istanbul time, each under a small field label). A perforation separates it from the paper body, which holds the form. Each screen has its own form number. The stub's date is today by default; a record that has its own date (an order, an event's record date) prints that instead. The ticket component passes any extra attributes (a modifier class such as `ticket-shadow--manage`) onto its outer wrapper, the element that carries the lift.
 
 ### Edit Ticket (organizer)
 The account ticket for creating or editing an event, floating, in the wide variant (`ticket-shadow--manage`: 68rem cap, 17rem stub). Titled "New event" or "Edit event". Stub, when editing: DURUM (field label, stub-muted) over the status as a Stub Value and a stub-muted state hint (max 30ch); the status actions as stub buttons (Publish for a draft; Back to draft for a published event with no tickets sold) and the quiet stub button Cancel event; a "View event page" stub link (paper, 600, underlined at 0.25em); and the serial strip with FORM NO. E- plus the id padded to four digits and the event's record date. When creating, the stub holds only a lead saying the event is saved as a draft, and the form number is a dash. A stub-level error shows at the top of the body in danger, role="alert".
@@ -583,28 +581,28 @@ The account ticket for creating or editing an event, floating, in the wide varia
 The body: the event form (Event name, Description, Venue grouped by city, Starts and Ends as datetime-local in Turkish time with a help line saying so, Categories as category picks), each with a field label above, closed by one full-width primary ("Save draft" or "Save changes"). Then, when editing, "Ticket types" under the 1px solid rule: one row form per type (Name, Price (₺), Quantity with field labels in ink-soft over small inputs, the SATILAN figure, a row button "Save" and, only for a type with no orders, the quiet "Delete"), rows divided by dashed rules; an ink-soft note asks for at least one type before publishing while there is none; the add row ("Add") sits last on a solid rule. Each row shows its own validation errors under its fields. For a draft, a quiet "Delete draft" link-button closes the body at the right.
 
 ### My Events (organizer)
-One flat day ticket per event, not per date. Stub: the date (weekday, Date Numeral, month and year); a finished event's stub is the darker harbour (#132c45). Body: the title as a Title link to the edit ticket over start time · venue, city in ink-soft (admins also see the owner's name), the status tag, SATILAN with sold / capacity (or "No ticket types" in ink-soft at 0.875rem) and GELİR with the revenue, both as Manage Figures under ink-soft field labels. Upcoming events first; finished events follow under a "Finished events" heading. With no upcoming events the Empty State shows a heading, a stub-muted line on the draft, ticket types, publish order, and a light-outline "New event" button.
+One flat day ticket per event, not per date. Stub: the date (weekday, Date Numeral, month and year); a finished event's stub is the darker indigo (#132c45). Body: the title as a Title link to the edit ticket over start time · venue, city in ink-soft (admins also see the owner's name), the status tag, SATILAN with sold / capacity (or "No ticket types" in ink-soft at 0.875rem) and GELİR with the revenue, both as Manage Figures under ink-soft field labels. Upcoming events first; finished events follow under a "Finished events" heading. With no upcoming events the Empty State shows a heading, a stub-muted line on the draft, ticket types, publish order, and a light-outline "New event" button.
 
 ### Door Ticket (organizer, check-in)
-The account ticket for checking tickets in at the door, floating, in the door variant (`ticket-shadow--door`: 52rem cap, 17rem stub), titled "Check-in", built for a phone in a dark hall with one hand busy. Stub: ETKİNLİK (field label, stub-muted) over the event title (1.25rem, 700, paper) and a stub-muted date, time · venue line; İÇERİDE over the inside count ("in / total") as the Lead Figure in vermilion-lift, announced politely as it changes; the serial strip with FORM NO. E- plus the event id and the event's date.
+The account ticket for checking tickets in at the door, floating, in the door variant (`ticket-shadow--door`: 52rem cap, 17rem stub), titled "Check-in", built for a phone in a dark hall with one hand busy. Stub: ETKİNLİK (field label, stub-muted) over the event title (1.25rem, 700, paper) and a stub-muted date, time · venue line; İÇERİDE over the inside count ("in / total") as the Lead Figure in yellow, announced politely as it changes; the serial strip with FORM NO. E- plus the event id and the event's date.
 
-Body: the camera block when the device has one (the qr-scanner video in a harbour-deep well, then the full-width dark outline toggle); the code form (TICKET CODE field label, the Code Entry input with the CRW-XXXX-XXXX placeholder, the primary "Check"); then the verdict panel, hidden until the first result and replaced in place after each scan (role="status", aria-live assertive). The verdict always says it in a word and an icon, never colour alone:
-- **Admitted:** harbour fill, paper text, a vermilion-lift check icon (authored 24px-grid SVG, 2.5 round stroke, drawn at 3rem).
+Body: the camera block when the device has one (the qr-scanner video in a navy well, then the full-width dark outline toggle); the code form (TICKET CODE field label, the Code Entry input with the CRW-XXXX-XXXX placeholder, the primary "Check"); then the verdict panel, hidden until the first result and replaced in place after each scan (role="status", aria-live assertive). The verdict always says it in a word and an icon, never colour alone:
+- **Admitted:** indigo fill, paper text, a yellow check icon (authored 24px-grid SVG, 2.5 round stroke, drawn at 3rem).
 - **Refused** (already used, wrong event, not paid, unknown code): danger fill, white text, a cross icon in the same stroke.
 - **Error** (no connection, camera failed): no fill, a 1px rule outline, ink text, the cross icon.
 Under the Verdict word sits the detail line: ticket type · holder · code. A new verdict settles in (scale 0.97 to 1 from 60% opacity, 0.28s, cubic-bezier(.16,1,.3,1)) only under prefers-reduced-motion: no-preference, so a repeat result still reads as new.
 
 ### Users Ledger (admin)
-One flat day ticket holding the page of users. Stub: GÖSTERİLEN (field label, stub-muted) over the range on this page ("1–14") as a vermilion-lift Serial. Body: one row per person, rows from the top on dashed rules: the name (700) with an ink-soft "(you)" for the signed-in admin, over the email (0.9375rem, ink-soft, breaking anywhere); ORDERS and EVENTS as User Figures, 1.25rem apart; the role form (role picks for Organizer and Admin, a small dark outline "Save"), one form per row. Refused changes come back as the error flash above the ledger. No matches shows the Empty State with a stub-muted hint and a light-outline "Show everyone".
+One flat day ticket holding the page of users. Stub: GÖSTERİLEN (field label, stub-muted) over the range on this page ("1–14") as a yellow Serial. Body: one row per person, rows from the top on dashed rules: the name (700) with an ink-soft "(you)" for the signed-in admin, over the email (0.9375rem, ink-soft, breaking anywhere); ORDERS and EVENTS as User Figures, 1.25rem apart; the role form (role picks for Organizer and Admin, a small dark outline "Save"), one form per row. Refused changes come back as the error flash above the ledger. No matches shows the Empty State with a stub-muted hint and a light-outline "Show everyone".
 
 ### Report Ticket (admin)
 The sales report as the page's one floating ticket (`ticket--report`, full container width, 18rem stub). Stub: GELİR over revenue as the Lead Figure; TICKETS, ORDERS, AVERAGE ORDER as tabular Stub Values; the "Download CSV" stub button; the serial strip with FROM and TO dates as Serials. Body:
-- **Revenue per day:** a column chart drawn on the server as inline SVG, one column per day. One series, so no legend; the heading names what is plotted. Columns harbour, at most 24px, 4px rounded at the data end and square on the baseline. A recessive hairline grid (ink at 14%) at zero, half and a rounded top (1, 2 or 5 times a power of ten), each labelled in 11px ink-soft tabular lira on the left; about six date ticks (dd.mm) along the bottom. Only the peak day is labelled above its column (12px, 700, ink). Each day's whole slot is the hover target: hover washes the slot harbour at 6% and turns the column vermilion-ink (0.15s ease-out); the native title gives the full date and amount. The SVG is role="img", labelled by the heading and a desc that points to the table. On phones the viewBox scales down and the axis and label text are set larger in viewBox units (20px, 22px) to stay readable. With no paid orders an ink-soft note replaces the chart.
-- **Show as a table:** a details toggle (ink-soft, 600, vermilion-ink on hover) opening the day-by-day table.
-- **By event** and **By organizer:** report tables: Label Small header row in ink-soft on a solid rule, rows on dashed rules at 0.9375rem, numbers tabular, right-aligned, bold and nowrap; an event's title is an ink 600 link to its edit ticket (vermilion-ink on hover) over its date in an ink-soft 0.8125rem sub-line.
+- **Revenue per day:** a column chart drawn on the server as inline SVG, one column per day. One series, so no legend; the heading names what is plotted. Columns indigo, at most 24px, 4px rounded at the data end and square on the baseline. A recessive hairline grid (ink at 14%) at zero, half and a rounded top (1, 2 or 5 times a power of ten), each labelled in 11px ink-soft tabular lira on the left; about six date ticks (dd.mm) along the bottom. Only the peak day is labelled above its column (12px, 700, ink). Each day's whole slot is the hover target: hover washes the slot indigo at 6% and turns the column teal (0.15s ease-out); the native title gives the full date and amount. The SVG is role="img", labelled by the heading and a desc that points to the table. On phones the viewBox scales down and the axis and label text are set larger in viewBox units (20px, 22px) to stay readable. With no paid orders an ink-soft note replaces the chart.
+- **Show as a table:** a details toggle (ink-soft, 600, teal on hover) opening the day-by-day table.
+- **By event** and **By organizer:** report tables: Label Small header row in ink-soft on a solid rule, rows on dashed rules at 0.9375rem, numbers tabular, right-aligned, bold and nowrap; an event's title is an ink 600 link to its edit ticket (teal on hover) over its date in an ink-soft 0.8125rem sub-line.
 
 ### Event Ticket (signature, event page)
-The page's one floating ticket: the account ticket's bites, lift and perforation, with an 18rem stub. Stub fields, top to bottom: the date (weekday as Label Small in stub-muted, the Event Date Numeral in paper, month and year as Label Small); SAAT with the start and end time as a Serial in vermilion-lift; MEKAN with the venue name (1.125rem, 600, paper) over the address and city (0.9375rem, stub-muted, joined by a middle dot); KATEGORİ with category chips printed on navy; and the serial strip under the dashed hairline with ETKİNLİK NO. over the event number (E- plus the id padded to four digits). The body holds the Event Heading, the description as Lead, and a "Ticket types" section (1.25rem bold heading under a 1px solid rule): one row per type with its name (1.125rem, 700), what is left (ink-soft "N left", "Last N tickets" at 20 or fewer, or "Sold out", the warnings in vermilion-ink and bold) and its price as a Serial in ink, struck through in ink-soft when sold out. Remaining counts show only while tickets can still be sold. On phones the stub sits on top as a two-column grid.
+The page's one floating ticket: the account ticket's bites, lift and perforation, with an 18rem stub. Stub fields, top to bottom: the date (weekday as Label Small in stub-muted, the Event Date Numeral in paper, month and year as Label Small); SAAT with the start and end time as a Serial in yellow; MEKAN with the venue name (1.125rem, 600, paper) over the address and city (0.9375rem, stub-muted, joined by a middle dot); KATEGORİ with category chips printed on navy; and the serial strip under the dashed hairline with ETKİNLİK NO. over the event number (E- plus the id padded to four digits). The body holds the Event Heading, the description as Lead, and a "Ticket types" section (1.25rem bold heading under a 1px solid rule): one row per type with its name (1.125rem, 700), what is left (ink-soft "N left", "Last N tickets" at 20 or fewer, or "Sold out", the warnings in teal and bold) and its price as a Serial in ink, struck through in ink-soft when sold out. Remaining counts show only while tickets can still be sold. On phones the stub sits on top as a two-column grid.
 
 The section closes by who is looking and what is on sale:
 - **Signed in, on sale:** each row gains a quantity select (0 up to 10 or what is left, whichever is lower); a solid-rule-topped actions row holds the primary "Continue to order" and the ink-soft note that tickets are held for 15 minutes while you pay. A per-type error shows in danger under its row.
@@ -613,19 +611,19 @@ The section closes by who is looking and what is on sale:
 - **Not on sale:** an ink-soft note: sales open when the event is published (a draft preview), sales ended, or the event was cancelled.
 
 ### Order Ticket
-The account ticket for an order, titled "Your order", floating like any single ticket. Stub fields: ETKİNLİK with the event title as a paper link (1.25rem, 700, underlined on hover) over the date and time · venue, city in stub-muted, kept on phones because it says which show the order is for; SON ÖDEME SAATİ with the hold's end time as a vermilion-lift Serial, only while the order can be paid; and the serial strip with FORM NO. S- plus the id padded to four digits and the order's own date. The body is the bill: a "Tickets" heading (1.25rem bold), then one line per type (name, quantity "× N" in ink-soft, the amount as a Row Serial) on dashed rules, and a TOPLAM line under a 1px solid ink rule with the total at 1.75rem. While payable: an ink-soft demo payment note, the full-width primary "Pay ₺N (demo)", and the quiet "Cancel order" link-button under it. Other states replace all three with an ink-soft status line and at most one onward primary: paid ("Show my tickets"), cancelled or expired ("Back to the event"), or an admin viewing someone else's unpaid order (status line only, no action).
+The account ticket for an order, titled "Your order", floating like any single ticket. Stub fields: ETKİNLİK with the event title as a paper link (1.25rem, 700, underlined on hover) over the date and time · venue, city in stub-muted, kept on phones because it says which show the order is for; SON ÖDEME SAATİ with the hold's end time as a yellow Serial, only while the order can be paid; and the serial strip with FORM NO. S- plus the id padded to four digits and the order's own date. The body is the bill: a "Tickets" heading (1.25rem bold), then one line per type (name, quantity "× N" in ink-soft, the amount as a Row Serial) on dashed rules, and a TOPLAM line under a 1px solid ink rule with the total at 1.75rem. While payable: an ink-soft demo payment note, the full-width primary "Pay ₺N (demo)", and the quiet "Cancel order" link-button under it. Other states replace all three with an ink-soft status line and at most one onward primary: paid ("Show my tickets"), cancelled or expired ("Back to the event"), or an admin viewing someone else's unpaid order (status line only, no action).
 
 ### Pass (My tickets)
-One flat day ticket per upcoming event. Stub: weekday, Date Numeral, month, then the door time as a vermilion-lift Serial. Body: the event title (Title, a link) over venue · address, city in ink-soft, a dashed rule, then one pass item per ticket: a QR in an 8rem scanner-white well (1px rule border, 0.375rem corners, a 4-module quiet zone inside, ink modules) beside the ticket type as a field label over the Pass Code. The QR encodes only the code. With no upcoming tickets the Empty State shows with a "Browse events" outline button. Past events sit below as a plain list on the navy ground, not tickets: paper title links, stub-muted date and ticket count, dashed paper rules at 25% between rows.
+One flat day ticket per upcoming event. Stub: weekday, Date Numeral, month, then the door time as a yellow Serial. Body: the event title (Title, a link) over venue · address, city in ink-soft, a dashed rule, then one pass item per ticket: a QR in an 8rem scanner-white well (1px rule border, 0.375rem corners, a 4-module quiet zone inside, ink modules) beside the ticket type as a field label over the Pass Code. The QR encodes only the code. With no upcoming tickets the Empty State shows with a "Browse events" outline button. Past events sit below as a plain list on the navy ground, not tickets: paper title links, stub-muted date and ticket count, dashed paper rules at 25% between rows.
 
 ### Status Banner
-For a draft or cancelled event, seen only by its owner and admins: a 1px vermilion-lift border with 0.5rem corners on the navy ground, 0.875rem 1.25rem padding, paper text led by the status in vermilion-lift bold, 1.5rem above the ticket, role="status". No fill.
+For a draft or cancelled event, seen only by its owner and admins: a 1px yellow border with 0.5rem corners on the navy ground, 0.875rem 1.25rem padding, paper text led by the status in yellow bold, 1.5rem above the ticket, role="status". No fill.
 
 ### Day Ticket (signature, lists)
-One ticket per date in a programme. A 10rem harbour stub holds the date as a heading: weekday (Label, stub-muted), the Date Numeral in paper, month (Label, stub-muted). Punched holes run down the tear line. The paper body is an ordered list of Event Rows divided by dashed rules; a lone row is centred vertically against the stub. Flat, no shadow, no bites. On phones the stub becomes a top band (numeral then weekday and month on one line) with the holes along its bottom edge, and the body rounds at the bottom only.
+One ticket per date in a programme. A 10rem indigo stub holds the date as a heading: weekday (Label, stub-muted), the Date Numeral in paper, month (Label, stub-muted). Punched holes run down the tear line. The paper body is an ordered list of Event Rows divided by dashed rules; a lone row is centred vertically against the stub. Flat, no shadow, no bites. On phones the stub becomes a top band (numeral then weekday and month on one line) with the holes along its bottom edge, and the body rounds at the bottom only.
 
 ### Event Row
-One event on a day ticket: start time as a Row Serial in vermilion-ink; title (Title) over venue and city (ink-soft, joined by a middle dot); category chips; and a price block with the FROM label (Label Small, ink-soft) over the lowest price as a Row Serial in ink. An event with no ticket types shows the TICKETS label over "Not on sale yet" in ink-soft body weight instead of a price. The whole row is a link to the event: the title's link stretches over the row; hover fills the row paper-light (0.15s ease-out) and underlines the title, keyboard focus draws a 2px vermilion outline inset on the row with 0.375rem corners.
+One event on a day ticket: start time as a Row Serial in teal; title (Title) over venue and city (ink-soft, joined by a middle dot); category chips; and a price block with the FROM label (Label Small, ink-soft) over the lowest price as a Row Serial in ink. An event with no ticket types shows the TICKETS label over "Not on sale yet" in ink-soft body weight instead of a price. The whole row is a link to the event: the title's link stretches over the row; hover fills the row paper-light (0.15s ease-out) and underlines the title, keyboard focus draws a 2px yellow outline inset on the row with 0.375rem corners.
 
 ### Empty State
 Shown in place of the day tickets: the dashed paper outline on the ground, a centred 1.5rem bold heading in paper and, when filters are active, a stub-muted line suggesting what to change and an outline "Clear filters" button. Without filters only the heading shows.
@@ -633,21 +631,21 @@ Shown in place of the day tickets: the dashed paper outline on the ground, a cen
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every account-like or transactional task on a ticket: navy stub for identity and context, paper body for the work.
-- **Do** set printed values (form numbers, dates, seats, prices on stubs) as serials: condensed, tabular figures, vermilion-lift on navy.
-- **Do** choose the vermilion by surface: vermilion-ink on paper, vermilion-lift on navy.
+- **Do** put every account-like or transactional task on a ticket: indigo stub for identity and context, paper body for the work.
+- **Do** set printed values (form numbers, dates, seats, prices on stubs) as serials: condensed, tabular figures, yellow on navy.
+- **Do** choose the accent by surface: teal on paper, yellow on navy and indigo.
 - **Do** vary type by Archivo's width axis: narrow for titles and serials, normal for reading and typing.
-- **Do** keep one full-width vermilion-ink primary action per ticket (an actions row under ticket types may size it to its label on desktop; it goes full width on phones).
+- **Do** keep one full-width yellow primary action per ticket (an actions row under ticket types may size it to its label on desktop; it goes full width on phones).
 - **Do** show an order as a bill on an account ticket and a bought ticket as a pass: QR and code on a flat day ticket.
 - **Do** present lists of dated things as a programme: one flat day ticket per date, the date on the stub, rows on paper divided by dashed rules.
 - **Do** give one event one floating admission ticket: printed facts on the stub, title, description and ticket types on paper.
-- **Do** make a list row a single link to its item, with a paper-light hover and a vermilion focus outline on the row.
+- **Do** make a list row a single link to its item, with a paper-light hover and a teal focus outline on the row.
 - **Do** close every page that shows demo data with the demo note.
 - **Do** put an organizer's status and the actions that change it on the edit ticket's stub as outline stub buttons, and confirm destructive changes before they happen.
 - **Do** give each ticket-type row its own small form with its own errors, rather than one long form for every type.
 - **Do** put list controls (search, selects, date presets, date ranges, pagination) directly on the navy ground above or below the tickets, never inside a paper panel.
-- **Do** give a door verdict a word and an icon as well as a fill: harbour with a check for let in, danger with a cross for every refusal, an outline for a fault on our side.
-- **Do** print the one number a stub exists for (inside count, revenue) as a Lead Figure in vermilion-lift, one per stub.
+- **Do** give a door verdict a word and an icon as well as a fill: indigo with a check for let in, danger with a cross for every refusal, an outline for a fault on our side.
+- **Do** print the one number a stub exists for (inside count, revenue) as a Lead Figure in yellow, one per stub.
 - **Do** draw a chart for one series without a legend, with recessive gridlines, the peak labelled, the hover on the whole slot, and the same numbers available as a table.
 
 ### Don't:
@@ -659,5 +657,5 @@ Shown in place of the day tickets: the dashed paper outline on the ground, a cen
 - **Don't** use glyph arrows; directional marks are authored SVG chevrons.
 - **Don't** introduce a second typeface.
 - **Don't** put a second filled button on a ticket; a secondary action is a quiet link-button, or an outline button where it acts on its own small form (a stub button, a ticket-type row's Save).
-- **Don't** use white outside the QR well and the refused verdict at the door (white text on danger); white text otherwise sits only on the vermilion-ink primary, and white is never a surface elsewhere.
-- **Don't** signal a door verdict by colour alone, and don't make an admitted verdict green; let in is harbour.
+- **Don't** use white outside the QR well and the refused verdict at the door (white text on danger); white is never a surface elsewhere, and the primary button carries navy text, not white.
+- **Don't** signal a door verdict by colour alone, and don't make an admitted verdict green; let in is indigo.

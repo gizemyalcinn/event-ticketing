@@ -6,8 +6,8 @@ A full-stack event ticketing app built with Laravel 12 and PostgreSQL. Organizer
 ticket types, attendees buy tickets and get QR codes, door staff scan them with a phone camera, and
 admins manage roles and read a sales report. The same rules are also exposed as a documented JSON API.
 
-**Live demo: [crowdpleaser.onrender.com](https://crowdpleaser.onrender.com)** (one-click demo accounts on the sign-in page;
-API docs at [/docs/api](https://crowdpleaser.onrender.com/docs/api)). It runs on a free plan, so the first visit
+**Live demo: [crowdpleaser-eez1.onrender.com](https://crowdpleaser-eez1.onrender.com)** (one-click demo accounts on the sign-in page;
+API docs at [/docs/api](https://crowdpleaser-eez1.onrender.com/docs/api)). It runs on a free plan, so the first visit
 after a quiet spell can take about 30 seconds to wake up.
 
 ![Event list](docs/screenshots/events.png)
