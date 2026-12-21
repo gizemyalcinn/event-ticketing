@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T12:00:00Z",
+  "generatedAt": "2026-12-21T18:00:00Z",
   "title": "Design System: koçan",
   "extensions": {
     "colorMeta": {
@@ -220,9 +220,17 @@
         "displayName": "Display",
         "purpose": "Stub title, one per ticket, uppercase, balanced wrap."
       },
+      "event-heading": {
+        "displayName": "Event Heading",
+        "purpose": "Event title at the top of an event ticket's body, the page h1; uppercase, balanced wrap."
+      },
       "headline": {
         "displayName": "Headline",
         "purpose": "Page title of a list on the navy ground, uppercase, one per page."
+      },
+      "event-date-numeral": {
+        "displayName": "Event Date Numeral",
+        "purpose": "Day of the month on an event stub, paper on navy, width 68%; 4rem on phones."
       },
       "date-numeral": {
         "displayName": "Date Numeral",
@@ -234,7 +242,7 @@
       },
       "serial": {
         "displayName": "Serial",
-        "purpose": "Printed values on the stub: form number, date. Vermilion-lift on navy."
+        "purpose": "Printed values: form number and date on the account stub, time and event number on an event stub (vermilion-lift on navy), a ticket type's price on paper (ink)."
       },
       "row-serial": {
         "displayName": "Row Serial",
@@ -243,6 +251,10 @@
       "title": {
         "displayName": "Title",
         "purpose": "Event name on a row, balanced wrap."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Event description: 1.0625rem, line-height 1.6, max 68ch, pretty wrap."
       },
       "body": {
         "displayName": "Body",
@@ -261,7 +273,7 @@
       {
         "name": "ticket-lift",
         "value": "drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25))",
-        "purpose": "CSS filter on the ticket wrapper; the only shadow in the system."
+        "purpose": "CSS filter on the wrapper of a page's single ticket (account ticket or event ticket); the only shadow in the system."
       },
       {
         "name": "input-focus",
@@ -279,6 +291,11 @@
         "name": "pill-state",
         "value": "0.15s ease-out",
         "purpose": "Colour and background change on date presets; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "row-hover",
+        "value": "0.15s ease-out",
+        "purpose": "Paper-light background on a hovered event row in a day ticket."
       }
     ],
     "breakpoints": [
@@ -365,9 +382,9 @@
       "name": "Day Ticket with Event Rows",
       "kind": "card",
       "refersTo": "day-stub",
-      "description": "One flat ticket per date: harbour stub with weekday, condensed date numeral and month; perforation; paper body of event rows divided by dashed rules.",
+      "description": "One flat ticket per date: harbour stub with weekday, condensed date numeral and month; perforation; paper body of event rows divided by dashed rules. Each row is one link (stretched title link): paper-light hover, inset vermilion focus outline.",
       "html": "<div class=\"ds-ground-list\"><section class=\"ds-day\"><div class=\"ds-day-stub\"><h2 class=\"ds-day-date\"><span class=\"ds-day-cap\">Wednesday</span><span class=\"ds-day-num\">21</span><span class=\"ds-day-cap\">January</span></h2></div><ol class=\"ds-day-rows\"><li class=\"ds-row\"><time class=\"ds-time\">10:00</time><div><h3 class=\"ds-title\">Winter Run 10K</h3><p class=\"ds-venue\">Nilufer Stage · Bursa</p></div><ul class=\"ds-cats\"><li>Sport</li></ul><div class=\"ds-price\"><span class=\"ds-flabel\">From</span><span class=\"ds-amount\">&#8378;200</span></div></li><li class=\"ds-row\"><time class=\"ds-time\">20:30</time><div><h3 class=\"ds-title\">Acoustic Sunday Evening</h3><p class=\"ds-venue\">Kadikoy Stage · Istanbul</p></div><ul class=\"ds-cats\"><li>Concert</li></ul><div class=\"ds-price\"><span class=\"ds-flabel\">Tickets</span><span class=\"ds-none\">Not on sale yet</span></div></li></ol></section></div>",
-      "css": ".ds-ground-list { background: #0e2236; padding: 1.5rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-day { display: grid; grid-template-columns: 10rem 1fr; } .ds-day-stub { position: relative; background: #16324f; border-radius: 1rem 0 0 1rem; padding: 1.25rem 1.25rem 1.25rem 1.5rem; } .ds-day-stub::after { content: ''; position: absolute; top: .75rem; bottom: .75rem; right: -3px; width: 6px; background: radial-gradient(circle, #0e2236 2.6px, transparent 3px) center top / 6px 14px repeat-y; z-index: 1; } .ds-day-date { margin: 0; display: flex; flex-direction: column; line-height: 1; color: #f4f1ea; } .ds-day-cap { font-size: .75rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: #b9c7d6; } .ds-day-num { font-size: 3.75rem; font-weight: 800; font-stretch: 70%; font-variant-numeric: tabular-nums; margin: .25rem 0 .125rem; } .ds-day-rows { list-style: none; margin: 0; padding: 0 1.5rem; display: flex; flex-direction: column; justify-content: center; background: #f4f1ea; color: #1e1e1e; border-radius: 0 1rem 1rem 0; } .ds-row { display: grid; grid-template-columns: 4.5rem minmax(0,1fr) minmax(6rem,9rem) 7rem; align-items: center; gap: .5rem 1.25rem; padding: 1.125rem 0; } .ds-row + .ds-row { border-top: 1px dashed #858279; } .ds-time { font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: #c4421f; } .ds-title { font-size: 1.125rem; font-weight: 700; margin: 0; text-wrap: balance; } .ds-venue { margin: .125rem 0 0; font-size: .9375rem; color: #5c5b57; } .ds-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .375rem; } .ds-cats li { font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #858279; border-radius: 999px; padding: .1875rem .625rem; } .ds-price { text-align: right; } .ds-flabel { display: block; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: #5c5b57; } .ds-amount { display: block; font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; line-height: 1.15; } .ds-none { display: block; font-size: .9375rem; font-weight: 600; color: #5c5b57; }"
+      "css": ".ds-ground-list { background: #0e2236; padding: 1.5rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-day { display: grid; grid-template-columns: 10rem 1fr; } .ds-day-stub { position: relative; background: #16324f; border-radius: 1rem 0 0 1rem; padding: 1.25rem 1.25rem 1.25rem 1.5rem; } .ds-day-stub::after { content: ''; position: absolute; top: .75rem; bottom: .75rem; right: -3px; width: 6px; background: radial-gradient(circle, #0e2236 2.6px, transparent 3px) center top / 6px 14px repeat-y; z-index: 1; } .ds-day-date { margin: 0; display: flex; flex-direction: column; line-height: 1; color: #f4f1ea; } .ds-day-cap { font-size: .75rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: #b9c7d6; } .ds-day-num { font-size: 3.75rem; font-weight: 800; font-stretch: 70%; font-variant-numeric: tabular-nums; margin: .25rem 0 .125rem; } .ds-day-rows { list-style: none; margin: 0; padding: 0 1.5rem; display: flex; flex-direction: column; justify-content: center; background: #f4f1ea; color: #1e1e1e; border-radius: 0 1rem 1rem 0; } .ds-row { position: relative; transition: background-color .15s ease-out; display: grid; grid-template-columns: 4.5rem minmax(0,1fr) minmax(6rem,9rem) 7rem; align-items: center; gap: .5rem 1.25rem; padding: 1.125rem 0; } .ds-row:hover { background: #fbfaf6; } .ds-row:focus-within { outline: 2px solid #d94f30; outline-offset: -2px; border-radius: .375rem; } .ds-row + .ds-row { border-top: 1px dashed #858279; } .ds-time { font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: #c4421f; } .ds-title { font-size: 1.125rem; font-weight: 700; margin: 0; text-wrap: balance; } .ds-venue { margin: .125rem 0 0; font-size: .9375rem; color: #5c5b57; } .ds-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .375rem; } .ds-cats li { font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #858279; border-radius: 999px; padding: .1875rem .625rem; } .ds-price { text-align: right; } .ds-flabel { display: block; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: #5c5b57; } .ds-amount { display: block; font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; line-height: 1.15; } .ds-none { display: block; font-size: .9375rem; font-weight: 600; color: #5c5b57; }"
     },
     {
       "name": "Empty State",
@@ -376,15 +393,32 @@
       "description": "Dashed paper outline on the navy ground with a clear-filters action, in place of the day tickets.",
       "html": "<div class=\"ds-ground-list\"><div class=\"ds-empty\"><h2>No events match these filters.</h2><p>Try another date or city, or clear the filters to see everything.</p><a href=\"#\" class=\"ds-btn-outline\">Clear filters</a></div></div>",
       "css": ".ds-ground-list { background: #0e2236; padding: 1.5rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-empty { border: 1px dashed rgba(244,241,234,.35); border-radius: 1rem; padding: 3rem 1.5rem; text-align: center; color: #f4f1ea; } .ds-empty h2 { font-size: 1.5rem; font-weight: 700; margin: 0 0 .5rem; } .ds-empty p { color: #b9c7d6; margin: 0 0 1.25rem; } .ds-btn-outline { display: inline-block; color: #f4f1ea; border: 1px solid #f4f1ea; border-radius: .375rem; padding: .375rem .75rem; font-weight: 600; text-decoration: none; transition: background-color .15s ease-out, color .15s ease-out; } .ds-btn-outline:hover { background: #f4f1ea; color: #16324f; } .ds-btn-outline:focus-visible { outline: 2px solid #d94f30; outline-offset: 2px; }"
+    },
+    {
+      "name": "Event Ticket",
+      "kind": "card",
+      "refersTo": "event-stub",
+      "description": "The event page's one floating ticket: 18rem navy stub printing date, time, venue, categories and event number; paper body with the condensed title, description and ticket-type rows.",
+      "html": "<div class=\"ds-ground\"><a href=\"#\" class=\"ds-back\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M10 3 5 8l5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>All events</a><div class=\"ds-ticket-shadow\"><article class=\"ds-eticket\"><section class=\"ds-estub\"><p class=\"ds-edate\"><span class=\"ds-field\">Friday</span><span class=\"ds-enum\">22</span><span class=\"ds-field\">January 2027</span></p><div><span class=\"ds-field\">Time</span><span class=\"ds-serial\">21:30 – 23:30</span></div><div><span class=\"ds-field\">Venue</span><p class=\"ds-evenue\">Kaleici Avlu</p><p class=\"ds-emuted\">Barbaros Mah. · Antalya</p></div><div><span class=\"ds-field\">Category</span><ul class=\"ds-scats\"><li>Concert</li><li>Theatre</li></ul></div><div class=\"ds-serial-strip\"><div><span class=\"ds-field\">Event no.</span><span class=\"ds-serial\">E-0006</span></div></div></section><div class=\"ds-ebody\"><h1>Poetry and Piano</h1><p class=\"ds-lead\">Doors open an hour before the start. The night runs in two sets with a short break.</p><section class=\"ds-types\"><h2>Ticket types</h2><div class=\"ds-type\"><span class=\"ds-tname\">Student</span><span class=\"ds-tleft\"><strong class=\"ds-warn\">Last 12 tickets</strong></span><span class=\"ds-tprice\">&#8378;175</span></div><div class=\"ds-type is-out\"><span class=\"ds-tname\">VIP</span><span class=\"ds-tleft\"><strong class=\"ds-warn\">Sold out</strong></span><span class=\"ds-tprice\">&#8378;550</span></div><p class=\"ds-tnote\">Ticket sales open soon.</p></section></div></article></div></div>",
+      "css": ".ds-ground { background: #0e2236; padding: 2rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-back { display: inline-flex; align-items: center; gap: .375rem; margin-bottom: 1.5rem; color: #f4f1ea; font-weight: 600; text-decoration: none; } .ds-back:hover { text-decoration: underline; } .ds-ticket-shadow { filter: drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25)); } .ds-eticket { --stub-width: 18rem; display: grid; grid-template-columns: var(--stub-width) 1fr; border-radius: 1rem; -webkit-mask: radial-gradient(circle 14px at var(--stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 14px at var(--stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 14px at var(--stub-width) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 14px at var(--stub-width) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; } .ds-estub { position: relative; background: #16324f; color: #f4f1ea; padding: 2.25rem 2rem 2rem; border-radius: 1rem 0 0 1rem; display: flex; flex-direction: column; gap: 1.5rem; } .ds-estub::after { content: ''; position: absolute; top: 22px; bottom: 22px; right: -3px; width: 6px; background: radial-gradient(circle, #0e2236 2.6px, transparent 3px) center top / 6px 14px repeat-y; } .ds-estub p { margin: 0; } .ds-field { display: block; color: #b9c7d6; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .25rem; } .ds-edate { display: flex; flex-direction: column; } .ds-enum { font-size: 6rem; font-weight: 800; font-stretch: 68%; line-height: .9; font-variant-numeric: tabular-nums; margin: .125rem 0 .375rem; } .ds-serial { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: #f0775a; line-height: 1.1; } .ds-evenue { font-size: 1.125rem; font-weight: 600; } .ds-emuted { color: #b9c7d6; font-size: .9375rem; margin-top: .125rem !important; } .ds-scats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .375rem; } .ds-scats li { font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .1em; text-transform: uppercase; border: 1px solid rgba(244,241,234,.5); border-radius: 999px; padding: .1875rem .625rem; color: #f4f1ea; } .ds-serial-strip { margin-top: auto; padding-top: 1.25rem; border-top: 1px dashed rgba(244,241,234,.3); } .ds-ebody { background: #f4f1ea; color: #1e1e1e; padding: 2.25rem 2.75rem 2.5rem; border-radius: 0 1rem 1rem 0; } .ds-ebody h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; font-stretch: 72%; line-height: .95; letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; margin: .875rem 0 1.25rem; } .ds-lead { max-width: 68ch; font-size: 1.0625rem; line-height: 1.6; margin: 0; text-wrap: pretty; } .ds-types { margin-top: 2rem; border-top: 1px solid #858279; } .ds-types h2 { font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 .25rem; } .ds-type { display: grid; grid-template-columns: minmax(0,1fr) auto 7rem; align-items: baseline; gap: 1.25rem; padding: 1rem 0; } .ds-type + .ds-type { border-top: 1px dashed #858279; } .ds-tname { font-size: 1.125rem; font-weight: 700; } .ds-tleft { color: #5c5b57; font-size: .9375rem; text-align: right; } .ds-warn { color: #c4421f; } .ds-tprice { text-align: right; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; } .ds-type.is-out .ds-tprice { color: #5c5b57; text-decoration: line-through; } .ds-tnote { margin: .75rem 0 0; color: #5c5b57; }"
+    },
+    {
+      "name": "Status Banner",
+      "kind": "card",
+      "refersTo": "status-banner",
+      "description": "Draft or cancelled preview notice on the navy ground, seen only by the owner and admins: vermilion-lift hairline, no fill.",
+      "html": "<div class=\"ds-ground-sm\"><div class=\"ds-banner\" role=\"status\"><strong>Draft:</strong> This event is not visible to the public. Only you and admins can see this page.</div></div>",
+      "css": ".ds-ground-sm { background: #0e2236; padding: 1.5rem; font-family: 'Archivo Variable', system-ui, sans-serif; } .ds-banner { border: 1px solid #f0775a; border-radius: .5rem; padding: .875rem 1.25rem; color: #f4f1ea; } .ds-banner strong { color: #f0775a; }"
     }
   ],
   "narrative": {
     "northStar": "The Ticket Stub and Perforated Edge",
-    "overview": "The product is a box office, so its screens are tickets. A deep harbour-navy shell carries the header and the page ground; on it sits a ticket with a navy stub you keep and a cream paper body you fill in, joined by a line of punched holes and bitten at the two ends of the tear line. Paper exists only inside the ticket. Everything a ticket prints for you (form number, date, later seat and row) is set as a serial: condensed, tabular, vermilion.\n\nLists follow the same material logic at a smaller scale. The public programme is a stack of day tickets on the navy ground: a narrow navy stub carries the date, a perforation tears it from a paper body that lists that day's events as rows separated by dashed rules. Controls that work on the list (search, selects, date presets) sit directly on the ground above it.\n\nThe system is built on Bootstrap 5.3, customised through Sass variables before import, so stock components carry the palette and the work of the world goes into a few signature parts rather than a parallel component library. One family, Archivo variable, does all the talking: narrow widths (72 to 80%) for headings, wordmark and serials, normal width for body and inputs, 90% for small caps field labels. Density is calm and operational: one task per ticket, generous padding, a single full-width action; lists are denser but keep one row per event and one day per ticket.\n\nThe world was chosen as the refusal of the category default, the centred white card with a logo and a blue button.",
+    "overview": "The product is a box office, so its screens are tickets. A deep harbour-navy shell carries the header and the page ground; on it sits a ticket with a navy stub you keep and a cream paper body you fill in, joined by a line of punched holes and bitten at the two ends of the tear line. Paper exists only inside the ticket. Everything a ticket prints for you (form number, date, later seat and row) is set as a serial: condensed, tabular, vermilion.\n\nLists follow the same material logic at a smaller scale. The public programme is a stack of day tickets on the navy ground: a narrow navy stub carries the date, a perforation tears it from a paper body that lists that day's events as rows separated by dashed rules. Controls that work on the list (search, selects, date presets) sit directly on the ground above it.\n\nAn event's own page is a single admission ticket: the stub prints when and where (a huge date, the time and the event number as serials, the venue, the categories), the paper body carries the title, the description and the ticket types with their prices. It is the page's one lifted object, like the account ticket on the sign-in screens.\n\nThe system is built on Bootstrap 5.3, customised through Sass variables before import, so stock components carry the palette and the work of the world goes into a few signature parts rather than a parallel component library. One family, Archivo variable, does all the talking: narrow widths (72 to 80%) for headings, wordmark and serials, normal width for body and inputs, 90% for small caps field labels. Density is calm and operational: one task per ticket, generous padding, a single full-width action; lists are denser but keep one row per event and one day per ticket.\n\nThe world was chosen as the refusal of the category default, the centred white card with a logo and a blue button.",
     "keyCharacteristics": [
       "Two-material world: navy shell and stub, cream paper only inside the ticket.",
       "Perforation and notched corners at the tear line; stacked vertically on phones with the tear line running across.",
       "Lists as a running programme: one day ticket per date, a huge condensed date numeral on the stub, event rows on paper.",
+      "One event, one admission ticket: everything printed (date, time, venue, categories, event number) on the stub, title and ticket types on paper.",
       "Serial numbers in condensed tabular vermilion on the stub.",
       "Uppercase letter-spaced field labels, like the printed fields of a ticket.",
       "One family (Archivo), varied by width, not by a second face."
@@ -392,7 +426,7 @@
     "rules": [
       {
         "name": "The Paper Is the Ticket Rule",
-        "body": "Paper (#f4f1ea) as a surface appears only inside a ticket body (account ticket or day ticket). The page ground, header and stubs are navy. A paper page background or a paper card dissolves the ticket. Small paper-toned controls on navy (input wells, the active pill) are controls, not surfaces, and are allowed.",
+        "body": "Paper (#f4f1ea) as a surface appears only inside a ticket body (account ticket, event ticket or day ticket). The page ground, header and stubs are navy. A paper page background or a paper card dissolves the ticket. Small paper-toned controls on navy (input wells, the active pill) are controls, not surfaces, and are allowed.",
         "section": "colors"
       },
       {
@@ -407,12 +441,12 @@
       },
       {
         "name": "The Field Label Rule",
-        "body": "Uppercase spaced labels name a value or a control directly beneath them, as on a printed ticket. They never sit above a heading as a decorative tag. On a day stub the weekday and month are parts of the date itself, read together with the numeral as one heading, not a tag over it.",
+        "body": "Uppercase spaced labels name a value or a control directly beneath them, as on a printed ticket. They never sit above a heading as a decorative tag. On a day stub and an event stub the weekday and month are parts of the date itself, read together with the numeral as one value, not a tag over it. Categories are never a tag above an event title: in a list they are chips in their own column, on an event page a KATEGORİ field on the stub.",
         "section": "typography"
       },
       {
         "name": "The One Ticket Floats Rule",
-        "body": "Only the single account ticket casts a shadow. Everything inside it and around it is flat, and day tickets in a list stay flat on the ground: a stack of floating tickets is noise.",
+        "body": "Only a page's single ticket casts a shadow: the account ticket on the sign-in and register screens, the event ticket on an event page. Everything inside it and around it is flat, and day tickets in a list stay flat on the ground: a stack of floating tickets is noise.",
         "section": "elevation"
       }
     ],
@@ -423,14 +457,18 @@
       "Do vary type by Archivo's width axis: narrow for titles and serials, normal for reading and typing.",
       "Do keep one full-width vermilion-ink primary action per ticket.",
       "Do present lists of dated things as a programme: one flat day ticket per date, the date on the stub, rows on paper divided by dashed rules.",
+      "Do give one event one floating admission ticket: printed facts on the stub, title, description and ticket types on paper.",
+      "Do make a list row a single link to its item, with a paper-light hover and a vermilion focus outline on the row.",
+      "Do close every page that shows demo data with the demo note.",
       "Do put list controls (search, selects, date presets, pagination) directly on the navy ground above or below the tickets, never inside a paper panel."
     ],
     "donts": [
       "Don't use paper as a page background or a generic card colour; it belongs inside the ticket.",
       "Don't fall back to the centred white card with a logo and a blue button.",
-      "Don't shadow anything except the single account ticket; day tickets stay flat.",
+      "Don't shadow anything except a page's single ticket (account or event); day tickets stay flat.",
       "Don't use pill corners outside segmented choices and tags (language switch, date presets, category chips).",
-      "Don't put an uppercase label above a heading as a tag; labels name the field or control beneath them.",
+      "Don't put an uppercase label or a category above a heading as a tag; labels name the field or control beneath them, categories are chips or a stub field.",
+      "Don't use glyph arrows; directional marks are authored SVG chevrons.",
       "Don't introduce a second typeface."
     ]
   }
