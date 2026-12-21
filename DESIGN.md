@@ -512,6 +512,7 @@ Flat surfaces with one lifted object. The page, header and controls carry no sha
 ### Shadow Vocabulary
 - **Ticket lift** (`filter: drop-shadow(0 18px 32px rgba(0,0,0,.35)) drop-shadow(0 2px 4px rgba(0,0,0,.25))`): the page's single ticket only.
 - **Input focus** (`box-shadow: 0 0 0 .2rem rgba(22,50,79,.25)`): a soft shell halo with the border turning shell.
+- **Open list** (`box-shadow: 0 .75rem 1.75rem rgba(ground,.4)`): the picker's open list only. It exists only while open, so it does not break the one floating ticket.
 
 ### Named Rules
 **The One Ticket Floats Rule.** Only a page's single ticket casts a shadow: the account ticket on the sign-in, register, order, edit-event and check-in screens, the event ticket on an event page, the report ticket on the sales report. Everything inside it and around it is flat, and day tickets in a list (including passes on My tickets, event tickets on My events and the users ledger) stay flat on the ground: a stack of floating tickets is noise.
@@ -560,7 +561,11 @@ The door verdict panel and the door camera view take the 0.5rem corners. The rep
 - **Focus:** border turns shell with a soft shell halo.
 - **Error:** Bootstrap invalid state in danger, with the message linked by aria-describedby.
 - **In a filter bar (on the ground):** the same paper-light wells and selects sit directly on navy at a fixed 2.75rem height, labels visually hidden and the placeholder naming the field. Grid on desktop: search (min 16rem, flexible), category (13rem), city (12rem), submit; date presets on the line below. A date input has no placeholder, so a date-range bar shows its labels: Label Small in stub-muted, 0.375rem above the well; its error is a yellow 600 line under the fields, role="alert".
+- **Picker (selects on a mouse-driven screen):** the native select's list is drawn by the browser and cannot take the page's colours or cursor, so `resources/js/picker.js` draws a select-only combobox (WAI-ARIA pattern) over it. The box keeps the select's look; the open list is a paper-light card with a rule border and the open-list shadow, below the box or above it when there is no room, its height capped to the window. The highlighted row is filled sky with ground text; the chosen row is bold with a shell check; optgroup labels are Label Small in ink-soft. Keyboard: arrows, Home/End, Page Up/Down, typing to jump, Enter or Space to choose, Escape to close, Tab keeps the highlighted row. The native select stays in the form, so the value posts and the page works without JavaScript; touch screens keep the native select, whose phone picker is easier to use.
 - **Code entry (door):** the field well set in Code Entry type, autocomplete and spellcheck off, capitals on the keyboard and in display; the error under it in danger, linked by aria-describedby.
+
+### Cursor
+A yellow arrow with a ground outline (it reads on the ground and on paper alike), and a sky arrow with a yellow punch dot over anything clickable. Plain CSS cursors (`resources/cursors/*.svg`), so they never lag behind the pointer. Text fields keep the I-beam and disabled controls show not-allowed. Touch screens have no cursor.
 
 ### Navigation
 - **Header:** shell bar, 1rem block padding, hairline paper border at 12% below. One wrapping flex row (0.75rem by 1.5rem gap): the wordmark, then, signed in, an account nav (aria-label Account; header links 1.25rem apart: "My events" for organizers and admins, current on every organizer page, then "My tickets", then for admins only "Users" and "Report", each current on its own pages) pushed right, then the tools group (1rem gap): the name (stub-muted, from lg) and a small light-outline sign-out. Guests have no nav: the tools group is pushed right and holds a Sign in header link (left out on the sign-in and register pages). The language switch closes the tools.

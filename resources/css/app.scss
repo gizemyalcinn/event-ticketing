@@ -1323,3 +1323,102 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
     .daily-chart .chart-axis { font-size: 20px; }
     .daily-chart .chart-label { font-size: 22px; }
 }
+
+// ---------------------------------------------------------------------------
+// Picker: our own list in place of a native select's (resources/js/picker.js). The box wears
+// .form-select, so closed it looks exactly like the select it replaces. The open list is a
+// paper-light card; the highlighted row is filled sky with ground text (6.8:1), the chosen row
+// is bold with a shell check, so the two never rely on colour alone.
+.picker { position: relative; }
+
+// Bootstrap shows .invalid-feedback only as a sibling of the invalid field; the wrapper sits
+// between them now, so show it from here.
+.picker:has(.is-invalid) ~ .invalid-feedback { display: block; }
+
+.picker-native {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.picker-box {
+    display: flex;
+    align-items: center;
+    cursor: $cursor-pointer;
+    user-select: none;
+
+    &.is-placeholder { color: $input-placeholder-color; }
+    &[aria-expanded='true'] { border-color: $input-focus-border-color; }
+    &.disabled { cursor: not-allowed; }
+}
+
+.picker-value { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.picker-list {
+    position: absolute;
+    z-index: 1060;
+    top: calc(100% + .25rem);
+    left: 0;
+    min-width: 100%;
+    max-height: 20rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .25rem;
+    background: $paper-light;
+    border: 1px solid $rule;
+    border-radius: $border-radius;
+    box-shadow: 0 .75rem 1.75rem rgba($ground, .4);
+    cursor: $cursor-arrow;
+
+    &[hidden] { display: none; }
+    &--up { top: auto; bottom: calc(100% + .25rem); }
+}
+
+.picker-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .5rem .75rem;
+    border-radius: .25rem;
+    color: $ink;
+    white-space: nowrap;
+    cursor: $cursor-pointer;
+
+    &[aria-selected='true'] {
+        font-weight: 700;
+
+        &::after {
+            content: '';
+            flex: none;
+            width: .5rem;
+            height: .875rem;
+            margin-right: .125rem;
+            border: solid $shell;
+            border-width: 0 2px 2px 0;
+            transform: translateY(-.0625rem) rotate(45deg);
+        }
+    }
+
+    &.is-active { background: $sky; color: $ground; }
+    &.is-active[aria-selected='true']::after { border-color: $ground; }
+    &[aria-disabled='true'] { color: $ink-soft; cursor: not-allowed; }
+}
+
+.picker-group {
+    padding: .625rem .75rem .25rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: $ink-soft;
+
+    [role='group'] + [role='group'] & { border-top: 1px dashed $rule; margin-top: .25rem; }
+}
+
+@media (forced-colors: active) {
+    .picker-option.is-active { outline: 2px solid Highlight; }
+}
