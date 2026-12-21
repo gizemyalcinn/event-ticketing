@@ -69,17 +69,17 @@ class CheckInService
     }
 
     /**
-     * Whatever was typed or scanned -> KCN-XXXX-XXXX. Accepts lower case, spaces and missing
-     * dashes ("kcn 7qx4m2pa").
+     * Whatever was typed or scanned -> CRW-XXXX-XXXX. Accepts lower case, spaces and missing
+     * dashes ("crw 7qx4m2pa").
      */
     public static function normalize(string $input): string
     {
         $chars = preg_replace('/[^A-Z0-9]/', '', mb_strtoupper(trim($input)));
 
-        if (str_starts_with($chars, 'KCN')) {
+        if (str_starts_with($chars, 'CRW')) {
             $chars = substr($chars, 3);
         }
 
-        return strlen($chars) === 8 ? 'KCN-'.substr($chars, 0, 4).'-'.substr($chars, 4) : $chars;
+        return strlen($chars) === 8 ? 'CRW-'.substr($chars, 0, 4).'-'.substr($chars, 4) : $chars;
     }
 }

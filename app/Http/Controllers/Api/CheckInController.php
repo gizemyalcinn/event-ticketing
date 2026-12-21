@@ -30,7 +30,7 @@ class CheckInController extends Controller
         Gate::authorize('checkIn', $event);
 
         $data = $request->validate([
-            /** The ticket code, e.g. KCN-7QX4-M2PA. Case, spaces and dashes are forgiven. */
+            /** The ticket code, e.g. CRW-7QX4-M2PA. Case, spaces and dashes are forgiven. */
             'code' => ['required', 'string', 'max:40'],
         ]);
 

@@ -42,7 +42,7 @@
                 <label for="code" class="form-label">{{ __('Ticket code') }}</label>
                 <div class="door-input">
                     <input id="code" name="code" type="text" class="form-control @error('code') is-invalid @enderror"
-                           placeholder="KCN-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                           placeholder="CRW-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
                            required maxlength="40" @error('code') aria-invalid="true" aria-describedby="code-error" @enderror>
                     <button type="submit" class="btn btn-primary">{{ __('Check') }}</button>
                 </div>

@@ -1,5 +1,5 @@
 ---
-name: koçan
+name: crowdpleaser
 description: Event ticketing where every account screen and every day of the programme is a ticket, a navy stub you keep and a paper body you fill in or read.
 colors:
   harbour: "#16324f"
@@ -372,7 +372,7 @@ components:
     typography: "{typography.body}"
 ---
 
-# Design System: koçan
+# Design System: crowdpleaser
 
 ## Overview
 
@@ -588,7 +588,7 @@ One flat day ticket per event, not per date. Stub: the date (weekday, Date Numer
 ### Door Ticket (organizer, check-in)
 The account ticket for checking tickets in at the door, floating, in the door variant (`ticket-shadow--door`: 52rem cap, 17rem stub), titled "Check-in", built for a phone in a dark hall with one hand busy. Stub: ETKİNLİK (field label, stub-muted) over the event title (1.25rem, 700, paper) and a stub-muted date, time · venue line; İÇERİDE over the inside count ("in / total") as the Lead Figure in vermilion-lift, announced politely as it changes; the serial strip with FORM NO. E- plus the event id and the event's date.
 
-Body: the camera block when the device has one (the qr-scanner video in a harbour-deep well, then the full-width dark outline toggle); the code form (TICKET CODE field label, the Code Entry input with the KCN-XXXX-XXXX placeholder, the primary "Check"); then the verdict panel, hidden until the first result and replaced in place after each scan (role="status", aria-live assertive). The verdict always says it in a word and an icon, never colour alone:
+Body: the camera block when the device has one (the qr-scanner video in a harbour-deep well, then the full-width dark outline toggle); the code form (TICKET CODE field label, the Code Entry input with the CRW-XXXX-XXXX placeholder, the primary "Check"); then the verdict panel, hidden until the first result and replaced in place after each scan (role="status", aria-live assertive). The verdict always says it in a word and an icon, never colour alone:
 - **Admitted:** harbour fill, paper text, a vermilion-lift check icon (authored 24px-grid SVG, 2.5 round stroke, drawn at 3rem).
 - **Refused** (already used, wrong event, not paid, unknown code): danger fill, white text, a cross icon in the same stroke.
 - **Error** (no connection, camera failed): no fill, a 1px rule outline, ink text, the cross icon.

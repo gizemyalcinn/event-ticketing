@@ -57,7 +57,7 @@ return [
          * Description rendered on the home page of the API documentation (`/docs/api`).
          */
         'description' => <<<'MD'
-JSON API of koçan, the event ticketing demo. It runs on the same services as the website, so the rules are the same: stock is locked while an order is placed, unpaid orders hold their tickets for 15 minutes, and a ticket is checked in once.
+JSON API of crowdpleaser, the event ticketing demo. It runs on the same services as the website, so the rules are the same: stock is locked while an order is placed, unpaid orders hold their tickets for 15 minutes, and a ticket is checked in once.
 
 **Authentication.** `POST /api/tokens` with an account's email and password returns a token; send it as `Authorization: Bearer <token>`. The demo accounts are listed on the sign-in page.
 
@@ -66,7 +66,7 @@ MD,
     ],
 
     'ui' => [
-        'title' => 'koçan API',
+        'title' => 'crowdpleaser API',
     ],
 
     /*

@@ -59,7 +59,7 @@ class CheckInTest extends TestCase
 
     public function test_typed_codes_are_forgiving(): void
     {
-        $sloppy = strtolower(str_replace('-', ' ', $this->ticket->code)); // "kcn abcd efgh"
+        $sloppy = strtolower(str_replace('-', ' ', $this->ticket->code)); // "crw abcd efgh"
 
         $this->scan($sloppy)->assertJson(['result' => 'admitted']);
         $this->assertSame($this->ticket->code, CheckInService::normalize(substr($this->ticket->code, 4)));
@@ -67,7 +67,7 @@ class CheckInTest extends TestCase
 
     public function test_unknown_and_foreign_codes_are_refused(): void
     {
-        $this->scan('KCN-AAAA-AAAA')->assertJson(['result' => 'not_found']);
+        $this->scan('CRW-AAAA-AAAA')->assertJson(['result' => 'not_found']);
 
         $other = $this->paidTicket(Event::factory()->create(['starts_at' => now()->addDay()]));
         $this->scan($other->code)->assertJson(['result' => 'wrong_event']);

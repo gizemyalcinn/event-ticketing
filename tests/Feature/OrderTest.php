@@ -162,7 +162,7 @@ class OrderTest extends TestCase
         $this->assertSame(OrderStatus::Paid, $order->fresh()->status);
         $this->assertSame(4, Ticket::count());
         $this->assertSame(4, Ticket::distinct()->count('code'));
-        $this->assertMatchesRegularExpression('/^KCN-[A-Z2-9]{4}-[A-Z2-9]{4}$/', Ticket::first()->code);
+        $this->assertMatchesRegularExpression('/^CRW-[A-Z2-9]{4}-[A-Z2-9]{4}$/', Ticket::first()->code);
     }
 
     public function test_an_order_cannot_be_paid_twice(): void

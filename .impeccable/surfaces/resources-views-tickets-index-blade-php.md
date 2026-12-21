@@ -9,7 +9,7 @@ related_targets: ["app/Http/Controllers/TicketController.php"]
 
 Scope: the signed-in user's paid tickets at /tickets. Mode: Operate. TR/EN. Inherits the ticket world in DESIGN.md.
 Task: find the ticket for an upcoming event and show its code or QR at the door; glance at past events.
-Content: tickets from paid orders only, grouped by event, upcoming first; per ticket: type, unique code (KCN-XXXX-XXXX), QR holding the code; event title, date, time, venue address.
+Content: tickets from paid orders only, grouped by event, upcoming first; per ticket: type, unique code (CRW-XXXX-XXXX), QR holding the code; event title, date, time, venue address.
 States: none yet (empty with a way to browse), several events, many tickets for one event, past events only, flash after payment.
 Constraints: QR must stay scannable (dark on light with quiet zone, not too small); codes readable aloud (no 0/O 1/I/L).
 
