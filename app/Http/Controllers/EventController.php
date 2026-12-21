@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\EventIndexRequest;
 use App\Models\Category;
 use App\Models\Event;
-use App\Models\Venue;
 use App\Services\EventCatalog;
+use App\Support\Cities;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -38,7 +38,7 @@ class EventController extends Controller
             'days' => $days,
             'filters' => $filters,
             'categories' => Category::orderBy('name')->get(),
-            'cities' => Venue::query()->distinct()->orderBy('city')->pluck('city'),
+            'cities' => Cities::forFilter(),
         ]);
     }
 

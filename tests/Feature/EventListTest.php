@@ -99,6 +99,23 @@ class EventListTest extends TestCase
         $this->get('/?category='.$concert->id.'&city=Ankara')->assertSee('Ankara Konseri')->assertDontSee('Ankara Koşusu');
     }
 
+    public function test_city_filter_lists_every_province(): void
+    {
+        $ankara = Venue::factory()->create(['city' => 'Ankara']);
+        $district = Venue::factory()->create(['city' => 'Bodrum']);
+        $this->event('Ankara Konseri', '2026-12-26 20:00', ['venue_id' => $ankara->id]);
+
+        $cities = $this->get('/')->assertOk()->viewData('cities');
+
+        // All 81 provinces in Turkish order, then a venue city outside the list.
+        $this->assertCount(82, $cities);
+        $this->assertSame(['Adana', 'Zonguldak', 'Bodrum'], [$cities[0], $cities[80], $cities[81]]);
+        $this->assertLessThan(array_search('İstanbul', $cities), array_search('Isparta', $cities));
+
+        // A province with no events is a valid choice that shows the empty state.
+        $this->get('/?city=Zonguldak')->assertOk()->assertDontSee('Ankara Konseri')->assertSee(__('No events match these filters.'));
+    }
+
     public function test_date_presets(): void
     {
         $this->event('Bu akşam', '2026-12-21 20:00');
