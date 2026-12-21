@@ -19,13 +19,14 @@ services:
       # most of the ~600 files PHP loads per request come from here.
       - vendor:/var/www/html/vendor
     environment:
-      # artisan serve answers several requests at once (page + CSS + JS + fonts).
+      # The built-in server answers several requests at once (page + CSS + JS + fonts).
       PHP_CLI_SERVER_WORKERS: 4
     depends_on:
       - db
     ports:
       - "8000:8000"
-    command: php artisan serve --host=0.0.0.0 --port=8000
+    # PHP's built-in server with our router: Laravel routes plus long cache headers for built assets.
+    command: php -S 0.0.0.0:8000 -t public docker/router.php
 volumes:
   pgdata:
   vendor:
