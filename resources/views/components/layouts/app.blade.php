@@ -14,16 +14,25 @@
     <a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">{{ __('Skip to content') }}</a>
 
     <header class="site-header">
-        <div class="container d-flex align-items-center justify-content-between gap-3">
+        <div class="container header-bar">
             <a class="wordmark" href="{{ route('home') }}">{{ config('app.name') }}<span class="wordmark-dot" aria-hidden="true">.</span></a>
 
-            <div class="d-flex align-items-center gap-3">
-                @auth
+            @auth
+                {{-- On phones this row moves under the wordmark (see .header-nav). --}}
+                <nav class="header-nav" aria-label="{{ __('Account') }}">
+                    @if (auth()->user()->hasRole(\App\Enums\RoleName::Organizer) || auth()->user()->hasRole(\App\Enums\RoleName::Admin))
+                        <a href="{{ route('organizer.events.index') }}" class="header-link" @if (request()->routeIs('organizer.*')) aria-current="page" @endif>{{ __('My events') }}</a>
+                    @endif
                     <a href="{{ route('tickets.index') }}" class="header-link" @if (request()->routeIs('tickets.index')) aria-current="page" @endif>{{ __('My tickets') }}</a>
-                    <span class="header-user d-none d-md-inline">{{ auth()->user()->name }}</span>
+                </nav>
+            @endauth
+
+            <div class="header-tools">
+                @auth
+                    <span class="header-user d-none d-lg-inline">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="btn btn-sm btn-outline-light">{{ __('Sign out') }}</button>
+                        <button type="submit" class="btn btn-sm btn-outline-light text-nowrap">{{ __('Sign out') }}</button>
                     </form>
                 @endauth
                 @guest

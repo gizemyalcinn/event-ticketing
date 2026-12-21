@@ -115,6 +115,11 @@ class OrderService
                     : __('This order has expired or was cancelled; its tickets were released.')]);
             }
 
+            // The organizer may have cancelled the event while this order waited.
+            if (! $order->orderItems->first()->ticketType->event->isOnSale()) {
+                throw ValidationException::withMessages(['order' => __('Tickets for this event are not on sale.')]);
+            }
+
             $order->update(['status' => OrderStatus::Paid]);
 
             foreach ($order->orderItems as $item) {

@@ -19,4 +19,13 @@ class Money
             precision: $kurus % 100 === 0 ? 0 : 2,
         );
     }
+
+    /**
+     * The amount as an organizer types it into a form: Turkish digits, no currency sign.
+     * 45000 -> "450", 125050 -> "1.250,50" (TicketTypeRequest reads both back).
+     */
+    public static function input(int $kurus): string
+    {
+        return number_format($kurus / 100, $kurus % 100 === 0 ? 0 : 2, ',', '.');
+    }
 }

@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Organizer\EventController as OrganizerEventController;
+use App\Http\Controllers\Organizer\TicketTypeController;
 use App\Http\Controllers\TicketController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
@@ -43,4 +45,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/orders/{order}/pay', [OrderController::class, 'pay'])->name('orders.pay');
     Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
+});
+
+// Organizer panel. The role middleware keeps attendees out; the EventPolicy decides per event.
+// scopeBindings(): a ticket type in the URL must belong to the event in the URL.
+Route::middleware(['auth', 'role:organizer,admin'])->prefix('organizer')->name('organizer.')->scopeBindings()->group(function () {
+    Route::resource('events', OrganizerEventController::class)->except('show');
+    Route::post('/events/{event}/publish', [OrganizerEventController::class, 'publish'])->name('events.publish');
+    Route::post('/events/{event}/unpublish', [OrganizerEventController::class, 'unpublish'])->name('events.unpublish');
+    Route::post('/events/{event}/cancel', [OrganizerEventController::class, 'cancel'])->name('events.cancel');
+
+    Route::resource('events.ticket-types', TicketTypeController::class)->only(['store', 'update', 'destroy'])
+        ->parameters(['ticket-types' => 'ticketType']);
 });

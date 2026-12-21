@@ -99,6 +99,17 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
 .header-user { color: $stub-muted; font-size: .9375rem; }
 
+.header-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.header-nav { display: flex; gap: 1.25rem; margin-left: auto; }
+.header-tools { display: flex; align-items: center; gap: 1rem; }
+.header-bar > .header-tools:nth-child(2) { margin-left: auto; } // guests: no nav before the tools
+
+// Phones: wordmark and tools on the first line, the account links on a second line.
+@include media-breakpoint-down(sm) {
+    .header-tools { margin-left: auto; }
+    .header-nav { order: 3; width: 100%; margin-left: 0; padding-top: .625rem; border-top: 1px solid rgba($paper, .12); }
+}
+
 // ---------------------------------------------------------------------------
 // The ticket: stub + perforation + body
 // ---------------------------------------------------------------------------
@@ -927,4 +938,160 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     .type-row.has-qty .type-price { grid-column: 2; }
     .pass .day-stub { flex-direction: row; align-items: baseline; justify-content: space-between; }
     .order-actions .btn { width: 100%; }
+}
+
+// ---------------------------------------------------------------------------
+// Organizer panel: my events (flat day tickets, one per event) and the edit ticket
+// ---------------------------------------------------------------------------
+.list-head .btn-primary { padding-inline: 1.5rem; }
+
+.manage-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 7rem 8rem;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding-block: 1.125rem;
+}
+
+.manage-main .event-title a { color: inherit; }
+.manage-main .event-title a:hover { text-decoration: underline; }
+.manage-row .event-title { margin: 0; }
+.manage-row:focus-within { outline: 2px solid $vermilion; outline-offset: 2px; border-radius: 1rem; }
+.manage-row.is-past .day-stub { background: mix($harbour, $harbour-deep, 60%); }
+
+.manage-status, .manage-figure { margin: 0; }
+.manage-figure { text-align: right; }
+.manage-figure .ticket-field-label { color: $ink-soft; }
+.manage-num { font-size: 1.25rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.manage-none { color: $ink-soft; font-size: .875rem; }
+
+// Status as a printed tag: outline for draft, filled ink for on sale, struck for cancelled.
+.status-tag {
+    display: inline-block;
+    font-size: .6875rem;
+    font-weight: 700;
+    font-stretch: 90%;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border: 1px solid $rule;
+    border-radius: 999px;
+    padding: .1875rem .625rem;
+    color: $ink;
+    white-space: nowrap;
+
+    &--published { background: $harbour; border-color: $harbour; color: $paper; }
+    &--cancelled { color: $ink-soft; text-decoration: line-through; }
+}
+
+// Stub of the edit ticket: status, the status actions, the public page.
+.manage-state {
+    .ticket-field-label { color: $stub-muted; margin-bottom: .25rem; }
+    .stub-value { display: block; font-size: 1.375rem; font-weight: 700; font-stretch: 85%; }
+    .manage-hint { color: $stub-muted; margin: .25rem 0 0; max-width: 30ch; }
+}
+
+.manage-actions {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    align-items: stretch;
+}
+
+.btn-stub {
+    --bs-btn-color: #{$paper};
+    --bs-btn-border-color: #{rgba($paper, .55)};
+    --bs-btn-hover-color: #{$harbour};
+    --bs-btn-hover-bg: #{$paper};
+    --bs-btn-hover-border-color: #{$paper};
+    --bs-btn-active-color: #{$harbour};
+    --bs-btn-active-bg: #{$paper};
+    --bs-btn-font-weight: 600;
+    width: 100%;
+
+    // A secondary, harder-to-undo action: a plain underlined line, left-aligned like the page link.
+    &--quiet { --bs-btn-border-color: transparent; --bs-btn-padding-x: 0; width: auto; align-self: flex-start; text-decoration: underline; text-underline-offset: .25em; }
+    &--quiet:hover { text-decoration: none; }
+}
+
+.stub-link {
+    display: inline-flex;
+    color: $paper;
+    font-weight: 600;
+    text-underline-offset: .25em;
+    margin-top: .25rem;
+
+    &:hover { color: #fff; }
+}
+
+.manage-error { margin: 0 0 1.25rem; }
+.legend-note { text-transform: none; letter-spacing: 0; font-weight: 500; color: $ink-soft; }
+
+// Category choices: tags that fill with harbour when chosen.
+.category-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+
+    .btn-check + label {
+        font-size: .8125rem;
+        font-weight: 700;
+        font-stretch: 90%;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        border: 1px solid $rule;
+        border-radius: 999px;
+        padding: .375rem .875rem;
+        background: $paper-light;
+        cursor: pointer;
+        transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out;
+    }
+
+    .btn-check + label:hover { border-color: $harbour; }
+    .btn-check:checked + label { background: $harbour; border-color: $harbour; color: $paper; }
+    .btn-check:focus-visible + label { outline: 2px solid $vermilion; outline-offset: 2px; }
+}
+
+// The edit ticket is wider than the account ticket: the type rows need the room.
+.ticket-shadow--manage { max-width: 68rem; }
+.ticket-shadow--manage .ticket { --stub-width: 17rem; }
+
+// Ticket types on the edit ticket: each row is its own small form.
+.manage-types h2 { margin-bottom: .5rem; }
+
+.type-edit {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1fr) 7rem 5.5rem 3.5rem auto;
+    align-items: start;
+    gap: .5rem 1rem;
+    padding: 1rem 0;
+
+    & + & { border-top: 1px dashed $rule; }
+
+    .ticket-field-label { color: $ink-soft; margin-bottom: .25rem; }
+    .form-control-sm { padding: .4375rem .625rem; font-size: .9375rem; }
+}
+
+.type-field--price input, .type-field--quantity input { font-variant-numeric: tabular-nums; text-align: right; }
+.type-sold { margin: 0; text-align: right; }
+.type-sold span:last-child { display: block; font-size: 1.125rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; padding-top: .3125rem; }
+.type-buttons { display: flex; align-items: center; gap: .25rem; padding-top: 1.3125rem; }
+.type-buttons .btn-link { padding-inline: .5rem; }
+
+// The add row sits on a solid rule: below it is a new line, not a saved one.
+.type-new { border-top: 1px solid $rule !important; grid-template-columns: minmax(9rem, 1fr) 7rem 5.5rem auto; margin-top: .25rem; }
+
+.manage-delete { margin-top: 1.5rem; text-align: right; }
+
+@include media-breakpoint-down(md) {
+    .manage-body { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; }
+    .manage-main { grid-column: 1 / -1; }
+    // The tag follows the title (a tag above a heading reads as a kicker).
+    .manage-status { grid-column: 1 / -1; }
+    .manage-figure { text-align: left; }
+
+    .type-edit, .type-new { grid-template-columns: minmax(0, 1fr) 6.5rem 5rem; }
+    .type-field--name { grid-column: 1 / -1; }
+    .type-sold { text-align: left; }
+    .type-buttons { grid-column: 1 / -1; padding-top: 0; }
+    .type-buttons .btn-outline-dark { flex: 1; }
 }
