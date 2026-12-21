@@ -120,7 +120,7 @@ class OrderService
                 throw ValidationException::withMessages(['order' => __('Tickets for this event are not on sale.')]);
             }
 
-            $order->update(['status' => OrderStatus::Paid]);
+            $order->update(['status' => OrderStatus::Paid, 'paid_at' => now()]);
 
             foreach ($order->orderItems as $item) {
                 for ($i = 0; $i < $item->quantity; $i++) {

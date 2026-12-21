@@ -63,8 +63,13 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Role::class);
     }
+    /** Uses the loaded roles when they are there (lists), otherwise asks the database. */
     public function hasRole(RoleName $role): bool
     {
+        if ($this->relationLoaded('roles')) {
+            return $this->roles->contains('name', $role->value);
+        }
+
         return $this->roles()->where('name', $role->value)->exists();
     }
 }

@@ -1179,3 +1179,113 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     .door-input .form-control { font-size: 1.0625rem; letter-spacing: .03em; min-width: 0; }
     .door-input .btn { padding-inline: 1rem; }
 }
+
+// ---------------------------------------------------------------------------
+// Admin: users ledger and sales report
+// ---------------------------------------------------------------------------
+.filter-bar .filter-fields--users { grid-template-columns: minmax(16rem, 1fr) 12rem max-content; max-width: 46rem; }
+.filter-bar .filter-fields--range { grid-template-columns: 11rem 11rem max-content; width: auto; align-items: end; }
+.filter-label { display: block; font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .12em; text-transform: uppercase; color: $stub-muted; margin-bottom: .375rem; }
+.filter-error { color: $vermilion-lift; font-weight: 600; margin: 0; }
+.flash--error { border-color: $vermilion-lift; }
+.flash--error::before { content: none; }
+
+// Users: a flat ticket whose stub shows which slice of the list this page is.
+.ledger-stub { display: flex; flex-direction: column; gap: .25rem; }
+.ledger-stub .ticket-field-label { color: $stub-muted; }
+.ledger-stub .serial { font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $vermilion-lift; }
+.ledger-rows { justify-content: flex-start; }
+
+.user-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem auto;
+    align-items: center;
+    gap: .75rem 1.5rem;
+    padding: 1rem 0;
+
+    & + & { border-top: 1px dashed $rule; }
+}
+
+.user-name { display: block; font-weight: 700; }
+.user-you { font-weight: 500; color: $ink-soft; }
+.user-email { display: block; color: $ink-soft; font-size: .9375rem; overflow-wrap: anywhere; }
+
+.user-figures {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-stretch: 80%;
+    font-variant-numeric: tabular-nums;
+
+    .ticket-field-label { color: $ink-soft; font-stretch: 90%; }
+}
+
+.user-roles { display: flex; align-items: center; gap: .75rem; }
+
+// Report: one floating ticket, stub = the summary, body = chart and tables.
+.ticket-shadow--report { max-width: none; }
+.ticket--report { --stub-width: 18rem; }
+.ticket--report .ticket-stub { gap: 1.5rem; }
+
+.report-figure .ticket-field-label { color: $stub-muted; margin-bottom: .25rem; }
+.report-figure .stub-value { display: block; font-size: 1.375rem; font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.report-figure--lead .serial { display: block; font-size: 2.75rem; font-weight: 800; font-stretch: 72%; font-variant-numeric: tabular-nums; color: $vermilion-lift; line-height: 1; }
+.report-figures { display: grid; gap: 1rem; }
+
+.report-heading { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
+.report-section { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid $rule; }
+
+.daily-chart {
+    margin: 0;
+
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart-grid { stroke: rgba($ink, .14); stroke-width: 1; }
+    .chart-axis { fill: $ink-soft; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .chart-label { fill: $ink; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .chart-bar { fill: $harbour; transition: fill .15s ease-out; }
+    .chart-hit { fill: transparent; }
+    .chart-col:hover .chart-bar { fill: $vermilion-ink; }
+    .chart-col:hover .chart-hit { fill: rgba($harbour, .06); }
+}
+
+.report-table-toggle {
+    margin-top: .75rem;
+
+    summary { color: $ink-soft; font-weight: 600; cursor: pointer; width: fit-content; }
+    summary:hover { color: $vermilion-ink; }
+    .report-table { margin-top: .75rem; }
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9375rem;
+
+    th { font-size: .6875rem; font-weight: 700; font-stretch: 90%; letter-spacing: .1em; text-transform: uppercase; color: $ink-soft; padding: 0 .5rem .5rem 0; border-bottom: 1px solid $rule; text-align: left; }
+    td { padding: .625rem .5rem .625rem 0; border-bottom: 1px dashed $rule; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.num { font-weight: 700; }
+    a { color: $ink; font-weight: 600; }
+    a:hover { color: $vermilion-ink; }
+}
+
+.report-sub { display: block; color: $ink-soft; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+
+@include media-breakpoint-down(md) {
+    .user-row { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    .user-roles { flex-wrap: wrap; }
+    .filter-bar .filter-fields--range { grid-template-columns: 1fr 1fr; width: 100%; }
+    .filter-bar .filter-fields--range .btn { grid-column: 1 / -1; }
+    .report-figures { grid-template-columns: repeat(3, 1fr); }
+    .report-figure--lead .serial { font-size: 2.25rem; }
+    .ledger-stub { flex-direction: row; align-items: baseline; gap: .75rem; }
+    .report-table th:nth-child(2), .report-table td:nth-child(2) { display: none; } // organizer column on phones
+    .header-nav { overflow-x: auto; scrollbar-width: none; }
+    .filter-bar .filter-fields--users { grid-template-columns: minmax(0, 1fr); max-width: none; }
+    // The chart scales down with its viewBox: larger type in viewBox units keeps it readable.
+    .daily-chart .chart-axis { font-size: 20px; }
+    .daily-chart .chart-label { font-size: 22px; }
+}

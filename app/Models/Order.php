@@ -13,11 +13,12 @@ class Order extends Model
     /** A pending (unpaid) order holds its tickets for this many minutes, then lets them go. */
     public const HOLD_MINUTES = 15;
 
-    protected $fillable = ['user_id', 'status', 'total_amount'];
+    protected $fillable = ['user_id', 'status', 'total_amount', 'paid_at'];
     protected function casts(): array
     {
         return [
             'status' => OrderStatus::class,
+            'paid_at' => 'datetime',
         ];
     }
     public function user(): BelongsTo

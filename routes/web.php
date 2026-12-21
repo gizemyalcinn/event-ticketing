@@ -4,6 +4,8 @@ use App\Http\Controllers\Auth\DemoLoginController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Organizer\EventController as OrganizerEventController;
 use App\Http\Controllers\Organizer\CheckInController;
@@ -62,4 +64,12 @@ Route::middleware(['auth', 'role:organizer,admin'])->prefix('organizer')->name('
 
     Route::resource('events.ticket-types', TicketTypeController::class)->only(['store', 'update', 'destroy'])
         ->parameters(['ticket-types' => 'ticketType']);
+});
+
+// Admin panel: people and roles, sales report.
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::put('/users/{user}/roles', [AdminUserController::class, 'updateRoles'])->name('users.roles');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/export', [ReportController::class, 'export'])->name('reports.export');
 });

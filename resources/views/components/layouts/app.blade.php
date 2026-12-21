@@ -26,6 +26,10 @@
                     @if (auth()->user()->hasRole(\App\Enums\RoleName::Organizer) || auth()->user()->hasRole(\App\Enums\RoleName::Admin))
                         <a href="{{ route('organizer.events.index') }}" class="header-link" @if (request()->routeIs('organizer.*')) aria-current="page" @endif>{{ __('My events') }}</a>
                     @endif
+                    @if (auth()->user()->hasRole(\App\Enums\RoleName::Admin))
+                        <a href="{{ route('admin.users.index') }}" class="header-link" @if (request()->routeIs('admin.users.*')) aria-current="page" @endif>{{ __('Users') }}</a>
+                        <a href="{{ route('admin.reports.index') }}" class="header-link" @if (request()->routeIs('admin.reports.*')) aria-current="page" @endif>{{ __('Report') }}</a>
+                    @endif
                     <a href="{{ route('tickets.index') }}" class="header-link" @if (request()->routeIs('tickets.index')) aria-current="page" @endif>{{ __('My tickets') }}</a>
                 </nav>
             @endauth

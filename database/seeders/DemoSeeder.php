@@ -5,11 +5,13 @@ namespace Database\Seeders;
 use App\Enums\RoleName;
 use App\Models\Category;
 use App\Models\Event;
+use App\Models\Order;
 use App\Models\Role;
 use App\Models\TicketType;
 use App\Models\User;
 use App\Models\Venue;
 use App\Enums\EventStatus;
+use App\Enums\OrderStatus;
 use App\Services\OrderService;
 use Illuminate\Validation\ValidationException;
 use Database\Factories\EventFactory;
@@ -134,5 +136,17 @@ class DemoSeeder extends Seeder
                 }
             }
         }
+
+        // Spread the demo sales over the last 30 days (daytime, Turkish time), so the sales report
+        // has a history to show. Order times move with the payment; tickets stay as they are.
+        Order::where('status', OrderStatus::Paid)->each(function (Order $order) {
+            $paidAt = now('Europe/Istanbul')->subDays(rand(0, 29))->setTime(rand(9, 22), rand(0, 59));
+            if ($paidAt->isFuture()) {
+                $paidAt = now()->subMinutes(rand(5, 120));
+            }
+
+            $paidAt = $paidAt->utc(); // timestamps are stored in UTC
+            $order->forceFill(['paid_at' => $paidAt, 'created_at' => $paidAt->copy()->subMinutes(rand(1, 10))])->save();
+        });
     }
 }
