@@ -9,7 +9,11 @@
     $ended = ($event->ends_at ?? $event->starts_at)->isPast();
     $cancelled = $event->status === EventStatus::Cancelled;
     // Remaining counts and "last tickets" urgency only make sense while tickets can still be sold.
-    $onSale = ! $ended && ! $cancelled;
+    // Same rule as OrderService: published and not over (a draft preview is not on sale).
+    $onSale = $event->isOnSale();
+    // Quantity pickers only for signed-in visitors: a guest's choice would be lost at sign-in.
+    $soldOut = $event->ticketTypes->isNotEmpty() && $event->ticketTypes->every(fn ($t) => $t->remaining() === 0);
+    $canBuy = $onSale && ! $soldOut && auth()->check();
 @endphp
 
 <x-layouts.app :title="$event->title" wide>
@@ -81,9 +85,16 @@
                 <section class="ticket-types" aria-labelledby="types-title">
                     <h2 id="types-title">{{ __('Ticket types') }}</h2>
 
+                    {{-- One form around all rows: quantities[type id] = how many. --}}
+                    <form method="POST" action="{{ route('orders.store', $event) }}" id="order-form" novalidate>
+                    @csrf
+                    @error('quantities')
+                        <p class="order-error" role="alert">{{ $message }}</p>
+                    @enderror
+
                     @forelse ($event->ticketTypes as $type)
                         @php $left = $type->remaining(); @endphp
-                        <div @class(['type-row', 'is-sold-out' => $onSale && $left === 0])>
+                        <div @class(['type-row', 'is-sold-out' => $onSale && $left === 0, 'has-qty' => $canBuy])>
                             <span class="type-name">{{ $type->name }}</span>
                             <span class="type-left">
                                 @if (! $onSale)
@@ -96,19 +107,51 @@
                                 @endif
                             </span>
                             <span class="type-price">{{ Money::format($type->price) }}</span>
+                            @if ($canBuy)
+                                <span class="type-qty">
+                                    @if ($left > 0)
+                                        <label for="qty-{{ $type->id }}" class="visually-hidden">{{ __('How many :type tickets', ['type' => $type->name]) }}</label>
+                                        <select id="qty-{{ $type->id }}" name="quantities[{{ $type->id }}]"
+                                                @class(['form-select', 'is-invalid' => $errors->has('quantities.'.$type->id)])
+                                                @error('quantities.'.$type->id) aria-invalid="true" aria-describedby="qty-{{ $type->id }}-error" @enderror>
+                                            @foreach (range(0, min(\App\Services\OrderService::MAX_PER_TYPE, $left)) as $n)
+                                                <option value="{{ $n }}" @selected((int) old('quantities.'.$type->id, 0) === $n)>{{ $n }}</option>
+                                            @endforeach
+                                        </select>
+                                    @endif
+                                </span>
+                            @endif
+                            @error('quantities.'.$type->id)
+                                <p id="qty-{{ $type->id }}-error" class="order-error type-error" role="alert">{{ $message }}</p>
+                            @enderror
                         </div>
                     @empty
                         <p class="types-note">{{ __('No ticket types yet.') }}</p>
                     @endforelse
 
-                    @if ($event->ticketTypes->isNotEmpty())
+                    @if ($onSale && $soldOut)
+                        <p class="types-note">{{ __('All tickets are sold out.') }}</p>
+                    @elseif ($onSale && $event->ticketTypes->isNotEmpty())
+                        <div class="order-actions">
+                            @auth
+                                <button type="submit" class="btn btn-primary">{{ __('Continue to order') }}</button>
+                                <p class="types-note mb-0">{{ __('Tickets are held for :minutes minutes while you pay.', ['minutes' => \App\Models\Order::HOLD_MINUTES]) }}</p>
+                            @else
+                                <a href="{{ route('login') }}" class="btn btn-primary">{{ __('Sign in to buy tickets') }}</a>
+                                <p class="types-note mb-0">{{ __('No account?') }} <a href="{{ route('register') }}">{{ __('Create one') }}</a></p>
+                            @endauth
+                        </div>
+                    @endif
+                    </form>
+
+                    @if (! $onSale && $event->ticketTypes->isNotEmpty())
                         <p class="types-note">
                             @if ($cancelled)
                                 {{ __('This event was cancelled; no tickets are sold.') }}
                             @elseif ($ended)
                                 {{ __('This event has ended.') }}
                             @else
-                                {{ __('Ticket sales open soon.') }}
+                                {{ __('Sales open when the event is published.') }}
                             @endif
                         </p>
                     @endif

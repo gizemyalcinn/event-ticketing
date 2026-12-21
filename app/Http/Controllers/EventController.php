@@ -92,6 +92,11 @@ class EventController extends Controller
             'ticketTypes' => fn ($q) => $q->withSold()->orderBy('price'),
         ]);
 
+        // A guest who signs in from this page should land back here, not on the home page.
+        if (auth()->guest()) {
+            redirect()->setIntendedUrl(route('events.show', $event));
+        }
+
         return view('events.show', ['event' => $event]);
     }
 }

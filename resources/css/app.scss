@@ -783,3 +783,148 @@ $hole: radial-gradient(circle, $harbour-deep 2.6px, transparent 3px);
     .type-row .type-left { grid-row: 2; text-align: left; }
     .type-row .type-price { grid-row: 1 / span 2; align-self: center; }
 }
+
+// ---------------------------------------------------------------------------
+// Buying: header links, flash, order form on the event ticket, order ticket, my tickets
+// ---------------------------------------------------------------------------
+.header-link {
+    color: $paper;
+    font-weight: 600;
+    font-size: .9375rem;
+    text-decoration: none;
+    text-underline-offset: .25em;
+
+    &:hover, &[aria-current='page'] { text-decoration: underline; }
+}
+
+.flash {
+    border: 1px solid rgba($paper, .35);
+    border-radius: .5rem;
+    padding: .875rem 1.25rem;
+    margin-bottom: 1.5rem;
+    color: $paper;
+}
+
+// Ticket-type rows get a fourth column for the quantity when tickets are on sale.
+.type-row.has-qty { grid-template-columns: minmax(0, 1fr) auto 7rem 5.5rem; align-items: center; }
+.type-qty .form-select { padding-block: .375rem; }
+.type-error { grid-column: 1 / -1; margin: -.25rem 0 0; }
+
+.order-error { color: $danger; font-weight: 600; margin: .75rem 0 0; }
+
+.order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $rule;
+
+    .btn { padding-inline: 1.75rem; }
+    .types-note { margin: 0; }
+}
+
+// The order: account ticket shape, stub = event, body = the bill.
+.order-event {
+    .order-event-title {
+        display: block;
+        color: $paper;
+        font-size: 1.25rem;
+        font-weight: 700;
+        text-decoration: none;
+        margin: .125rem 0 .375rem;
+
+        &:hover { text-decoration: underline; }
+    }
+
+    // Unlike the sign-in lead, this stays on phones: it says which show the order is for.
+    .order-event-meta { color: $stub-muted; margin: 0; }
+}
+
+.hold-until { display: block; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $vermilion-lift; }
+
+.order-heading { font-size: 1.25rem; font-weight: 700; margin: 0 0 .5rem; }
+
+.order-lines {
+    margin: 0 0 1.5rem;
+
+    .order-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .875rem 0;
+        border-top: 1px dashed $rule;
+    }
+
+    dt { font-weight: 600; }
+    dd { margin: 0; font-weight: 700; font-stretch: 80%; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+    .order-qty { color: $ink-soft; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .order-total {
+        border-top: 1px solid $ink;
+        dt { text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; font-weight: 700; align-self: center; }
+        dd { font-size: 1.75rem; }
+    }
+}
+
+.demo-pay-note, .order-state { color: $ink-soft; margin-bottom: 1rem; }
+.order-cancel { color: $ink-soft; }
+.order-cancel:hover { color: $vermilion-ink; }
+
+// My tickets: a day ticket per event, each seat with its QR.
+.pass .day-stub { display: flex; flex-direction: column; gap: 1rem; }
+.pass-time { margin: 0; font-size: 1.5rem; font-weight: 700; font-stretch: 80%; font-variant-numeric: tabular-nums; color: $vermilion-lift; }
+.pass-body { justify-content: flex-start; padding-block: 1.25rem; }
+.pass-head { padding-bottom: 1rem; border-bottom: 1px dashed $rule; }
+.pass-head .event-title a { color: inherit; }
+
+.pass-list {
+    list-style: none;
+    margin: 0;
+    padding: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem 1.5rem;
+}
+
+.pass-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .ticket-field-label { color: $ink-soft; }
+}
+
+.pass-qr {
+    flex: none;
+    width: 8rem;
+    height: 8rem;
+    background: #fff; // scanners read best on white; the quiet zone sits inside this box
+    border: 1px solid $rule;
+    border-radius: .375rem;
+
+    svg { display: block; width: 100%; height: 100%; }
+}
+
+.pass-code { display: block; white-space: nowrap; font-size: 1.125rem; font-weight: 700; font-stretch: 80%; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+
+.past-heading { font-size: 1.25rem; font-weight: 700; margin: 2.5rem 0 .75rem; }
+
+.past-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .75rem 0; border-top: 1px dashed rgba($paper, .25); }
+    a { color: $paper; font-weight: 600; }
+    span { color: $stub-muted; font-variant-numeric: tabular-nums; }
+}
+
+@include media-breakpoint-down(md) {
+    .type-row.has-qty { grid-template-columns: minmax(0, 1fr) auto 5rem; }
+    .type-row.has-qty .type-qty { grid-row: 1 / span 2; grid-column: 3; align-self: center; }
+    .type-row.has-qty .type-price { grid-column: 2; }
+    .pass .day-stub { flex-direction: row; align-items: baseline; justify-content: space-between; }
+    .order-actions .btn { width: 100%; }
+}

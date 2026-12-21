@@ -51,4 +51,11 @@ class Event extends Model
     {
         return $this->hasMany(TicketType::class);
     }
+
+    /** Tickets can be ordered: published and not yet over. */
+    public function isOnSale(): bool
+    {
+        return $this->status === EventStatus::Published
+            && ($this->ends_at ?? $this->starts_at)->isFuture();
+    }
 }

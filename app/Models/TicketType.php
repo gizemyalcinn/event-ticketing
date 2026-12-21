@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\OrderStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,13 +24,13 @@ class TicketType extends Model
     }
 
     /**
-     * Adds a `sold` column: tickets of this type in orders that are not cancelled.
+     * Adds a `sold` column: tickets of this type in orders that hold stock (see Order::scopeHoldingStock).
      * Usage: TicketType::withSold()->get(), or $event->load(['ticketTypes' => fn ($q) => $q->withSold()]).
      */
     public function scopeWithSold(Builder $query): void
     {
         $query->withSum(['orderItems as sold' => fn (Builder $items) => $items
-            ->whereHas('order', fn (Builder $order) => $order->where('status', '!=', OrderStatus::Cancelled))],
+            ->whereHas('order', fn (Builder $order) => $order->holdingStock())],
             'quantity');
     }
 

@@ -19,12 +19,18 @@
 
             <div class="d-flex align-items-center gap-3">
                 @auth
-                    <span class="header-user d-none d-sm-inline">{{ auth()->user()->name }}</span>
+                    <a href="{{ route('tickets.index') }}" class="header-link" @if (request()->routeIs('tickets.index')) aria-current="page" @endif>{{ __('My tickets') }}</a>
+                    <span class="header-user d-none d-md-inline">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="btn btn-sm btn-outline-light">{{ __('Sign out') }}</button>
                     </form>
                 @endauth
+                @guest
+                    @unless (request()->routeIs('login', 'register'))
+                        <a href="{{ route('login') }}" class="header-link">{{ __('Sign in') }}</a>
+                    @endunless
+                @endguest
 
                 <form method="POST" action="{{ route('locale.update') }}" class="lang-switch" aria-label="{{ __('Language') }}">
                     @csrf
@@ -42,6 +48,10 @@
 
     <main id="main" class="flex-grow-1 d-flex flex-column py-4 py-md-5">
         <div @class(['container', 'my-md-auto' => ! $wide])>
+            @if (session('status'))
+                <p class="flash" role="status">{{ session('status') }}</p>
+            @endif
+
             {{ $slot }}
         </div>
     </main>

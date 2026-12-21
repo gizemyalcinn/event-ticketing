@@ -108,7 +108,11 @@ class EventDetailTest extends TestCase
         $admin = User::factory()->withRole(RoleName::Admin)->create();
         $draft = $this->event(['status' => EventStatus::Draft, 'user_id' => $owner->id]);
 
-        $this->actingAs($owner)->get(route('events.show', $draft))->assertOk()->assertSee('Taslak');
+        TicketType::factory()->create(['event_id' => $draft->id]);
+
+        $this->actingAs($owner)->get(route('events.show', $draft))->assertOk()->assertSee('Taslak')
+            ->assertSee('Satış, etkinlik yayınlandığında açılır.')
+            ->assertDontSee('Siparişe devam et');
         $this->actingAs($admin)->get(route('events.show', $draft))->assertOk()->assertSee('Taslak');
     }
 
@@ -145,7 +149,7 @@ class EventDetailTest extends TestCase
 
         $empty = $this->event();
 
-        $this->get(route('events.show', $upcoming))->assertSee('Bilet satışı yakında açılıyor.');
+        $this->get(route('events.show', $upcoming))->assertSee('Bilet almak için giriş yap');
         $this->get(route('events.show', $past))->assertSee('Bu etkinlik sona erdi.');
         $this->get(route('events.show', $empty))->assertSee('Henüz bilet türü yok.');
     }
@@ -159,12 +163,23 @@ class EventDetailTest extends TestCase
 
         $this->actingAs($owner)->get(route('events.show', $event))
             ->assertSee('Bu etkinlik iptal edildi; bilet satılmıyor.')
-            ->assertDontSee('Bilet satışı yakında açılıyor.')
+            ->assertDontSee('Siparişe devam et')
             ->assertDontSee('Son 5 bilet');
     }
 
     public function test_unknown_event_is_not_found(): void
     {
         $this->get('/events/999')->assertNotFound();
+    }
+
+    public function test_fully_sold_out_event_offers_no_order_button(): void
+    {
+        $event = $this->event();
+        $type = TicketType::factory()->create(['event_id' => $event->id, 'quantity' => 2]);
+        $this->sell($type, 2);
+
+        $this->actingAs(User::factory()->create())->get(route('events.show', $event))
+            ->assertSee('Tüm biletler tükendi.')
+            ->assertDontSee('Siparişe devam et');
     }
 }

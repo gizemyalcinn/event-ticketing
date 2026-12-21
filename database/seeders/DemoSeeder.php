@@ -9,6 +9,9 @@ use App\Models\Role;
 use App\Models\TicketType;
 use App\Models\User;
 use App\Models\Venue;
+use App\Enums\EventStatus;
+use App\Services\OrderService;
+use Illuminate\Validation\ValidationException;
 use Database\Factories\EventFactory;
 use Database\Factories\VenueFactory;
 use Illuminate\Database\Eloquent\Factories\Sequence;
@@ -82,6 +85,54 @@ class DemoSeeder extends Seeder
                     ))
                     ->create(['event_id' => $event->id]);
             });
+        }
+
+        $this->sellTickets();
+    }
+
+    /**
+     * Sales go through the same OrderService the site uses, so the demo shows real remaining
+     * counts, a nearly gone and a sold-out ticket type, and tickets for the demo attendee.
+     */
+    private function sellTickets(): void
+    {
+        $orders = app(OrderService::class);
+        $buy = fn (User $buyer, Event $event, TicketType $type, int $n) => $orders->pay($orders->place($buyer, $event, [$type->id => $n]));
+
+        // Plain attendees, in id order: the first one is who the demo "attendee" button signs in as.
+        $attendees = User::whereHas('roles', fn ($q) => $q->where('name', RoleName::Attendee->value))
+            ->whereDoesntHave('roles', fn ($q) => $q->whereIn('name', [RoleName::Admin->value, RoleName::Organizer->value]))
+            ->orderBy('id')
+            ->get();
+        $demoAttendee = $attendees->shift();
+
+        $upcoming = Event::where('status', EventStatus::Published)
+            ->where('starts_at', '>', now())
+            ->with('ticketTypes')
+            ->orderBy('starts_at')
+            ->get();
+
+        // Scarcity on the two nearest events: VIP nearly gone on one, sold out on the other.
+        [$first, $second] = [$upcoming[0], $upcoming[1]];
+        $first->ticketTypes->firstWhere('name', 'VIP')->update(['quantity' => 8]);
+        $second->ticketTypes->firstWhere('name', 'VIP')->update(['quantity' => 4]);
+        $buy($attendees[0], $first, $first->ticketTypes->firstWhere('name', 'VIP'), 5);
+        $buy($attendees[1], $second, $second->ticketTypes->firstWhere('name', 'VIP'), 4);
+
+        // The demo attendee holds two Normal tickets for each of the two nearest events.
+        foreach ([$first, $second] as $event) {
+            $buy($demoAttendee, $event, $event->ticketTypes->firstWhere('name', 'Normal'), 2);
+        }
+
+        // Everyone else buys a few tickets here and there.
+        foreach ($upcoming as $event) {
+            foreach ($attendees->random(3) as $buyer) {
+                try {
+                    $buy($buyer, $event, $event->ticketTypes->random(), rand(1, 4));
+                } catch (ValidationException) {
+                    // That type is sold out: skip, as a real buyer would.
+                }
+            }
         }
     }
 }
