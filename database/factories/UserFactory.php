@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\RoleName;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -41,5 +43,15 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    /**
+     * Attach the given role to the user after it is created.
+     */
+    public function withRole(RoleName $role): static
+    {
+        return $this->afterCreating(function (User $user) use ($role) {
+            $user->roles()->attach(Role::firstOrCreate(['name' => $role->value]));
+        });
     }
 }
