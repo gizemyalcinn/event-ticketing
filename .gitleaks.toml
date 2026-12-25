@@ -1,0 +1,10 @@
+# Gitleaks (secret scan in .github/workflows/security.yml): the standard rules, minus one
+# made-up password that the tests sign in with. It opens nothing.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Invented password in the feature tests"
+condition = "AND"
+paths = ['''^tests/Feature/''']
+regexes = ['''^mavi-bisiklet-42$''']
