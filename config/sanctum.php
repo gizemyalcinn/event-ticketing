@@ -50,7 +50,7 @@ return [
     |
     */
 
-    'expiration' => null,
+    'expiration' => 60 * 24 * 30, // 30 days: a leaked token does not work forever
 
     /*
     |--------------------------------------------------------------------------

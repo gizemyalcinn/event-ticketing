@@ -65,10 +65,10 @@
                     <label for="password" class="form-label">{{ __('Password') }}</label>
                     <input id="password" type="password" name="password"
                            class="form-control @error('password') is-invalid @enderror"
-                           autocomplete="new-password" required minlength="8"
+                           autocomplete="new-password" required minlength="10"
                            aria-describedby="password-help @error('password') password-error @enderror"
                            @error('password') aria-invalid="true" @enderror>
-                    <div id="password-help" class="form-text">{{ __('At least 8 characters.') }}</div>
+                    <div id="password-help" class="form-text">{{ __('At least 10 characters, with letters and numbers.') }}</div>
                     @error('password')
                         <div id="password-error" class="invalid-feedback">{{ $message }}</div>
                     @enderror

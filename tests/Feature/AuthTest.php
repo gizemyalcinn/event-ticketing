@@ -26,8 +26,8 @@ class AuthTest extends TestCase
         return array_merge([
             'name' => 'Ayşe Yılmaz',
             'email' => 'ayse@example.com',
-            'password' => 'secret-pass',
-            'password_confirmation' => 'secret-pass',
+            'password' => 'secret-pass-1',
+            'password_confirmation' => 'secret-pass-1',
             'account_type' => 'attendee',
         ], $overrides);
     }

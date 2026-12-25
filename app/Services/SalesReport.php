@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\OrderStatus;
 use App\Http\Controllers\EventController;
 use App\Models\Order;
+use App\Models\User;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -68,10 +69,11 @@ class SalesReport
             ->join('ticket_types', 'ticket_types.id', '=', 'order_items.ticket_type_id')
             ->join('events', 'events.id', '=', 'ticket_types.event_id')
             ->join('users', 'users.id', '=', 'events.user_id')
-            ->groupBy('events.id', 'events.title', 'events.starts_at', 'users.name')
+            ->groupBy('events.id', 'events.title', 'events.starts_at', 'users.id', 'users.name', 'users.email')
             ->orderByDesc('revenue')
             ->get([
-                'events.id', 'events.title', 'events.starts_at', 'users.name as organizer',
+                'events.id', 'events.title', 'events.starts_at',
+                'users.id as organizer_id', 'users.name as organizer', 'users.email as organizer_email',
                 DB::raw('SUM(order_items.quantity) as tickets'),
                 DB::raw('SUM(order_items.quantity * order_items.unit_price) as revenue'),
             ])
@@ -79,7 +81,11 @@ class SalesReport
                 'id' => $row->id,
                 'title' => $row->title,
                 'starts_at' => Carbon::parse($row->starts_at, 'UTC'),
-                'organizer' => $row->organizer,
+                'organizer_id' => (int) $row->organizer_id,
+                // Masked in demo mode for people who really signed up.
+                'organizer' => (new User)->forceFill([
+                    'id' => $row->organizer_id, 'name' => $row->organizer, 'email' => $row->organizer_email,
+                ])->shownName(),
                 'tickets' => (int) $row->tickets,
                 'revenue' => (int) $row->revenue,
             ]);
@@ -89,9 +95,9 @@ class SalesReport
     public function byOrganizer(): Collection
     {
         return $this->byEvent()
-            ->groupBy('organizer')
-            ->map(fn (Collection $rows, string $name) => [
-                'organizer' => $name,
+            ->groupBy('organizer_id')
+            ->map(fn (Collection $rows) => [
+                'organizer' => $rows->first()['organizer'],
                 'events' => $rows->count(),
                 'tickets' => $rows->sum('tickets'),
                 'revenue' => $rows->sum('revenue'),

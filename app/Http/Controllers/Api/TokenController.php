@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -19,7 +19,7 @@ class TokenController extends Controller
      * Issue an API token.
      *
      * Send the account's email and password; the answer holds a Bearer token. Send it as
-     * `Authorization: Bearer <token>` on every protected request. Five tries a minute.
+     * `Authorization: Bearer <token>` on every protected request. Tokens work for 30 days. Five tries a minute.
      *
      * @unauthenticated
      */
@@ -32,11 +32,16 @@ class TokenController extends Controller
             'device_name' => ['required', 'string', 'max:100'],
         ]);
 
-        $user = User::where('email', $data['email'])->first();
+        // The guard's own check takes the same time whether or not the account exists, so the
+        // answer's speed does not reveal who has an account.
+        $guard = Auth::guard('web');
 
-        if (! $user || ! Hash::check($data['password'], $user->password)) {
+        if (! $guard->validate(['email' => mb_strtolower($data['email']), 'password' => $data['password']])) {
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
+
+        /** @var User $user */
+        $user = $guard->getLastAttempted();
 
         return response()->json([
             'token' => $user->createToken($data['device_name'])->plainTextToken,

@@ -30,6 +30,10 @@ return [
         'string' => ':Attribute en az :min karakter olmalı.',
     ],
     'numeric' => ':Attribute bir sayı olmalı.',
+    'password' => [
+        'letters' => ':Attribute en az bir harf içermeli.',
+        'numbers' => ':Attribute en az bir rakam içermeli.',
+    ],
     'required' => ':Attribute alanı zorunludur.',
     'string' => ':Attribute metin olmalı.',
     'unique' => 'Bu :attribute zaten kullanılıyor.',

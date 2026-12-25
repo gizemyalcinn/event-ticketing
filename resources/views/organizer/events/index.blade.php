@@ -42,7 +42,7 @@
                         </h2>
                         <p class="event-venue">
                             {{ $start->format('H:i') }} · {{ $event->venue->name }}, {{ $event->venue->city }}
-                            @if ($showOwner) · {{ $event->user->name }} @endif
+                            @if ($showOwner) · {{ $event->user->shownName() }} @endif
                         </p>
                     </div>
 

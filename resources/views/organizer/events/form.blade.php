@@ -49,7 +49,7 @@
                             </form>
                         @endif
                         <form method="POST" action="{{ route('organizer.events.cancel', $event) }}"
-                              onsubmit="return confirm(@js(__('Cancel this event? Sales close and unpaid orders are cancelled. This cannot be undone.')))">
+                              data-confirm="{{ __('Cancel this event? Sales close and unpaid orders are cancelled. This cannot be undone.') }}">
                             @csrf
                             <button type="submit" class="btn btn-stub btn-stub--quiet">{{ __('Cancel event') }}</button>
                         </form>
@@ -187,7 +187,7 @@
 
             @if ($event->status === EventStatus::Draft)
                 <form method="POST" action="{{ route('organizer.events.destroy', $event) }}" class="manage-delete"
-                      onsubmit="return confirm(@js(__('Delete this draft? This cannot be undone.')))">
+                      data-confirm="{{ __('Delete this draft? This cannot be undone.') }}">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-link order-cancel">{{ __('Delete draft') }}</button>

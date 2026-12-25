@@ -1546,3 +1546,19 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 @media (prefers-reduced-motion: reduce) {
     .buy-bar { transition: none; }
 }
+
+// The door scanner's aiming frame. The qr-scanner library styles it with inline style
+// attributes, which the Content-Security-Policy blocks, so the same rules live here.
+.scan-region-highlight-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: $yellow;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.code-outline-highlight { display: none; }

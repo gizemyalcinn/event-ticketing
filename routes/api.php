@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::name('api.')->group(function () {
-    Route::post('/tokens', [TokenController::class, 'store'])->middleware('throttle:5,1')->name('tokens.store');
+    Route::post('/tokens', [TokenController::class, 'store'])->middleware('throttle:login')->name('tokens.store');
 
-    Route::get('/events', [EventController::class, 'index'])->name('events.index');
-    Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+    Route::get('/events', [EventController::class, 'index'])->middleware('throttle:public-api')->name('events.index');
+    Route::get('/events/{event}', [EventController::class, 'show'])->middleware('throttle:public-api')->name('events.show');
 
     Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
         Route::delete('/tokens/current', [TokenController::class, 'destroy'])->name('tokens.destroy');

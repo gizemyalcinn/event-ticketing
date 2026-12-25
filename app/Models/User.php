@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -64,6 +65,31 @@ class User extends Authenticatable
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class);
+    }
+
+    /** Reserved domains nobody can own an address at; the seeded demo people use them. */
+    public const DEMO_DOMAINS = ['example.com', 'example.net', 'example.org', 'example.test'];
+
+    /**
+     * Demo mode opens the admin panel to every visitor with one click, so a real person who
+     * signed up must not be readable there. Seeded people use the reserved example domains.
+     */
+    public function isMasked(): bool
+    {
+        return config('app.demo_mode')
+            && ! in_array(mb_strtolower(Str::afterLast($this->email, '@')), self::DEMO_DOMAINS, true)
+            && ! $this->is(auth()->user());
+    }
+
+    /** The name for lists that other people see: "A*** Y***" for a masked person. */
+    public function shownName(): string
+    {
+        return $this->isMasked() ? preg_replace('/(\S)\S*/u', '$1***', $this->name) : $this->name;
+    }
+
+    public function shownEmail(): string
+    {
+        return $this->isMasked() ? mb_substr($this->email, 0, 1).'***@***' : $this->email;
     }
 
     /** Uses the loaded roles when they are there (lists), otherwise asks the database. */

@@ -32,5 +32,6 @@ databases:
   - name: crowdpleaser-db
     plan: free
     region: frankfurt
+    ipAllowList: [] # only Render's private network reaches the database, nobody from the internet
     databaseName: crowdpleaser
     user: crowdpleaser

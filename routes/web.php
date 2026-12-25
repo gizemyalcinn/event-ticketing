@@ -38,12 +38,12 @@ Route::post('/locale', function (Request $request) {
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login');
 
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:5,1');
+    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:register');
 
-    Route::post('/demo-login/{role}', DemoLoginController::class)->name('demo.login');
+    Route::post('/demo-login/{role}', DemoLoginController::class)->middleware('throttle:demo-login')->name('demo.login');
 });
 
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
@@ -52,14 +52,14 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::middleware('auth')->group(function () {
     Route::post('/events/{event}/orders', [OrderController::class, 'store'])->middleware('throttle:10,1')->name('orders.store');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
-    Route::post('/orders/{order}/pay', [OrderController::class, 'pay'])->name('orders.pay');
-    Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
+    Route::post('/orders/{order}/pay', [OrderController::class, 'pay'])->middleware('throttle:changes')->name('orders.pay');
+    Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->middleware('throttle:changes')->name('orders.cancel');
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
 });
 
 // Organizer panel. The role middleware keeps attendees out; the EventPolicy decides per event.
 // scopeBindings(): a ticket type in the URL must belong to the event in the URL.
-Route::middleware(['auth', 'role:organizer,admin'])->prefix('organizer')->name('organizer.')->scopeBindings()->group(function () {
+Route::middleware(['auth', 'role:organizer,admin', 'throttle:changes'])->prefix('organizer')->name('organizer.')->scopeBindings()->group(function () {
     Route::resource('events', OrganizerEventController::class)->except('show');
     Route::post('/events/{event}/publish', [OrganizerEventController::class, 'publish'])->name('events.publish');
     Route::post('/events/{event}/unpublish', [OrganizerEventController::class, 'unpublish'])->name('events.unpublish');
@@ -67,14 +67,14 @@ Route::middleware(['auth', 'role:organizer,admin'])->prefix('organizer')->name('
 
     Route::get('/events/{event}/check-in', [CheckInController::class, 'show'])->name('events.check-in');
     // A door scanner sends many requests a minute; the limit only stops runaway loops and code guessing.
-    Route::post('/events/{event}/check-in', [CheckInController::class, 'store'])->middleware('throttle:120,1')->name('events.check-in.store');
+    Route::post('/events/{event}/check-in', [CheckInController::class, 'store'])->withoutMiddleware('throttle:changes')->middleware('throttle:120,1')->name('events.check-in.store');
 
     Route::resource('events.ticket-types', TicketTypeController::class)->only(['store', 'update', 'destroy'])
         ->parameters(['ticket-types' => 'ticketType']);
 });
 
 // Admin panel: people and roles, sales report.
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'role:admin', 'throttle:changes'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::put('/users/{user}/roles', [AdminUserController::class, 'updateRoles'])->name('users.roles');
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');

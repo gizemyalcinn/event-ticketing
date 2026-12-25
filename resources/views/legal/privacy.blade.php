@@ -23,14 +23,14 @@
                 <p>Yalnızca siteyi çalıştırmak için: hesabını açmak, biletlerini göstermek ve kapıda bileti kontrol etmek. Verilerin reklam, profil çıkarma ya da satış için kullanılmaz.</p>
 
                 <h2>Kim görür?</h2>
-                <p>Kendi siparişlerini ve biletlerini sen görürsün. Bir etkinliğin organizatörü o etkinliğin satış sayılarını ve kapıda okutulan bilet kodlarını görür. Yönetici hesapları kullanıcı listesini ve rolleri yönetir. Verilerin üçüncü taraflarla paylaşılmaz.</p>
+                <p>Kendi siparişlerini ve biletlerini sen görürsün. Bir etkinliğin organizatörü o etkinliğin satış sayılarını ve kapıda okutulan bilet kodlarını görür. Yönetici hesapları kullanıcı listesini ve rolleri yönetir; demo yönetici hesabı herkese açık olduğu için gerçekten kayıt olanların adı ve e-postası orada maskelenir. Verilerin üçüncü taraflarla paylaşılmaz.</p>
 
                 <h2>Çerezler</h2>
                 <p>Yalnızca sitenin çalışması için zorunlu çerezler kullanılır, bu yüzden çerez onay penceresi yoktur:</p>
                 <ul>
                     <li><code>crowdpleaser-session</code>: oturumunu ve dil seçimini tutar; 2 saat işlem yapılmazsa sona erer.</li>
                     <li><code>XSRF-TOKEN</code>: formları başka sitelerin sahte isteklerine karşı korur.</li>
-                    <li><code>remember_web_…</code>: yalnızca girişte "Beni hatırla"yı seçersen konur.</li>
+                    <li><code>remember_web_…</code>: yalnızca girişte oturumunun açık kalmasını seçersen konur.</li>
                 </ul>
                 <p>Analiz, reklam ya da takip aracı (Google Analytics, Meta Pixel gibi) yoktur.</p>
 
@@ -53,7 +53,7 @@
                 <p>Only to run the site: to open your account, show your tickets and check them at the door. Your data is not used for advertising, profiling or sale.</p>
 
                 <h2>Who sees it</h2>
-                <p>You see your own orders and tickets. An event's organizer sees that event's sales figures and the ticket codes scanned at its door. Admin accounts manage the user list and roles. Your data is not shared with third parties.</p>
+                <p>You see your own orders and tickets. An event's organizer sees that event's sales figures and the ticket codes scanned at its door. Admin accounts manage the user list and roles; because the demo admin account is open to everyone, the name and email of anyone who really signed up are masked there. Your data is not shared with third parties.</p>
 
                 <h2>Cookies</h2>
                 <p>Only cookies the site needs to work are used, which is why there is no cookie consent banner:</p>

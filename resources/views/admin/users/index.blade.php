@@ -52,8 +52,8 @@
                 @foreach ($users as $user)
                     <li class="user-row">
                         <div class="user-who">
-                            <span class="user-name">{{ $user->name }}@if ($user->is(auth()->user())) <span class="user-you">({{ __('you') }})</span>@endif</span>
-                            <span class="user-email">{{ $user->email }}</span>
+                            <span class="user-name">{{ $user->shownName() }}@if ($user->is(auth()->user())) <span class="user-you">({{ __('you') }})</span>@endif</span>
+                            <span class="user-email">{{ $user->shownEmail() }}</span>
                         </div>
 
                         <p class="user-figures">
@@ -62,7 +62,7 @@
                         </p>
 
                         <form method="POST" action="{{ route('admin.users.roles', $user) }}" class="user-roles"
-                              aria-label="{{ __('Roles of :name', ['name' => $user->name]) }}">
+                              aria-label="{{ __('Roles of :name', ['name' => $user->shownName()]) }}">
                             @csrf
                             @method('PUT')
                             <div class="category-picks">
@@ -85,6 +85,6 @@
     @endif
 
     @if (config('app.demo_mode'))
-        <p class="demo-note">{{ __('Demo data: these people are invented for the demo.') }}</p>
+        <p class="demo-note">{{ __('Demo data: these people are invented for the demo. Anyone who really signed up is shown masked.') }}</p>
     @endif
 </x-layouts.app>

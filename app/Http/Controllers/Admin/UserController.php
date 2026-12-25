@@ -31,6 +31,15 @@ class UserController extends Controller
                 // Case-insensitive on Postgres and SQLite alike.
                 $term = '%'.mb_strtolower($q).'%';
                 $query->where(fn ($w) => $w->whereRaw('LOWER(name) LIKE ?', [$term])->orWhereRaw('LOWER(email) LIKE ?', [$term]));
+
+                // Searching must not give away what the list masks (see User::isMasked).
+                if (config('app.demo_mode')) {
+                    $query->where(function ($w) {
+                        foreach (User::DEMO_DOMAINS as $domain) {
+                            $w->orWhereLike('email', '%@'.$domain);
+                        }
+                    });
+                }
             })
             ->when($filters['role'] ?? null, fn ($query, $role) => $query->whereHas('roles', fn ($r) => $r->where('name', $role)))
             ->orderBy('name')
@@ -49,6 +58,6 @@ class UserController extends Controller
 
         $this->roles->sync($request->user(), $user, array_map(fn ($r) => RoleName::from($r), $data['roles'] ?? []));
 
-        return back()->with('status', __('Roles of :name saved.', ['name' => $user->name]));
+        return back()->with('status', __('Roles of :name saved.', ['name' => $user->shownName()]));
     }
 }

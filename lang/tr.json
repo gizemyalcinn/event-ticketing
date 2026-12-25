@@ -23,7 +23,6 @@
     "Organize events": "Etkinlik düzenlemek",
     "Publish events and sell tickets. You can buy tickets too.": "Etkinlik yayınla, bilet sat. Bilet de alabilirsin.",
     "Full name": "Ad soyad",
-    "At least 8 characters.": "En az 8 karakter.",
     "Repeat password": "Şifre tekrar",
     "Form no.": "Form no.",
     "Upcoming events": "Yaklaşan etkinlikler",
@@ -191,7 +190,6 @@
     "Events": "Etkinlik",
     "Roles of :name": ":name rolleri",
     "Roles of :name saved.": ":name kişisinin rolleri kaydedildi.",
-    "Demo data: these people are invented for the demo.": "Demo verisi: bu kişiler demo için uyduruldu.",
     "You cannot remove your own admin role.": "Kendi admin rolünü kaldıramazsın.",
     "The site needs at least one admin.": "Sitede en az bir admin kalmalı.",
     "Sales report": "Satış raporu",
@@ -232,5 +230,8 @@
     "A portfolio project: no real tickets or payments.": "Bir portfolyo projesi: gerçek bilet ya da ödeme yok.",
     "Site": "Site",
     "Contact on GitHub": "GitHub'dan ulaş",
-    "Get tickets": "Bilet al"
+    "Get tickets": "Bilet al",
+    "At least 10 characters, with letters and numbers.": "En az 10 karakter; harf ve rakam içermeli.",
+    "This password is too easy to guess. Choose another one.": "Bu şifre çok kolay tahmin edilir. Başka bir şifre seç.",
+    "Demo data: these people are invented for the demo. Anyone who really signed up is shown masked.": "Demo verisi: bu kişiler demo için uyduruldu. Gerçekten kayıt olanların bilgileri maskelenir."
 }
