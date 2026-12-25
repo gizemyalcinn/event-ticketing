@@ -2,13 +2,18 @@
 
 namespace App\Providers;
 
+use App\Models\AuditLog;
 use App\Models\User;
 use Dedoc\Scramble\Scramble;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -32,6 +37,7 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         $this->configureRateLimits();
+        $this->auditSignIns();
 
         // API docs (/docs/api, generated from the code by Scramble): public, since they are part
         // of the portfolio, and every route needs a Bearer token unless marked @unauthenticated.
@@ -39,6 +45,20 @@ class AppServiceProvider extends ServiceProvider
         Scramble::configure()->withDocumentTransformers(
             fn (OpenApi $openApi) => $openApi->secure(SecurityScheme::http('bearer'))
         );
+    }
+
+    /** Laravel announces every sign-in attempt; keep a record (see AuditLog). */
+    private function auditSignIns(): void
+    {
+        Event::listen(fn (Login $e) => AuditLog::record('login', $e->user, userId: $e->user->getAuthIdentifier()));
+        Event::listen(function (Logout $e) {
+            if ($e->user) {
+                AuditLog::record('logout', $e->user, userId: $e->user->getAuthIdentifier());
+            }
+        });
+        // The subject is the account that was tried, or nothing when there is no such account.
+        // The typed address is not kept: people paste passwords into the wrong field.
+        Event::listen(fn (Failed $e) => AuditLog::record('login.failed', $e->user, ['via' => 'web']));
     }
 
     private function configureRateLimits(): void

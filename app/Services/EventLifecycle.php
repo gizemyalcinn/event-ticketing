@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\EventStatus;
 use App\Enums\OrderStatus;
+use App\Models\AuditLog;
 use App\Models\Event;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -32,6 +33,7 @@ class EventLifecycle
         }
 
         $event->update(['status' => EventStatus::Published]);
+        AuditLog::record('event.published', $event);
     }
 
     /** Published -> draft: only while nobody holds a ticket. */
@@ -44,6 +46,7 @@ class EventLifecycle
         }
 
         $event->update(['status' => EventStatus::Draft]);
+        AuditLog::record('event.unpublished', $event);
     }
 
     /**
@@ -57,10 +60,12 @@ class EventLifecycle
         DB::transaction(function () use ($event) {
             $event->update(['status' => EventStatus::Cancelled]);
 
-            Order::query()
+            $cancelledOrders = Order::query()
                 ->where('status', OrderStatus::Pending)
                 ->whereHas('orderItems.ticketType', fn ($q) => $q->where('event_id', $event->id))
                 ->update(['status' => OrderStatus::Cancelled]);
+
+            AuditLog::record('event.cancelled', $event, ['unpaid_orders_cancelled' => $cancelledOrders]);
         });
     }
 
@@ -77,6 +82,8 @@ class EventLifecycle
             $event->categories()->detach();
             $event->ticketTypes()->delete();
             $event->delete();
+
+            AuditLog::record('event.deleted', $event, ['title' => $event->title]);
         });
     }
 

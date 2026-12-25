@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -37,11 +38,14 @@ class TokenController extends Controller
         $guard = Auth::guard('web');
 
         if (! $guard->validate(['email' => mb_strtolower($data['email']), 'password' => $data['password']])) {
+            AuditLog::record('login.failed', $guard->getLastAttempted(), ['via' => 'api']);
+
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
 
         /** @var User $user */
         $user = $guard->getLastAttempted();
+        AuditLog::record('token.created', $user, userId: $user->id);
 
         return response()->json([
             'token' => $user->createToken($data['device_name'])->plainTextToken,

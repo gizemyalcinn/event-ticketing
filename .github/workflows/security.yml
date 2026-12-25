@@ -1,0 +1,50 @@
+name: Security
+
+# On every push, and every Monday: a package that was safe when we installed it can have a
+# hole published against it later, with no commit to trigger a check.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+# Actions and images are pinned to exact versions (the comment names the release), so nobody
+# can swap the code behind a tag we already trust.
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Vulnerable packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+      # Both read the lock files; nothing needs installing.
+      - run: composer audit --locked
+      - run: npm audit --package-lock-only --audit-level=high
+
+  secrets:
+    name: Leaked secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0 # the whole history: a deleted key is still a leaked key
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0@sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854 git /repo --redact --no-banner
+
+  code:
+    name: Code patterns (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: >-
+          docker run --rm -v "$PWD:/src" semgrep/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40 semgrep scan
+          --config p/php --config p/javascript --config p/github-actions --config p/dockerfile
+          --metrics=off --error

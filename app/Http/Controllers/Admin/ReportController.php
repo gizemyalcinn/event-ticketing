@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\EventController;
 use App\Http\Requests\Admin\ReportRequest;
+use App\Models\AuditLog;
 use App\Services\SalesReport;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -31,6 +32,8 @@ class ReportController extends Controller
         $report = new SalesReport($request->fromDay(), $request->toDay());
         $name = 'sales-'.$report->from->format('Y-m-d').'-'.$report->to->format('Y-m-d').'.csv';
 
+        AuditLog::record('report.exported', details: ['from' => $report->from->format('Y-m-d'), 'to' => $report->to->format('Y-m-d')]);
+
         return response()->streamDownload(function () use ($report) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // BOM: Excel then reads Turkish letters correctly
@@ -39,9 +42,9 @@ class ReportController extends Controller
             foreach ($report->byEvent() as $row) {
                 fputcsv($out, [
                     $row['id'],
-                    $row['title'],
+                    $this->plainCell($row['title']),
                     $row['starts_at']->timezone(EventController::DISPLAY_TZ)->format('Y-m-d H:i'),
-                    $row['organizer'],
+                    $this->plainCell($row['organizer']),
                     $row['tickets'],
                     number_format($row['revenue'] / 100, 2, '.', ''),
                 ]);
@@ -49,5 +52,11 @@ class ReportController extends Controller
 
             fclose($out);
         }, $name, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /** Text people typed must not run as a formula when the file is opened in Excel. */
+    private function plainCell(string $text): string
+    {
+        return preg_match('/^[=+\-@\t\r]/', $text) ? "'".$text : $text;
     }
 }

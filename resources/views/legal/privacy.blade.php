@@ -17,6 +17,7 @@
                     <li><strong>Hesap:</strong> ad soyad, e-posta ve şifre. Şifre geri çevrilemeyen bir özet (hash) olarak saklanır; kimse düz halini göremez.</li>
                     <li><strong>Siparişler ve biletler:</strong> hangi etkinlikten kaç bilet aldığın, bilet kodların ve kapıda okutulma saatin.</li>
                     <li><strong>Etkinlikler:</strong> organizatörsen oluşturduğun etkinlikler ve bilet türleri.</li>
+                    <li><strong>Güvenlik kayıtları:</strong> giriş, çıkış ve hatalı giriş denemeleri ile rol değiştirme, etkinlik iptali gibi önemli işlemlerin zamanı. IP adresin bu kayıtlara yazılmaz; kayıtlar 90 gün sonra silinir.</li>
                 </ul>
 
                 <h2>Neden?</h2>
@@ -47,6 +48,7 @@
                     <li><strong>Account:</strong> your name, email and password. The password is kept as a one-way hash; nobody can see it in plain text.</li>
                     <li><strong>Orders and tickets:</strong> how many tickets you bought for which event, your ticket codes and when they were scanned at the door.</li>
                     <li><strong>Events:</strong> if you are an organizer, the events and ticket types you create.</li>
+                    <li><strong>Security records:</strong> when you signed in or out, failed sign-ins, and important actions such as role changes or cancelling an event. Your IP address is not part of these records; they are deleted after 90 days.</li>
                 </ul>
 
                 <h2>Why</h2>

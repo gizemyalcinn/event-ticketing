@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\RoleName;
+use App\Models\AuditLog;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -26,7 +27,7 @@ class RoleManager
             throw ValidationException::withMessages(['roles' => __('You cannot remove your own admin role.')]);
         }
 
-        DB::transaction(function () use ($user, $wanted, $removesAdmin) {
+        DB::transaction(function () use ($actor, $user, $wanted, $removesAdmin) {
             if ($removesAdmin) {
                 // Lock the admin rows so two admins cannot demote each other at the same moment.
                 $admins = User::whereHas('roles', fn ($q) => $q->where('name', RoleName::Admin->value))
@@ -41,7 +42,13 @@ class RoleManager
             $add = collect([...$wanted, RoleName::Attendee])
                 ->map(fn (RoleName $role) => Role::firstOrCreate(['name' => $role->value])->id);
 
+            $before = $user->roles()->orderBy('name')->pluck('name')->all();
             $user->roles()->sync($keep->merge($add)->unique()->values()->all());
+            $after = $user->roles()->orderBy('name')->pluck('name')->all();
+
+            if ($before !== $after) {
+                AuditLog::record('user.roles_changed', $user, ['from' => $before, 'to' => $after], $actor->id);
+            }
         });
     }
 }

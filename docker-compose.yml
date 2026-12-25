@@ -3,7 +3,7 @@ services:
     image: postgres:16
     container_name: event_ticketing_db
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432" # this computer only, not the whole network
     environment:
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -27,6 +27,21 @@ services:
       - "8000:8000"
     # PHP's built-in server with our router: Laravel routes plus long cache headers for built assets.
     command: php -S 0.0.0.0:8000 -t public docker/router.php
+  # Not started with the others: `docker compose run --rm backup` (see docker/backup.sh).
+  backup:
+    image: postgres:16
+    profiles: [tools]
+    depends_on:
+      - db
+    environment:
+      PGHOST: db
+      PGUSER: ${DB_USERNAME}
+      PGPASSWORD: ${DB_PASSWORD}
+      PGDATABASE: ${DB_DATABASE}
+    volumes:
+      - ./backups:/backups
+      - ./docker/backup.sh:/backup.sh:ro
+    entrypoint: ["sh", "/backup.sh"]
 volumes:
   pgdata:
   vendor:
