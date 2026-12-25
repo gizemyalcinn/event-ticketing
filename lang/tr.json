@@ -254,5 +254,13 @@
     "Too many tries. Wait a minute, then go on.": "Çok fazla deneme oldu. Bir dakika bekleyip devam et.",
     "The server could not check this ticket. Try again.": "Sunucu bu bileti kontrol edemedi. Tekrar dene.",
     "Your browser will ask for the camera. It only reads the QR code; no picture is saved or sent.": "Tarayıcın kamera izni isteyecek. Kamera yalnızca QR kodu okur; görüntü kaydedilmez ve gönderilmez.",
-    "Pages": "Sayfalar"
+    "Pages": "Sayfalar",
+    "I accept the :link.": ":link kabul ediyorum.",
+    "terms of use": "Kullanım koşullarını",
+    "I am 18 or older.": "18 yaşında ya da daha büyüğüm.",
+    "How we use your details is in the :link.": "Bilgilerini nasıl kullandığımızı :link okuyabilirsin.",
+    "privacy notice": "gizlilik metninde",
+    "Cookies": "Çerezler",
+    "Accept the terms of use to open an account.": "Hesap açmak için kullanım koşullarını kabul etmelisin.",
+    "You must be 18 or older to open an account.": "Hesap açmak için 18 yaşında ya da daha büyük olmalısın."
 }

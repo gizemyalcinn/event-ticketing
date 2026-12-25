@@ -80,6 +80,26 @@
                 </div>
             </div>
 
+            @foreach (['terms' => null, 'adult' => __('I am 18 or older.')] as $box => $text)
+                <div class="form-check mb-2">
+                    <input class="form-check-input @error($box) is-invalid @enderror" type="checkbox" name="{{ $box }}" id="{{ $box }}" value="1"
+                           required @checked(old($box)) @error($box) aria-describedby="{{ $box }}-error" aria-invalid="true" @enderror>
+                    <label class="form-check-label" for="{{ $box }}">
+                        @if ($box === 'terms')
+                            {!! __('I accept the :link.', ['link' => '<a href="'.e(route('legal.terms')).'" target="_blank">'.e(__('terms of use')).'</a>']) !!}
+                        @else
+                            {{ $text }}
+                        @endif
+                    </label>
+                </div>
+                @error($box)
+                    <div id="{{ $box }}-error" class="invalid-feedback d-block mt-0 mb-2">{{ $message }}</div>
+                @enderror
+            @endforeach
+
+            {{-- Information, not a consent to tick: we only use the data to run the account. --}}
+            <p class="form-text mb-4">{!! __('How we use your details is in the :link.', ['link' => '<a href="'.e(route('legal.privacy')).'" target="_blank">'.e(__('privacy notice')).'</a>']) !!}</p>
+
             <button type="submit" class="btn btn-primary w-100">{{ __('Create account') }}</button>
         </form>
     </x-ticket>

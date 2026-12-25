@@ -114,6 +114,7 @@
             <nav aria-label="{{ __('Site') }}">
                 <a href="{{ route('legal.privacy') }}" @if (request()->routeIs('legal.privacy')) aria-current="page" @endif>{{ __('Privacy') }}</a>
                 <a href="{{ route('legal.terms') }}" @if (request()->routeIs('legal.terms')) aria-current="page" @endif>{{ __('Terms of use') }}</a>
+                <a href="{{ route('legal.privacy') }}#cookies">{{ __('Cookies') }}</a>
                 <a href="{{ config('app.repo_url') }}">{{ __('Contact on GitHub') }}</a>
             </nav>
         </div>

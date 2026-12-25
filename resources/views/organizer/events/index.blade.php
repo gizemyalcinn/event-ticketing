@@ -26,9 +26,9 @@
                 $capacity = (int) $event->ticketTypes->sum('quantity');
                 $revenue = $event->ticketTypes->sum(fn ($t) => (int) $t->sold * $t->price);
             @endphp
-            <section class="day-ticket manage-row @if ($group === 'past') is-past @endif" aria-labelledby="manage-{{ $event->id }}">
+            <section class="day-ticket manage-row @if ($group === 'past') is-past @endif" aria-labelledby="manage-{{ $event->id }} manage-date-{{ $event->id }}">
                 <div class="day-stub">
-                    <p class="day-date">
+                    <p class="day-date" id="manage-date-{{ $event->id }}">
                         <span class="day-weekday">{{ $start->translatedFormat('l') }}</span>
                         <span class="day-num">{{ $start->format('j') }}</span>
                         <span class="day-month">{{ $start->translatedFormat('F Y') }}</span>

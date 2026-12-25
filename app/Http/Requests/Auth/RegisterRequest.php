@@ -34,6 +34,17 @@ class RegisterRequest extends FormRequest
             'password' => ['required', 'string', 'confirmed', Password::min(10)->letters()->numbers(), $this->notCommon(...)],
             // Only these two can be chosen; admin is never given from a form.
             'account_type' => ['required', Rule::in([RoleName::Attendee->value, RoleName::Organizer->value])],
+            'terms' => ['accepted'],
+            'adult' => ['accepted'],
+        ];
+    }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return [
+            'terms.accepted' => __('Accept the terms of use to open an account.'),
+            'adult.accepted' => __('You must be 18 or older to open an account.'),
         ];
     }
 

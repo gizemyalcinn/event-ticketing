@@ -29,6 +29,8 @@ class AuthTest extends TestCase
             'password' => 'secret-pass-1',
             'password_confirmation' => 'secret-pass-1',
             'account_type' => 'attendee',
+            'terms' => '1',
+            'adult' => '1',
         ], $overrides);
     }
 
@@ -46,6 +48,19 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($user);
         $this->assertTrue($user->hasRole(RoleName::Attendee));
         $this->assertFalse($user->hasRole(RoleName::Organizer));
+    }
+
+    public function test_registration_needs_the_terms_and_the_age_confirmed(): void
+    {
+        // A box that is already ticked is not a yes.
+        $this->assertDoesNotMatchRegularExpression('/type="checkbox"[^>]*\schecked/', $this->get('/register')->getContent());
+
+        $this->post('/register', $this->registration(['terms' => null]))->assertSessionHasErrors('terms');
+        $this->post('/register', $this->registration(['adult' => null]))->assertSessionHasErrors('adult');
+        $this->assertGuest();
+
+        $this->post('/register', $this->registration())->assertSessionHasNoErrors();
+        $this->assertNotNull(User::sole()->terms_accepted_at);
     }
 
     public function test_organizer_can_register(): void

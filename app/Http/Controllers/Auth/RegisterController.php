@@ -24,11 +24,14 @@ class RegisterController extends Controller
 
         // User and role are saved together: if attaching the role fails, no half-made user is left.
         $user = DB::transaction(function () use ($data) {
-            $user = User::create([
+            $user = new User([
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => $data['password'], // hashed by the model's 'hashed' cast
             ]);
+
+            $user->terms_accepted_at = now(); // both boxes are ticked, or validation would have failed
+            $user->save();
 
             $user->roles()->attach(Role::where('name', $data['account_type'])->firstOrFail());
 

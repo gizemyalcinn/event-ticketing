@@ -29,7 +29,7 @@ class SecurityTest extends TestCase
 
         return $this->post('/register', [
             'name' => 'Ayşe Yılmaz', 'email' => 'ayse@example.com', 'account_type' => 'attendee',
-            'password' => $password, 'password_confirmation' => $password,
+            'password' => $password, 'password_confirmation' => $password, 'terms' => '1', 'adult' => '1',
         ]);
     }
 
@@ -53,7 +53,24 @@ class SecurityTest extends TestCase
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(resource_path('views'), \FilesystemIterator::SKIP_DOTS));
 
         foreach ($files as $file) {
+            if (str_contains(str_replace('\\', '/', $file), '/views/vendor/')) {
+                continue; // the API docs page has its own policy (SecurityHeaders)
+            }
             $this->assertDoesNotMatchRegularExpression('/\son[a-z]+="|\sstyle="|<script(?![^>]*src)|<style/i', file_get_contents($file), $file);
+        }
+    }
+
+    public function test_no_page_loads_anything_from_another_site(): void
+    {
+        config(['scramble.middleware' => ['web']]);
+
+        foreach (['/', '/login', '/register', '/privacy', '/terms', '/docs/api'] as $page) {
+            $html = $this->get($page)->assertOk()->getContent();
+            preg_match_all('/<(?:script|img|iframe)[^>]*\ssrc="([^"]+)"|<link[^>]*rel="(?:stylesheet|preload|icon)"[^>]*href="([^"]+)"/', $html, $found);
+
+            foreach (array_filter([...$found[1], ...$found[2]]) as $url) {
+                $this->assertStringStartsWith(url('/'), $url, $page);
+            }
         }
     }
 

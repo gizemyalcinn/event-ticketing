@@ -8,3 +8,7 @@ description = "Invented password in the feature tests"
 condition = "AND"
 paths = ['''^tests/Feature/''']
 regexes = ['''^mavi-bisiklet-42$''']
+
+[[allowlists]]
+description = "Stoplight Elements 8.4.2 as published on npm: public, minified code"
+paths = ['''^public/docs-viewer/web-components\.min\.js$''']

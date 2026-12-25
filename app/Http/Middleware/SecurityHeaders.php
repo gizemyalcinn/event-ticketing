@@ -41,10 +41,14 @@ class SecurityHeaders
     {
         $always = "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'";
 
-        // Pages whose scripts are not ours: the API docs (Scramble loads its viewer from a CDN),
-        // Laravel's debug error page and Vite's dev server (both local only).
-        if ($request->is('docs/*')
-            || (config('app.debug') && $response->isServerError())
+        // The API docs viewer (Scramble) writes inline scripts and styles, but loads nothing from
+        // other sites.
+        if ($request->is('docs/*')) {
+            return "default-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; ".$always;
+        }
+
+        // Local only: Laravel's debug error page and Vite's dev server.
+        if ((config('app.debug') && $response->isServerError())
             || Vite::isRunningHot()) {
             return $always;
         }

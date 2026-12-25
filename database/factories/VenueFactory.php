@@ -12,13 +12,13 @@ class VenueFactory extends Factory
 {
     /** Demo venues: invented names in real Turkish cities and districts. */
     public const VENUES = [
-        ['Sahne Kadıköy', 'İstanbul', 'Caferağa Mah., Kadıköy'],
+        ['Mavi Kapı Sahne', 'İstanbul', 'Caferağa Mah., Kadıköy'],
         ['Liman Kültür Merkezi', 'İstanbul', 'Kemankeş Mah., Beyoğlu'],
         ['Boğaz Açıkhava', 'İstanbul', 'Harbiye Mah., Şişli'],
         ['Kale Konser Salonu', 'Ankara', 'Kızılay Mah., Çankaya'],
         ['Tunalı Sahne', 'Ankara', 'Kavaklıdere Mah., Çankaya'],
         ['Kordon Sahnesi', 'İzmir', 'Alsancak Mah., Konak'],
-        ['Kültürpark Açıkhava', 'İzmir', 'Mimar Sinan Mah., Konak'],
+        ['Yakamoz Açıkhava', 'İzmir', 'Mimar Sinan Mah., Konak'],
         ['Odunpazarı Atölye', 'Eskişehir', 'Odunpazarı Mah., Odunpazarı'],
         ['Kaleiçi Avlu', 'Antalya', 'Barbaros Mah., Muratpaşa'],
         ['Nilüfer Sahne', 'Bursa', 'Ataevler Mah., Nilüfer'],

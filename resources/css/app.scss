@@ -1593,3 +1593,9 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
         min-height: 2.75rem;
     }
 }
+
+// The calendar button inside a date field is its own tab stop; keep the field's ring on it.
+input[type='date']:focus-within, input[type='datetime-local']:focus-within {
+    border-color: $input-focus-border-color;
+    box-shadow: $input-focus-box-shadow;
+}
