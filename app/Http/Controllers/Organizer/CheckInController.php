@@ -41,7 +41,7 @@ class CheckInController extends Controller
             'message' => str_replace(':time', $ticket?->checked_in_at?->timezone(EventController::DISPLAY_TZ)->format('H:i') ?? '', $this->message($result)),
             'code' => $ticket?->code ?? CheckInService::normalize($data['code']),
             'type' => $ticket?->orderItem->ticketType->name,
-            'holder' => $ticket?->orderItem->order->user->name,
+            'holder' => $ticket?->orderItem->order->user->shownName(),
             'checked_in_at' => $ticket?->checked_in_at?->timezone(EventController::DISPLAY_TZ)->format('H:i'),
             'counts' => $this->checkIn->counts($event),
         ];

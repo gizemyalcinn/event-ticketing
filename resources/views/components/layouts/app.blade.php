@@ -18,6 +18,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#092731">
+    <meta name="color-scheme" content="dark">
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
     @if ($pageRobots)
@@ -47,7 +48,8 @@
           href="{{ Vite::asset('node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') }}">
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
 </head>
-<body>
+<body data-busy-slow="{{ __('This is taking longer than usual. The server may be waking up; please wait a moment.') }}"
+      data-busy-failed="{{ __('No answer from the server. Check your connection and try again.') }}">
     <a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">{{ __('Skip to content') }}</a>
 
     <header class="site-header">
@@ -70,7 +72,7 @@
 
             <div class="header-tools">
                 @auth
-                    <span class="header-user d-none d-lg-inline">{{ auth()->user()->name }}</span>
+                    <a href="{{ route('account.show') }}" class="header-link" title="{{ auth()->user()->name }}" @if (request()->routeIs('account.*')) aria-current="page" @endif>{{ __('My account') }}</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="btn btn-sm btn-outline-light text-nowrap">{{ __('Sign out') }}</button>

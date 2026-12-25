@@ -22,7 +22,14 @@ if (door) {
         result.querySelector('[data-detail]').textContent = detail;
     };
 
-    async function check(code) {
+    // What went wrong decides what the person at the door should do next.
+    const problem = (error) => {
+        if ([401, 419].includes(error.status)) return door.dataset.sessionError;
+        if (error.status === 429) return door.dataset.busyError;
+        return error.status ? door.dataset.serverError : door.dataset.networkError;
+    };
+
+    async function check(code, typed = false) {
         code = code.trim();
         // The camera sees the same QR many times a second: ignore repeats for a few seconds.
         if (!code || busy || (code === lastCode && Date.now() - lastAt < 3000)) return;
@@ -36,9 +43,10 @@ if (door) {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': token },
                 body: JSON.stringify({ code }),
+                signal: AbortSignal.timeout(15_000), // a queue is waiting: say so instead of hanging
             });
 
-            if (!response.ok) throw new Error(response.status);
+            if (!response.ok) throw Object.assign(new Error('check-in failed'), { status: response.status });
 
             const data = await response.json();
             const detail = [data.type, data.holder, data.code].filter(Boolean).join(' · ');
@@ -48,17 +56,19 @@ if (door) {
             if (navigator.vibrate) navigator.vibrate(data.result === 'admitted' ? 80 : [80, 60, 80]);
 
             input.value = '';
-        } catch {
-            show('error', door.dataset.networkError, code);
+        } catch (error) {
+            show('error', problem(error), code);
+            if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
         } finally {
             busy = false;
-            input.focus({ preventScroll: true });
+            // Only after typing: focusing opens the phone's keyboard, which would cover the camera.
+            if (typed) input.focus({ preventScroll: true });
         }
     }
 
     form.addEventListener('submit', (event) => {
         event.preventDefault();
-        check(input.value);
+        check(input.value, true);
     });
 
     // Camera scanning, only where the browser can reach a camera (https or localhost).

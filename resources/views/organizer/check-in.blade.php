@@ -28,6 +28,9 @@
 
         <div class="door" data-door data-url="{{ route('organizer.events.check-in.store', $event) }}"
              data-camera-error="{{ __('The camera could not start. Type the code instead.') }}"
+             data-session-error="{{ __('You have been signed out. Reload the page and sign in again.') }}"
+             data-busy-error="{{ __('Too many tries. Wait a minute, then go on.') }}"
+             data-server-error="{{ __('The server could not check this ticket. Try again.') }}"
              data-network-error="{{ __('No connection. Try again.') }}">
 
             {{-- Camera: shown only when the browser has one and the page runs JavaScript. --}}
@@ -35,6 +38,7 @@
                 <video data-video muted playsinline aria-label="{{ __('Camera view') }}"></video>
                 <button type="button" class="btn btn-outline-dark w-100" data-camera-toggle
                         data-start="{{ __('Scan with the camera') }}" data-stop="{{ __('Stop the camera') }}">{{ __('Scan with the camera') }}</button>
+                <p class="door-camera-note">{{ __('Your browser will ask for the camera. It only reads the QR code; no picture is saved or sent.') }}</p>
             </div>
 
             <form method="POST" action="{{ route('organizer.events.check-in.store', $event) }}" class="door-form" data-form novalidate>
@@ -42,7 +46,7 @@
                 <label for="code" class="form-label">{{ __('Ticket code') }}</label>
                 <div class="door-input">
                     <input id="code" name="code" type="text" class="form-control @error('code') is-invalid @enderror"
-                           placeholder="CRW-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                           placeholder="CRW-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"
                            required maxlength="40" @error('code') aria-invalid="true" aria-describedby="code-error" @enderror>
                     <button type="submit" class="btn btn-primary">{{ __('Check') }}</button>
                 </div>

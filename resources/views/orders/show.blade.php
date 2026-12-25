@@ -57,7 +57,8 @@
                 <button type="submit" class="btn btn-primary w-100">{{ __('Pay :amount (demo)', ['amount' => Money::format($order->total_amount)]) }}</button>
             </form>
 
-            <form method="POST" action="{{ route('orders.cancel', $order) }}" class="mt-2">
+            <form method="POST" action="{{ route('orders.cancel', $order) }}" class="mt-2"
+                  data-confirm="{{ __('Cancel this order? The tickets held for you go back on sale.') }}">
                 @csrf
                 <button type="submit" class="btn btn-link order-cancel w-100">{{ __('Cancel order') }}</button>
             </form>

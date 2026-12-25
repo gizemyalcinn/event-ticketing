@@ -40,7 +40,7 @@ class CheckInController extends Controller
             'result' => $result,
             'admitted' => $result === CheckInService::ADMITTED,
             'ticket' => $ticket ? new TicketResource($ticket) : null,
-            'holder' => $ticket?->orderItem->order->user->name,
+            'holder' => $ticket?->orderItem->order->user->shownName(),
             'counts' => $this->checkIn->counts($event),
         ]);
     }

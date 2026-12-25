@@ -30,6 +30,7 @@ return [
         'string' => ':Attribute en az :min karakter olmalı.',
     ],
     'numeric' => ':Attribute bir sayı olmalı.',
+    'current_password' => 'Şifre yanlış.',
     'password' => [
         'letters' => ':Attribute en az bir harf içermeli.',
         'numbers' => ':Attribute en az bir rakam içermeli.',

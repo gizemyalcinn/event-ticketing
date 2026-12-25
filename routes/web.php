@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\DemoLoginController;
@@ -55,6 +56,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/orders/{order}/pay', [OrderController::class, 'pay'])->middleware('throttle:changes')->name('orders.pay');
     Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->middleware('throttle:changes')->name('orders.cancel');
     Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
+
+    Route::get('/account', [AccountController::class, 'show'])->name('account.show');
+    Route::delete('/account', [AccountController::class, 'destroy'])->middleware('throttle:password-check')->name('account.destroy');
 });
 
 // Organizer panel. The role middleware keeps attendees out; the EventPolicy decides per event.

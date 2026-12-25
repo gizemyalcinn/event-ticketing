@@ -167,7 +167,8 @@
                             @endif
                         </div>
                     </form>
-                    <form method="POST" action="{{ route('organizer.events.ticket-types.destroy', [$event, $type]) }}" id="delete-type-{{ $type->id }}" hidden>
+                    <form method="POST" action="{{ route('organizer.events.ticket-types.destroy', [$event, $type]) }}" id="delete-type-{{ $type->id }}" hidden
+                          data-confirm="{{ __('Delete the ticket type :name?', ['name' => $type->name]) }}">
                         @csrf
                         @method('DELETE')
                     </form>

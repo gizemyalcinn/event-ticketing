@@ -25,6 +25,7 @@ class UserController extends Controller
         ]);
 
         $users = User::query()
+            ->whereNotLike('email', '%@'.User::DELETED_DOMAIN)
             ->with('roles')
             ->withCount(['events', 'orders' => fn ($q) => $q->where('status', OrderStatus::Paid)])
             ->when($filters['q'] ?? null, function ($query, $q) {

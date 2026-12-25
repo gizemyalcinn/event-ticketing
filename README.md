@@ -48,7 +48,9 @@ The interface is in Turkish and English (`TR / EN` switch).
   account and per address, expiring API tokens, and an append-only audit log of sign-ins, role changes,
   event cancellations and report downloads (`php artisan audit:show`). The public demo admin sees the
   details of people who really signed up only masked.
-- **Tested.** 130 tests, run in CI on both SQLite and PostgreSQL 16, plus code style (Pint). A second
+- **People can leave.** Deleting an account erases the name and email but keeps sales totals intact, and is
+  refused while the person still has events on sale.
+- **Tested.** 139 tests, run in CI on both SQLite and PostgreSQL 16, plus code style (Pint). A second
   workflow scans dependencies, the git history (Gitleaks) and code patterns (Semgrep) on every push and
   every week.
 
@@ -219,7 +221,7 @@ venues and people in the seed data are invented.
 ### Tests
 
 ```bash
-docker compose exec app php artisan test        # 130 tests, in-memory SQLite
+docker compose exec app php artisan test        # 139 tests, in-memory SQLite
 docker compose exec app vendor/bin/pint --test  # code style
 ```
 

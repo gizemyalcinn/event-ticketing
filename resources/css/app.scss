@@ -52,7 +52,10 @@ $focus-ring-color: rgba($ink, .5);
 // Browser surfaces
 // ---------------------------------------------------------------------------
 ::selection { background: $cerulean; color: $ground; }
-html { scrollbar-color: $shell $ground; }
+// The site has one theme, a dark one: browser-drawn parts (blank page between two pages,
+// scrollbars) follow it. Fields are pale paper, so theirs stay light.
+html { scrollbar-color: $shell $ground; color-scheme: dark; background: $ground; }
+input, select, textarea { color-scheme: light; }
 input, textarea { caret-color: $ink; }
 :focus-visible { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
 .btn:focus-visible { outline: 2px solid $yellow; outline-offset: 2px; box-shadow: 0 0 0 2px $ground; }
@@ -131,7 +134,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     button:not([aria-pressed='true']):hover { color: $paper; }
 }
 
-.header-user { color: $stub-muted; font-size: .9375rem; }
 
 .header-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
 .header-nav { display: flex; gap: 1.25rem; margin-left: auto; }
@@ -1562,3 +1564,32 @@ $hole: radial-gradient(circle, $ground 2.6px, transparent 3px);
 }
 
 .code-outline-highlight { display: none; }
+
+.account-email { overflow-wrap: anywhere; }
+.door-camera-note { margin: .5rem 0 0; font-size: .875rem; color: $ink-soft; }
+.busy-note { margin: .75rem 0 0; font-size: .9375rem; font-weight: 600; }
+
+// Fingers need about 44px. Same look, larger reach, on phones and touch screens.
+@media (pointer: coarse), (max-width: 575.98px) {
+    .btn, .form-control, .form-select, .picker-option { min-height: 2.75rem; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; }
+
+    .wordmark, .header-link, .back-link, .footer-bar a, .stub-link, .report-table-toggle summary {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+    .header-bar { row-gap: .125rem; }
+    .header-nav { padding-top: .125rem; }
+    .back-link { margin-bottom: .75rem; }
+    .lang-switch button { min-width: 2.75rem; min-height: 2.5rem; }
+    .date-presets a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .form-check { min-height: 2.75rem; display: flex; align-items: center; gap: .5rem; }
+    .form-check .form-check-input { margin-top: 0; }
+    .form-check .form-check-label { padding-block: .625rem; }
+    .category-picks .btn-check + label, .user-roles .btn-check + label {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+}

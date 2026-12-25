@@ -70,6 +70,24 @@ class User extends Authenticatable
     /** Reserved domains nobody can own an address at; the seeded demo people use them. */
     public const DEMO_DOMAINS = ['example.com', 'example.net', 'example.org', 'example.test'];
 
+    /** Accounts deleted by their owner (see AccountCloser). ".invalid" can never be a real address. */
+    public const DELETED_DOMAIN = 'account.invalid';
+
+    public function isDemo(): bool
+    {
+        return in_array($this->emailDomain(), self::DEMO_DOMAINS, true);
+    }
+
+    public function isDeleted(): bool
+    {
+        return $this->emailDomain() === self::DELETED_DOMAIN;
+    }
+
+    private function emailDomain(): string
+    {
+        return mb_strtolower(Str::afterLast($this->email, '@'));
+    }
+
     /**
      * Demo mode opens the admin panel to every visitor with one click, so a real person who
      * signed up must not be readable there. Seeded people use the reserved example domains.
@@ -77,13 +95,17 @@ class User extends Authenticatable
     public function isMasked(): bool
     {
         return config('app.demo_mode')
-            && ! in_array(mb_strtolower(Str::afterLast($this->email, '@')), self::DEMO_DOMAINS, true)
+            && ! $this->isDemo()
             && ! $this->is(auth()->user());
     }
 
     /** The name for lists that other people see: "A*** Y***" for a masked person. */
     public function shownName(): string
     {
+        if ($this->isDeleted()) {
+            return __('Deleted account');
+        }
+
         return $this->isMasked() ? preg_replace('/(\S)\S*/u', '$1***', $this->name) : $this->name;
     }
 
